@@ -1,0 +1,311 @@
+/* Diagnosa TKA SD - mesin: penyimpanan, kesehatan materi, perkiraan nilai, jadwal 100 hari, dosis harian */
+(function (G) {
+  var TKA = G.TKA = G.TKA || {};
+  var U = TKA.util, KUNCI = 'tkasd_v1';
+  var E = TKA.engine = {};
+
+  // ---------- tanggal (pakai tanggal lokal perangkat) ----------
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  E.hariIni = function () { var d = E._now ? E._now() : new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  E.keTgl = function (s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+  E.selisih = function (a, b) { return Math.round((E.keTgl(b) - E.keTgl(a)) / 864e5); };
+  E.tambah = function (s, n) { var d = E.keTgl(s); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  E.tglIndo = function (s) { var d = E.keTgl(s); return d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear(); };
+
+  // ---------- penyimpanan ----------
+  function awal() {
+    return {
+      v: 1, akses: null, profil: null, tkaTgl: '2027-04-05',
+      ringan: [
+        { dari: '2026-12-20', sampai: '2027-01-04', nama: 'Libur semester' },
+        { dari: '2027-02-08', sampai: '2027-03-09', nama: 'Ramadhan' },
+        { dari: '2027-03-10', sampai: '2027-03-16', nama: 'Lebaran' }
+      ],
+      riwayat: [], tes: [], harian: {}, lencana: {}, berjalan: null, seed: Math.floor(Math.random() * 1e9)
+    };
+  }
+  E.S = null;
+  E.muat = function () {
+    try { E.S = JSON.parse(localStorage.getItem(KUNCI)) || awal(); } catch (e) { E.S = awal(); }
+    var a = awal(); for (var k in a) if (!(k in E.S)) E.S[k] = a[k];
+    return E.S;
+  };
+  E.simpan = function () { try { localStorage.setItem(KUNCI, JSON.stringify(E.S)); } catch (e) { /* penyimpanan penuh */ } };
+  E.reset = function () { var akses = E.S.akses; E.S = awal(); E.S.akses = akses; E.simpan(); };
+
+  // Kode simpan progres (untuk pindah perangkat)
+  var SUMBER = ['diag', 'kontrol', 'sim', 'latihan'];
+  E.ekspor = function () {
+    var data = JSON.parse(JSON.stringify(E.S)), M = TKA.URUT_MATERI, X = Object.keys(TKA.PENYAKIT), d0 = data.riwayat.length ? data.riwayat[0].d : E.hariIni();
+    data.berjalan = null;
+    // riwayat diringkas: [hari ke-, materi, benar, sumber, level, pola salah]
+    data.r0 = d0;
+    data.riwayat = data.riwayat.map(function (h) { return [E.selisih(d0, h.d), M.indexOf(h.m), h.ok, SUMBER.indexOf(h.s), h.l || 2, h.x ? X.indexOf(h.x) : -1, h.p === 'bi' ? h.g : 0]; });
+    return 'TKASD1:' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  };
+  E.impor = function (teks) {
+    teks = String(teks).trim();
+    if (teks.indexOf('TKASD1:') !== 0) throw new Error('Kode tidak dikenali.');
+    var data = JSON.parse(decodeURIComponent(escape(atob(teks.slice(7)))));
+    if (!data || data.v !== 1 || !Array.isArray(data.riwayat)) throw new Error('Isi kode rusak.');
+    if (data.r0) {
+      var M = TKA.URUT_MATERI, X = Object.keys(TKA.PENYAKIT);
+      data.riwayat = data.riwayat.map(function (a) { return { d: E.tambah(data.r0, a[0]), m: M[a[1]], p: TKA.MATERI[M[a[1]]].mapel, ok: a[2], s: SUMBER[a[3]] || 'latihan', l: a[4], x: a[5] >= 0 ? X[a[5]] : null, g: a[6] || null }; });
+      delete data.r0;
+    }
+    E.S = data; var a = awal(); for (var k in a) if (!(k in E.S)) E.S[k] = a[k];
+    E.simpan();
+  };
+
+  // ---------- catatan jawaban ----------
+  // Menilai satu jawaban. jawab: pg = index, pgk = array index, bs = array boolean
+  E.nilai = function (it, jawab) {
+    if (jawab == null) return false;
+    if (it.tipe === 'pg') return !!(it.opsi[jawab] && it.opsi[jawab].ok);
+    if (it.tipe === 'pgk') {
+      for (var i = 0; i < it.opsi.length; i++) if (it.opsi[i].ok !== (jawab.indexOf(i) >= 0)) return false;
+      return true;
+    }
+    if (it.tipe === 'bs') {
+      for (var j = 0; j < it.pernyataan.length; j++) if (jawab[j] !== it.pernyataan[j].ok) return false;
+      return true;
+    }
+    return false;
+  };
+  // Pola kesalahan yang terlihat dari jawaban salah
+  E.polaSalah = function (it, jawab) {
+    if (jawab == null) return null;
+    if (it.tipe === 'pg') { var o = it.opsi[jawab]; return o && !o.ok ? o.lab || 'salah-hitung' : null; }
+    if (it.tipe === 'pgk') {
+      var salahPilih = null, kurang = false;
+      it.opsi.forEach(function (o, i) { var dipilih = jawab.indexOf(i) >= 0; if (dipilih && !o.ok) salahPilih = o.lab; if (!dipilih && o.ok) kurang = true; });
+      return salahPilih || (kurang ? 'kompleks-sebagian' : null);
+    }
+    if (it.tipe === 'bs') {
+      for (var j = 0; j < it.pernyataan.length; j++) if (jawab[j] !== it.pernyataan[j].ok) return it.pernyataan[j].lab || 'kompleks-sebagian';
+    }
+    return null;
+  };
+  E.catat = function (it, jawab, sumber) {
+    var ok = E.nilai(it, jawab);
+    E.S.riwayat.push({ d: E.hariIni(), m: it.materi, p: it.mapel, ok: ok ? 1 : 0, s: sumber, g: it.mapel === 'bi' ? it.id : null, l: it.level, x: ok ? null : E.polaSalah(it, jawab) });
+    E.S.jumlah = (E.S.jumlah || 0) + 1;
+    if (E.S.riwayat.length > 2500) E.S.riwayat = E.S.riwayat.slice(-2500);
+    return ok;
+  };
+
+  // ---------- kesehatan materi ----------
+  E.kesehatan = function (materi) {
+    var hs = E.S.riwayat.filter(function (h) { return h.m === materi; }).slice(-12);
+    if (hs.length < 3) return { n: hs.length, p: null, status: 'abu', label: 'Belum diperiksa' };
+    var b = hs.reduce(function (a, h) { return a + h.ok; }, 0), p = b / hs.length;
+    if (p >= 0.75) return { n: hs.length, p: p, status: 'hijau', label: 'Sehat' };
+    if (p >= 0.5) return { n: hs.length, p: p, status: 'kuning', label: 'Perlu perhatian' };
+    return { n: hs.length, p: p, status: 'merah', label: 'Perlu terapi' };
+  };
+  E.peringkatLemah = function () {
+    return TKA.URUT_MATERI.map(function (m) { var k = E.kesehatan(m); return { m: m, p: k.p == null ? 0.55 : k.p, k: k }; })
+      .sort(function (a, b) { return a.p - b.p; });
+  };
+  E.levelUntuk = function (materi) { var k = E.kesehatan(materi); if (k.p == null) return 2; return k.p < 0.5 ? 1 : k.p < 0.75 ? 2 : 3; };
+
+  // Keluhan utama: pola kesalahan paling sering dalam 21 hari terakhir
+  E.keluhan = function (maks, hari) {
+    var batas = E.tambah(E.hariIni(), -(hari || 21)), cnt = {};
+    E.S.riwayat.forEach(function (h) { if (h.x && h.d >= batas) cnt[h.x] = (cnt[h.x] || 0) + 1; });
+    return Object.keys(cnt).filter(function (k) { return TKA.PENYAKIT[k]; }).sort(function (a, b) { return cnt[b] - cnt[a]; })
+      .slice(0, maks || 3).map(function (k) { return { lab: k, n: cnt[k], nama: TKA.PENYAKIT[k][0], resep: TKA.PENYAKIT[k][1] }; });
+  };
+
+  // ---------- perkiraan nilai TKA ----------
+  E.perkiraan = function (mapel) {
+    var tes = E.S.tes.filter(function (t) { return t.skor[mapel] && t.skor[mapel].n; }).slice(-2);
+    var Ba = 0, Na = 0; tes.forEach(function (t) { Ba += t.skor[mapel].b; Na += t.skor[mapel].n; });
+    var lat = E.S.riwayat.filter(function (h) { return h.p === mapel && h.s === 'latihan'; }).slice(-30);
+    var Bl = lat.reduce(function (a, h) { return a + h.ok; }, 0), Nl = lat.length;
+    var n = Na + 0.3 * Nl;
+    if (Na === 0) return null;
+    var p = (Ba + 0.3 * Bl) / n, nilai = Math.round(p * 100);
+    var m = Math.max(3, Math.min(10, Math.round(30 / Math.sqrt(n))));
+    return { nilai: nilai, bawah: Math.max(0, nilai - m), atas: Math.min(100, nilai + m) };
+  };
+  E.RATA_NASIONAL = { mat: 43.41, bi: 60.14, tahun: 2026 };
+
+  // ---------- jadwal ----------
+  E.sisaHari = function () { return E.selisih(E.hariIni(), E.S.tkaTgl); };
+  E.hariRingan = function (tgl) {
+    tgl = tgl || E.hariIni();
+    for (var i = 0; i < E.S.ringan.length; i++) { var r = E.S.ringan[i]; if (tgl >= r.dari && tgl <= r.sampai) return r; }
+    return null;
+  };
+  E.fase = function () {
+    var s = E.sisaHari();
+    if (s <= 0) return { id: 'selesai', nama: 'Hari TKA', ket: 'Semangat! Tidur cukup, sarapan, dan baca soal pelan-pelan.' };
+    if (s <= 14) return { id: 'akhir', nama: 'Fase 4: Pemantapan', ket: 'Soal campuran semua materi, seperti ujian sungguhan.' };
+    if (s <= 28) return { id: 'simulasi', nama: 'Fase 3: Simulasi', ket: 'Simulasi TKA penuh sudah terbuka. Latihan tetap fokus pada materi yang lemah.' };
+    if (s <= 56) return { id: 'kuat', nama: 'Fase 2: Penguatan', ket: 'Materi yang sudah membaik dijaga, materi lemah terus diterapi.' };
+    return { id: 'terapi', nama: 'Fase 1: Terapi', ket: 'Fokus menyembuhkan materi yang paling lemah dulu.' };
+  };
+  E.diagSelesai = function () { return E.S.tes.some(function (t) { return t.jenis === 'diag'; }); };
+  E.kontrolBerikut = function () {
+    var t = E.S.tes.filter(function (x) { return x.jenis === 'diag' || x.jenis === 'kontrol'; });
+    if (!t.length) return null;
+    return E.tambah(t[t.length - 1].tgl, 14);
+  };
+  E.kontrolJatuhTempo = function () { var k = E.kontrolBerikut(); return k && k <= E.hariIni() && E.sisaHari() > 0; };
+  E.simTerbuka = function () { return E.diagSelesai() && E.sisaHari() <= 28; };
+  E.simDikerjakan = function () { return E.S.tes.filter(function (t) { return t.jenis === 'sim'; }).length; };
+
+  // ---------- membuat soal ----------
+  function seedDari(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  E.seedDari = seedDari;
+  var MAT = ['pecahan', 'operasi', 'kpk', 'geometri', 'ukur', 'data'], BI = ['tekstual', 'inferensial', 'evaluasi'];
+  function soalBiBank(r, materi, sudah, teksDipakai) {
+    var bank = TKA.semuaSoalBI().filter(function (it) { return it.materi === materi && (!teksDipakai || teksDipakai.indexOf(it.bacaan) >= 0); });
+    var hitung = {}; E.S.riwayat.forEach(function (h) { if (h.p === 'bi') hitung[h.g] = (hitung[h.g] || 0) + 1; });
+    bank = U.shuffle(r, bank).filter(function (it) { return !sudah[it.id]; }).sort(function (a, b) { return (hitung[a.id] || 0) - (hitung[b.id] || 0); });
+    // kadang pakai soal buatan (fakta/opini, makna kata) agar tidak berulang
+    var gens = TKA.GEN_BI[materi];
+    if (gens && (!bank.length || (hitung[bank[0].id] || 0) > 0 && r() < 0.5)) return U.pick(r, gens)(r, 2);
+    return bank[0] || (gens ? U.pick(r, gens)(r, 2) : null);
+  }
+  function soalUntuk(r, materi, level, sudah) {
+    if (BI.indexOf(materi) >= 0) { var it = soalBiBank(r, materi, sudah); if (it) sudah[it.id] = 1; return it; }
+    return TKA.soalMat(r, materi, level);
+  }
+  // urutkan soal BI menurut teks bacaan agar satu teks dibaca sekali
+  function rapikan(items) {
+    var mat = items.filter(function (i) { return i.mapel === 'mat'; }), bi = items.filter(function (i) { return i.mapel === 'bi'; });
+    bi.sort(function (a, b) { return (a.bacaan || 'zz').localeCompare(b.bacaan || 'zz'); });
+    return mat.concat(bi);
+  }
+
+  // Tes diagnosa awal: sengaja sedikit lebih sulit dari TKA, dan aplikasi mengatakannya terus terang
+  E.buatDiag = function () {
+    var r = U.rng(20270405), items = [];
+    var rencana = [['pecahan', 3, 2], ['pecahan', 2, 1], ['operasi', 3, 1], ['operasi', 2, 1], ['kpk', 3, 1], ['kpk', 2, 1],
+      ['geometri', 3, 2], ['geometri', 2, 1], ['ukur', 3, 2], ['ukur', 2, 1], ['data', 3, 1], ['data', 2, 1]];
+    rencana.forEach(function (x) { for (var i = 0; i < x[2]; i++) items.push(TKA.soalMat(r, x[0], x[1])); });
+    TKA.semuaSoalBI().forEach(function (it) { if (['t01', 't02', 't03'].indexOf(it.bacaan) >= 0) items.push(it); });
+    return { jenis: 'diag', nama: 'Tes Diagnosa Awal', items: rapikan(items), waktu: { mat: 45 * 60, bi: 45 * 60 } };
+  };
+  E.buatKontrol = function () {
+    var r = U.rng(seedDari('kontrol' + E.hariIni() + E.S.seed)), items = [], sudah = {};
+    MAT.forEach(function (m) { items.push(TKA.soalMat(r, m, 2)); });
+    BI.forEach(function (m) { for (var i = 0; i < 2; i++) { var it = soalUntuk(r, m, 2, sudah); if (it) items.push(it); } });
+    return { jenis: 'kontrol', nama: 'Kontrol 2 Mingguan', items: rapikan(items), waktu: { mat: 18 * 60, bi: 18 * 60 } };
+  };
+  E.buatSimulasi = function (ke) {
+    var r = U.rng(seedDari('sim' + ke + E.S.seed)), items = [];
+    var dist = [['pecahan', 6], ['operasi', 5], ['kpk', 4], ['geometri', 6], ['ukur', 5], ['data', 4]];
+    dist.forEach(function (x) { for (var i = 0; i < x[1]; i++) items.push(TKA.soalMat(r, x[0], i % 3 === 2 ? 3 : 2)); });
+    var teks = ke % 2 === 1 ? ['t04', 't05', 't06', 't07', 't08', 't09'] : ['t10', 't11', 't12', 't13', 't14', 't15'];
+    TKA.semuaSoalBI().forEach(function (it) { if (teks.indexOf(it.bacaan) >= 0) items.push(it); });
+    var mat = items.filter(function (i) { return i.mapel === 'mat'; });
+    return { jenis: 'sim', nama: 'Simulasi TKA ' + ke, items: U.shuffle(r, mat).concat(rapikan(items).filter(function (i) { return i.mapel === 'bi'; })), waktu: { mat: 75 * 60, bi: 75 * 60 } };
+  };
+
+  // Dosis harian: 10 soal (5 di hari ringan), menyasar materi paling lemah
+  E.dosisHariIni = function () {
+    var ringan = E.hariRingan(), n = ringan ? 5 : 10, rk = E.peringkatLemah(), s = E.sisaHari();
+    var r = U.rng(seedDari('dosis' + E.hariIni() + E.S.seed)), plan = [], sudah = {};
+    if (s <= 14) {
+      for (var i = 0; i < n; i++) plan.push(rk[i % rk.length].m);
+    } else {
+      var a = ringan ? 3 : 5, b = ringan ? 1 : 3, c = n - a - b;
+      for (var x = 0; x < a; x++) plan.push(rk[0].m);
+      for (var y = 0; y < b; y++) plan.push(rk[1].m);
+      // ulangan: materi yang kemarin-kemarin salah, atau materi acak
+      var salah = E.S.riwayat.filter(function (h) { return !h.ok; }).slice(-20);
+      for (var z = 0; z < c; z++) plan.push(salah.length ? U.pick(r, salah).m : U.pick(r, TKA.URUT_MATERI));
+    }
+    var items = plan.map(function (m) { return soalUntuk(r, m, E.levelUntuk(m), sudah); }).filter(Boolean);
+    return { jenis: 'dosis', nama: ringan ? 'Dosis Ringan (' + ringan.nama + ')' : 'Dosis Hari Ini', items: rapikan(items), latihan: true };
+  };
+  // Soal tambahan setelah dosis selesai, untuk satu materi pilihan
+  E.latihanMateri = function (materi, jumlah) {
+    var r = U.rng(seedDari('ekstra' + materi + Date.now())), items = [], sudah = {};
+    for (var i = 0; i < (jumlah || 5); i++) { var it = soalUntuk(r, materi, E.levelUntuk(materi), sudah); if (it) items.push(it); }
+    return { jenis: 'ekstra', nama: 'Latihan ' + TKA.MATERI[materi].nama, items: items, latihan: true };
+  };
+  // Soal kembaran: pola yang sama dengan angka atau soal berbeda
+  E.kembaran = function (it) {
+    var r = U.rng(seedDari('kembar' + it.id + Date.now()));
+    if (it.mapel === 'mat' && it.gen) return TKA.soalMat(r, it.materi, it.level, it.gen);
+    var sudah = {}; sudah[it.id] = 1;
+    return soalBiBank(r, it.materi, sudah);
+  };
+
+  // ---------- hasil tes ----------
+  E.simpanHasilTes = function (tes, jawab) {
+    var skor = { mat: { b: 0, n: 0 }, bi: { b: 0, n: 0 } }, perMateri = {};
+    tes.items.forEach(function (it, i) {
+      var ok = E.catat(it, jawab[i], tes.jenis);
+      skor[it.mapel].n++; if (ok) skor[it.mapel].b++;
+      var pm = perMateri[it.materi] = perMateri[it.materi] || { b: 0, n: 0 }; pm.n++; if (ok) pm.b++;
+    });
+    var hasil = { jenis: tes.jenis, nama: tes.nama, tgl: E.hariIni(), skor: skor, perMateri: perMateri };
+    E.S.tes.push(hasil);
+    if (tes.jenis === 'diag' && !E.S.mulai) E.S.mulai = E.hariIni();
+    E.cekLencana();
+    E.simpan();
+    return hasil;
+  };
+  E.catatDosis = function (benar, jumlah, jenis) {
+    var d = E.hariIni(), h = E.S.harian[d] = E.S.harian[d] || { n: 0, b: 0, dosis: 0 };
+    h.n += jumlah; h.b += benar; if (jenis === 'dosis') h.dosis = 1;
+    E.cekLencana(); E.simpan();
+  };
+  E.dosisSelesai = function () { var h = E.S.harian[E.hariIni()]; return !!(h && h.dosis); };
+
+  // Runtutan hari belajar: hari ringan yang terlewat tidak memutus runtutan
+  E.runtutan = function () {
+    if (!E.S.mulai) return 0;
+    var d = E.hariIni(), n = 0;
+    if (!E.dosisSelesai()) d = E.tambah(d, -1);
+    for (var i = 0; i < 400 && d >= E.S.mulai; i++) {
+      var h = E.S.harian[d];
+      if (h && h.dosis) n++;
+      else if (!E.hariRingan(d)) break;
+      d = E.tambah(d, -1);
+    }
+    return n;
+  };
+
+  // ---------- lencana ----------
+  E.LENCANA = [
+    ['diag', '🩺', 'Pemeriksaan Pertama', 'Menyelesaikan tes diagnosa awal'],
+    ['r7', '🔥', 'Seminggu Rajin', 'Runtutan belajar 7 hari'],
+    ['r30', '🌟', 'Sebulan Tekun', 'Runtutan belajar 30 hari'],
+    ['r60', '🏅', 'Dua Bulan Konsisten', 'Runtutan belajar 60 hari'],
+    ['kontrol', '📋', 'Rajin Kontrol', 'Menyelesaikan kontrol 2 mingguan pertama'],
+    ['sim', '🎯', 'Siap Tempur', 'Menyelesaikan simulasi TKA penuh pertama'],
+    ['sembuh', '💚', 'Sembuh Pertama', 'Satu materi yang tadinya merah atau kuning menjadi hijau'],
+    ['semua', '🏆', 'Sehat Semua', 'Semua 9 materi berstatus hijau'],
+    ['soal500', '📚', '500 Soal', 'Mengerjakan 500 soal']
+  ];
+  E.cekLencana = function () {
+    var L = E.S.lencana, d = E.hariIni(), beri = function (k) { if (!L[k]) { L[k] = d; E._baru = (E._baru || []).concat(k); } };
+    if (E.diagSelesai()) beri('diag');
+    var rt = E.runtutan(); if (rt >= 7) beri('r7'); if (rt >= 30) beri('r30'); if (rt >= 60) beri('r60');
+    if (E.S.tes.some(function (t) { return t.jenis === 'kontrol'; })) beri('kontrol');
+    if (E.S.tes.some(function (t) { return t.jenis === 'sim'; })) beri('sim');
+    if ((E.S.jumlah || E.S.riwayat.length) >= 500) beri('soal500');
+    var semua = true;
+    TKA.URUT_MATERI.forEach(function (m) {
+      var k = E.kesehatan(m);
+      if (k.status !== 'hijau') semua = false;
+      else {
+        // pernah tidak hijau sebelumnya?
+        var hs = E.S.riwayat.filter(function (h) { return h.m === m; });
+        if (hs.length >= 12) {
+          var awal = hs.slice(0, Math.min(12, hs.length - 12) || 6), p = awal.reduce(function (a, h) { return a + h.ok; }, 0) / awal.length;
+          if (p < 0.75) beri('sembuh');
+        }
+      }
+    });
+    if (semua) beri('semua');
+  };
+  E.ambilLencanaBaru = function () { var b = E._baru || []; E._baru = []; return b; };
+})(typeof window !== 'undefined' ? window : globalThis);

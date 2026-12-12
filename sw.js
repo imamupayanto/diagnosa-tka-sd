@@ -1,0 +1,18 @@
+/* Penyimpan offline: semua file aplikasi disimpan agar bisa dipakai tanpa internet.
+   Naikkan nomor VERSI setiap kali mengunggah versi baru. */
+var VERSI = 'tkasd-1';
+var FILE = ['./', 'index.html', 'css/style.css', 'manifest.webmanifest', 'img/ikon-192.png', 'img/ikon-512.png',
+  'js/dasar.js', 'js/materi.js', 'js/soal-mat.js', 'js/soal-bi.js', 'js/sha256.js', 'js/kode.js', 'js/engine.js', 'js/app.js'];
+self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSI).then(function (c) { return c.addAll(FILE); }).then(function () { return self.skipWaiting(); })); });
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSI; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function (e) {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.match(e.request).then(function (r) {
+    return r || fetch(e.request).then(function (res) {
+      if (res.ok && new URL(e.request.url).origin === location.origin) { var copy = res.clone(); caches.open(VERSI).then(function (c) { c.put(e.request, copy); }); }
+      return res;
+    });
+  }).catch(function () { return caches.match('index.html'); }));
+});
