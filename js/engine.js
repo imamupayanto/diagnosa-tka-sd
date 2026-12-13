@@ -205,7 +205,7 @@
   E.seedDari = seedDari;
   var MAT = ['pecahan', 'operasi', 'kpk', 'geometri', 'ukur', 'data'], BI = ['tekstual', 'inferensial', 'evaluasi'];
   function soalBiBank(r, materi, sudah, teksDipakai) {
-    var bank = TKA.semuaSoalBI().filter(function (it) { return it.materi === materi && (!teksDipakai || teksDipakai.indexOf(it.bacaan) >= 0); });
+    var bank = TKA.semuaSoalBI().filter(function (it) { return it.materi === materi && !it.sim && (!teksDipakai || teksDipakai.indexOf(it.bacaan) >= 0); });
     var hitung = {}; E.S.riwayat.forEach(function (h) { if (h.p === 'bi') hitung[h.g] = (hitung[h.g] || 0) + 1; });
     bank = U.shuffle(r, bank).filter(function (it) { return !sudah[it.id]; }).sort(function (a, b) { return (hitung[a.id] || 0) - (hitung[b.id] || 0); });
     // kadang pakai soal buatan (fakta/opini, makna kata) agar tidak berulang
@@ -243,7 +243,9 @@
     var r = U.rng(seedDari('sim' + ke + E.S.seed)), items = [];
     var dist = [['pecahan', 6], ['operasi', 5], ['kpk', 4], ['geometri', 6], ['ukur', 5], ['data', 4]];
     dist.forEach(function (x) { for (var i = 0; i < x[1]; i++) items.push(TKA.soalMat(r, x[0], i % 3 === 2 ? 3 : 2)); });
-    var teks = ke % 2 === 1 ? ['t04', 't05', 't06', 't07', 't08', 't09'] : ['t10', 't11', 't12', 't13', 't14', 't15'];
+    // teks khusus simulasi (tidak pernah muncul di latihan harian), 5 teks per simulasi
+    var simT = TKA.BACAAN.filter(function (b) { return b.sim; }).map(function (b) { return b.id; });
+    var teks = ke % 2 === 1 ? simT.slice(0, 5) : simT.slice(5, 10);
     TKA.semuaSoalBI().forEach(function (it) { if (teks.indexOf(it.bacaan) >= 0) items.push(it); });
     var mat = items.filter(function (i) { return i.mapel === 'mat'; });
     return { jenis: 'sim', nama: 'Simulasi TKA ' + ke, items: U.shuffle(r, mat).concat(rapikan(items).filter(function (i) { return i.mapel === 'bi'; })), waktu: { mat: 75 * 60, bi: 75 * 60 } };

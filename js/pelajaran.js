@@ -29,7 +29,7 @@
     awas: f(2, 3) + ' tidak sama dengan ' + f(3, 4) + ' walaupun atas dan bawah sama-sama ditambah 1. Menambah mengubah nilai pecahan, mengali tidak.',
     tip: 'Kalau ragu, cek dengan kali silang: ' + f(3, 5) + ' dan ' + f(12, 20) + ' senilai karena 3 × 20 = 60 dan 5 × 12 = 60.' });
 
-  P({ id: 'pec-jumlah', m: 'pecahan', judul: 'Menjumlah dan mengurang pecahan', gen: ['pecJumlah'], x: ['jumlah-penyebut'],
+  P({ id: 'pec-jumlah', m: 'pecahan', judul: 'Menjumlah dan mengurang pecahan', gen: ['pecJumlah', 'pecCampuran'], x: ['jumlah-penyebut'],
     inti: '<p>Pecahan hanya bisa dijumlah atau dikurang jika <b>penyebutnya sama</b>.</p><ol><li>Samakan penyebut (pakai KPK).</li><li>Jumlahkan atau kurangkan <b>pembilangnya saja</b>. Penyebut tetap.</li><li>Sederhanakan jika bisa.</li></ol>' +
       '<p>Untuk pecahan campuran, ubah dulu menjadi pecahan biasa. Contoh: 2' + f(1, 3) + ' = ' + f(7, 3) + ' (2 × 3 + 1 = 7).</p>',
     contoh: [
@@ -59,7 +59,7 @@
     awas: 'Banyak yang berhenti di langkah pertama (24 : 8 = 3) lalu menjawab 3. Jangan lupa mengali dengan pembilang.',
     tip: 'Perhatikan pertanyaannya: yang ditanya bagian yang dipakai atau yang sisa?' });
 
-  P({ id: 'pec-persen', m: 'pecahan', judul: 'Pecahan, desimal, dan persen', gen: ['pecPersen'], x: ['persen-salah'],
+  P({ id: 'pec-persen', m: 'pecahan', judul: 'Pecahan, desimal, dan persen', gen: ['pecPersen', 'pecPersenCerita', 'pecDesimal'], x: ['persen-salah'],
     inti: '<p>Persen artinya <b>per seratus</b>. 25% = ' + f(25, 100) + ' = 0,25.</p><ul><li>Pecahan ke persen: ubah penyebut menjadi 100, atau kali 100%.</li><li>Persen ke desimal: geser koma 2 angka ke kiri (40% = 0,40).</li><li>Desimal ke pecahan: 0,6 = ' + f(6, 10) + ' = ' + f(3, 5) + '.</li></ul>' +
       '<p>Hafalkan yang sering muncul: ' + f(1, 2) + ' = 50%, ' + f(1, 4) + ' = 25%, ' + f(3, 4) + ' = 75%, ' + f(1, 5) + ' = 20%, ' + f(1, 10) + ' = 10%.</p>',
     contoh: [
@@ -80,7 +80,7 @@
     awas: 'Mengerjakan 25 + 15 dulu (= 40), lalu × 4, hasilnya salah. Kali selalu lebih dulu daripada tambah.',
     tip: 'Sebelum menghitung, garis bawahi dulu bagian kali dan bagi di kertas coretan.' });
 
-  P({ id: 'op-cerita', m: 'operasi', judul: 'Soal cerita: memilih operasi', gen: ['opCerita'], x: ['salah-operasi-cerita', 'salah-hitung'],
+  P({ id: 'op-cerita', m: 'operasi', judul: 'Soal cerita: memilih operasi', gen: ['opCerita', 'opUang'], x: ['salah-operasi-cerita', 'salah-hitung'],
     inti: '<p>Soal cerita bisa dipecahkan dengan 4 langkah:</p><ol><li><b>Diketahui:</b> tulis angka-angka penting.</li><li><b>Ditanya:</b> apa yang dicari?</li><li><b>Pilih operasi:</b> digabung → tambah; diambil/dibandingkan → kurang; sama banyak berulang → kali; dibagi rata → bagi.</li><li><b>Hitung dan cek</b> apakah jawaban masuk akal.</li></ol>',
     contoh: [
       { s: 'Sekolah membeli 18 kardus buku. Setiap kardus berisi 24 buku. Buku dibagikan rata ke 9 kelas. Berapa buku setiap kelas?', l: ['Diketahui: 18 kardus, 24 buku per kardus, 9 kelas.', 'Jumlah buku: 18 × 24 = 432 (sama banyak berulang → kali).', 'Dibagi rata: 432 : 9 = 48.'], j: '48 buku' },
@@ -119,7 +119,7 @@
     awas: 'KPK 6 dan 8 bukan 6 × 8 = 48. Mengali langsung hanya benar jika kedua bilangan tidak punya faktor sama.',
     tip: 'Cek: KPK × FPB = hasil kali kedua bilangan. 36 × 6 = 216 = 12 × 18. Cocok!' });
 
-  P({ id: 'kpk-cerita', m: 'kpk', judul: 'Soal cerita: KPK atau FPB?', gen: ['kpkCerita', 'fpbCerita'], x: ['kpk-fpb-tertukar'],
+  P({ id: 'kpk-cerita', m: 'kpk', judul: 'Soal cerita: KPK atau FPB?', gen: ['kpkCerita', 'fpbCerita', 'kpkTiga', 'fpbTiga', 'kpkTanggal'], x: ['kpk-fpb-tertukar'],
     inti: '<p>Kenali kata kuncinya:</p><ul><li><b>KPK</b>: "bersamaan lagi", "bertemu lagi", "berbunyi bersama", "jadwal sama lagi". Jawabannya biasanya <b>lebih besar</b> dari bilangan di soal.</li><li><b>FPB</b>: "dibagi sama banyak", "sebanyak-banyaknya", "kantong terbanyak", "potongan terpanjang". Jawabannya <b>lebih kecil</b> dari bilangan di soal.</li></ul>',
     contoh: [
       { s: 'Lampu merah berkedip setiap 6 detik, lampu hijau setiap 9 detik. Keduanya berkedip bersama pada detik ke-0. Kapan bersama lagi?', l: ['Kata kunci "bersama lagi" → KPK.', 'KPK 6 dan 9 = 18.'], j: 'Detik ke-18' },
@@ -129,7 +129,7 @@
     tip: 'Untuk soal tanggal: jika bertemu tanggal 3 dan KPK-nya 12 hari, bertemu lagi tanggal 3 + 12 = 15.' });
 
   // ================= GEOMETRI =================
-  P({ id: 'geo-luas', m: 'geometri', judul: 'Keliling dan luas bangun datar', gen: ['geoPersegiPanjang'], x: ['keliling-luas', 'bangun-gabungan'],
+  P({ id: 'geo-luas', m: 'geometri', judul: 'Keliling dan luas bangun datar', gen: ['geoPersegiPanjang', 'geoGabungan'], x: ['keliling-luas', 'bangun-gabungan'],
     inti: '<ul><li><b>Keliling</b> = panjang garis tepi (seperti pagar). Satuannya cm, m.</li><li><b>Luas</b> = besar daerah di dalamnya (seperti karpet). Satuannya cm², m².</li></ul>' +
       '<table class="tb"><tr><th>Bangun</th><th>Keliling</th><th>Luas</th></tr><tr><td>Persegi (sisi s)</td><td>4 × s</td><td>s × s</td></tr><tr><td>Persegi panjang</td><td>2 × (p + l)</td><td>p × l</td></tr><tr><td>Jajargenjang</td><td>jumlah sisi</td><td>alas × tinggi</td></tr><tr><td>Trapesium</td><td>jumlah sisi</td><td>(a + b) × t : 2</td></tr></table>' +
       '<p><b>Bangun gabungan</b>: pecah menjadi beberapa bangun sederhana, hitung luas masing-masing, lalu jumlahkan.</p>',
@@ -150,7 +150,7 @@
     awas: 'Lupa membagi 2 adalah kesalahan paling sering. Ingat gambar: segitiga itu setengah persegi panjang.',
     tip: 'Bagi dulu bilangan yang genap supaya hitungan lebih mudah: 14 : 2 = 7, lalu 7 × 9 = 63.' });
 
-  P({ id: 'geo-lingkaran', m: 'geometri', judul: 'Lingkaran', gen: ['geoLingkaran'], x: ['lingkaran-rumus'],
+  P({ id: 'geo-lingkaran', m: 'geometri', judul: 'Lingkaran', gen: ['geoLingkaran', 'geoRoda'], x: ['lingkaran-rumus'],
     inti: '<ul><li><b>Jari-jari (r)</b>: dari titik pusat ke tepi. <b>Diameter (d)</b> = 2 × r.</li><li>π (pi) ≈ ' + f(22, 7) + ' (pakai jika angkanya kelipatan 7) atau 3,14.</li><li><b>Keliling</b> = π × d = 2 × π × r</li><li><b>Luas</b> = π × r × r</li></ul>',
     contoh: [
       { s: 'Lingkaran berjari-jari 14 cm. Hitung luasnya.', l: ['Jari-jari 14, kelipatan 7 → pakai ' + f(22, 7) + '.', f(22, 7) + ' × 14 × 14 = 22 × 2 × 14 = 616.'], j: '616 cm²' },
@@ -159,7 +159,7 @@
     awas: 'Luas memakai r × r (dua kali jari-jari). Keliling hanya satu kali (dengan d). Jika soal memberi diameter, bagi 2 dulu untuk menghitung luas.',
     tip: 'Ingat: Luas → "pi r r" (ada kuadrat, satuan cm²). Keliling → "pi d" (satuan cm).' });
 
-  P({ id: 'geo-ruang', m: 'geometri', judul: 'Bangun ruang: volume dan kerangka', gen: ['geoVolume', 'geoKawat'], x: ['volume-salah'],
+  P({ id: 'geo-ruang', m: 'geometri', judul: 'Bangun ruang: volume dan kerangka', gen: ['geoVolume', 'geoKawat', 'geoKubusSatuan'], x: ['volume-salah'],
     inti: '<ul><li><b>Volume kubus</b> = s × s × s</li><li><b>Volume balok</b> = p × l × t</li><li>Satuan volume: cm³, m³. Ingat 1 liter = 1 dm³ = 1.000 cm³.</li></ul>' +
       '<p><b>Kerangka</b> kubus dan balok punya <b>12 rusuk</b>. Panjang kerangka kubus = 12 × s. Balok = 4 × (p + l + t).</p>',
     contoh: [
@@ -180,7 +180,7 @@
     tip: 'Bayangkan benda nyata: kotak kardus (balok), kaleng (tabung), topi ulang tahun (kerucut).' });
 
   // ================= PENGUKURAN =================
-  P({ id: 'uk-satuan', m: 'ukur', judul: 'Tangga satuan', gen: ['ukSatuan', 'ukVolume', 'ukTaksir'], x: ['konversi-satuan', 'taksir-ukuran'],
+  P({ id: 'uk-satuan', m: 'ukur', judul: 'Tangga satuan', gen: ['ukSatuan', 'ukVolume', 'ukTaksir', 'ukBerat'], x: ['konversi-satuan', 'taksir-ukuran'],
     inti: '<p>Tangga satuan panjang: <b>km – hm – dam – m – dm – cm – mm</b>.</p><ul><li>Turun 1 tangga → <b>kali 10</b>. (1 m = 10 dm = 100 cm)</li><li>Naik 1 tangga → <b>bagi 10</b>.</li></ul>' +
       '<p>Berat juga sama: kg – hg – dag – g. Untuk luas, setiap tangga kali/bagi <b>100</b>. Untuk volume, kali/bagi <b>1.000</b>.</p>' +
       '<p>Penting: 1 liter = 1 dm³ = 1.000 ml = 1.000 cm³. 1 ton = 1.000 kg. 1 kuintal = 100 kg.</p>' +
@@ -202,7 +202,7 @@
     awas: '09.20 − 07.45 bukan 1,75 atau 1 jam 75 menit. Menit tidak boleh lebih dari 59.',
     tip: '1,5 jam = 1 jam 30 menit, bukan 1 jam 50 menit.' });
 
-  P({ id: 'uk-kecepatan', m: 'ukur', judul: 'Kecepatan, jarak, dan waktu', gen: ['ukKecepatan'], x: ['kecepatan-rumus'],
+  P({ id: 'uk-kecepatan', m: 'ukur', judul: 'Kecepatan, jarak, dan waktu', gen: ['ukKecepatan', 'ukTiba'], x: ['kecepatan-rumus'],
     inti: '<p>Ingat segitiga <b>J – K × W</b>:</p><ul><li>Jarak = Kecepatan × Waktu</li><li>Kecepatan = Jarak : Waktu</li><li>Waktu = Jarak : Kecepatan</li></ul><p>Satuan harus cocok: km/jam dengan jam, m/menit dengan menit.</p>',
     contoh: [
       { s: 'Mobil melaju 60 km/jam selama 2,5 jam. Berapa jarak tempuhnya?', l: ['Jarak = K × W.', '60 × 2,5 = 150.'], j: '150 km' },
@@ -222,7 +222,7 @@
     tip: 'Sudut 90° mirip pojok buku. Bandingkan sudut lain dengan pojok buku untuk menebak jenisnya.' });
 
   // ================= DATA =================
-  P({ id: 'dat-baca', m: 'data', judul: 'Membaca diagram, tabel, dan piktogram', gen: ['datBatang', 'datTabel', 'datPikto'], x: ['skala-data', 'baca-data'],
+  P({ id: 'dat-baca', m: 'data', judul: 'Membaca diagram, tabel, dan piktogram', gen: ['datBatang', 'datTabel', 'datPikto', 'datGaris', 'datTabelDua'], x: ['skala-data', 'baca-data'],
     inti: '<ol><li>Baca <b>judul</b> dan <b>keterangan</b> dulu: data tentang apa?</li><li>Perhatikan <b>skala</b> sumbu diagram batang (naik 2, 5, atau 10?).</li><li>Pada piktogram, cek nilai <b>satu gambar</b>. Setengah gambar = setengah nilainya.</li><li>Cari baris atau batang yang ditanya dengan teliti.</li></ol>',
     contoh: [
       { s: 'Pada piktogram, 1 gambar buku = 10 buku. Kelas 6A punya 3½ gambar. Berapa buku?', l: ['3 gambar = 3 × 10 = 30.', '½ gambar = 5.', '30 + 5 = 35.'], j: '35 buku' },
@@ -231,7 +231,7 @@
     awas: 'Jangan menghitung jumlah gambar saja tanpa mengalikan dengan nilai satu gambar.',
     tip: 'Tandai dengan jari atau pensil batang yang sedang kamu baca supaya tidak tertukar.' });
 
-  P({ id: 'dat-rata', m: 'data', judul: 'Rata-rata, modus, dan median', gen: ['datRata'], x: ['rata-rata'],
+  P({ id: 'dat-rata', m: 'data', judul: 'Rata-rata, modus, dan median', gen: ['datRata', 'datMedian'], x: ['rata-rata'],
     inti: '<ul><li><b>Rata-rata</b> = jumlah semua data : banyak data.</li><li><b>Modus</b> = data yang paling sering muncul.</li><li><b>Median</b> = nilai tengah setelah data <b>diurutkan</b>.</li></ul>',
     contoh: [
       { s: 'Nilai 5 siswa: 70, 80, 75, 90, 85. Rata-ratanya?', l: ['Jumlah: 70 + 80 + 75 + 90 + 85 = 400.', 'Banyak data: 5.', '400 : 5 = 80.'], j: '80' },

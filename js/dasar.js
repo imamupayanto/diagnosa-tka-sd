@@ -51,7 +51,7 @@
     var seen = {}; seen[key(o.benar)] = 1;
     var opsi = [{ t: String(o.benar), ok: true }];
     (o.salah || []).forEach(function (s) {
-      if (opsi.length >= 4 || s == null) return;
+      if (opsi.length >= 4 || s == null || s[0] == null) return;
       var k = key(s[0]);
       if (seen[k] || s[0] === '' || String(s[0]).indexOf('NaN') >= 0) return;
       seen[k] = 1; opsi.push({ t: String(s[0]), ok: false, lab: s[1] });

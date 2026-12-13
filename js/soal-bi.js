@@ -272,15 +272,19 @@
 
   // Ubah format ringkas menjadi soal lengkap
   var CACHE = null;
+  // urutan pilihan diacak tetap per soal, supaya kunci tidak selalu di pilihan pertama
+  function hashId(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   TKA.semuaSoalBI = function () {
     if (CACHE) return CACHE;
     CACHE = [];
     TKA.BACAAN.forEach(function (bc) {
       bc.soal.forEach(function (s, i) {
         var it = { id: bc.id + '-' + (i + 1), mapel: 'bi', materi: s.m, level: s.l, teks: s.q, bahas: s.b, bacaan: bc.id };
+        if (bc.sim) it.sim = true;
         if (s.t === 'bs') { it.tipe = 'bs'; it.pernyataan = s.p.map(function (p) { return { t: p[0], ok: p[1], lab: p[2] }; }); }
         else if (s.t === 'pgk') { it.tipe = 'pgk'; it.opsi = s.o.map(function (o, j) { return { t: o, ok: s.k.indexOf(j) >= 0, lab: s.s[j] }; }); }
         else { it.tipe = 'pg'; it.opsi = s.o.map(function (o, j) { return { t: o, ok: j === s.k, lab: s.s[j] }; }); }
+        if (it.opsi) it.opsi = TKA.util.shuffle(TKA.util.rng(hashId(it.id)), it.opsi);
         CACHE.push(it);
       });
     });

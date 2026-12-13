@@ -3,6 +3,7 @@
   var TKA = G.TKA, E = TKA.engine, U = TKA.util;
   var APP = TKA.app = {};
   var el = function (id) { return document.getElementById(id); };
+  var isiPar = function (p) { return /^</.test(p) ? '<div class="isi-html">' + p + '</div>' : '<p>' + p + '</p>'; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var PEMBUAT = {
     nama: 'Imam Upayanto',
@@ -197,7 +198,7 @@
     if (it.bacaan) {
       var bc = TKA.bacaan(it.bacaan);
       var buka = B.idx === 0 || tes.items[B.idx - 1].bacaan !== it.bacaan;
-      h += '<details class="bacaan"' + (buka ? ' open' : '') + '><summary>📄 Bacaan: ' + esc(bc.judul) + '</summary>' + bc.isi.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</details>';
+      h += '<details class="bacaan"' + (buka ? ' open' : '') + '><summary>📄 Bacaan: ' + esc(bc.judul) + '</summary>' + bc.isi.map(isiPar).join('') + '</details>';
     }
     h += '<div class="soal">' + it.teks + '</div>';
     if (it.tipe === 'pg' || it.tipe === 'pgk') {
@@ -304,7 +305,7 @@
     var h = '<h1>Pembahasan</h1><button class="tipis" data-act="kembaliHasil">‹ Kembali</button>', bacaanTerakhir = null;
     T.tes.items.forEach(function (it, i) {
       var jw = T.jawab[i], ok = E.nilai(it, jw), pola = ok ? null : E.polaSalah(it, jw);
-      if (it.bacaan && it.bacaan !== bacaanTerakhir) { bacaanTerakhir = it.bacaan; var bc = TKA.bacaan(it.bacaan); h += '<details class="bacaan"><summary>📄 ' + esc(bc.judul) + '</summary>' + bc.isi.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</details>'; }
+      if (it.bacaan && it.bacaan !== bacaanTerakhir) { bacaanTerakhir = it.bacaan; var bc = TKA.bacaan(it.bacaan); h += '<details class="bacaan"><summary>📄 ' + esc(bc.judul) + '</summary>' + bc.isi.map(isiPar).join('') + '</details>'; }
       h += '<div class="kartu ' + (ok ? 'garis-hijau' : 'garis-merah') + '"><div class="kecil">' + (i + 1) + '. ' + TKA.MATERI[it.materi].nama + ' · ' + (ok ? '✅ benar' : jw == null ? '⬜ tidak dijawab' : '❌ salah') + '</div><div class="soal">' + it.teks + '</div>';
       if (it.tipe === 'bs') h += '<ul>' + it.pernyataan.map(function (p, j) { return '<li>' + p.t + ' <b>' + (p.ok ? 'Benar' : 'Salah') + '</b>' + (jw && jw[j] !== p.ok ? ' (jawabanmu: ' + (jw[j] === true ? 'Benar' : jw[j] === false ? 'Salah' : '-') + ')' : '') + '</li>'; }).join('') + '</ul>';
       else h += '<div class="kecil">Jawaban benar: ' + it.opsi.filter(function (o) { return o.ok; }).map(function (o) { return o.t; }).join('; ') + '</div>' + (jw != null && !ok ? '<div class="kecil">Jawabanmu: ' + (it.tipe === 'pg' ? it.opsi[jw].t : jw.map(function (k) { return it.opsi[k].t; }).join('; ')) + '</div>' : '');

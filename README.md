@@ -13,7 +13,9 @@ Aplikasi ini berupa file statis (HTML, CSS, JavaScript) tanpa server. Semua data
 | `js/dasar.js` | Fungsi dasar (angka acak, format angka, pembuat soal) |
 | `js/materi.js` | 9 materi, 37 pola kesalahan dan resepnya |
 | `js/soal-mat.js` | 30 pola pembuat soal Matematika (angka acak, jadi soal tidak pernah habis) |
+| `js/soal-mat2.js` | 30 pola tambahan: soal cerita, penalaran, diagram lingkaran dan garis, Benar/Salah |
 | `js/soal-bi.js` | 15 teks bacaan dengan 75 soal Bahasa Indonesia, plus soal fakta/opini dan makna kata |
+| `js/soal-bi2.js` | 25 teks tambahan (tabel, pengumuman, surat, cerita). 10 teks (t31 sampai t40) khusus simulasi dan tidak muncul di latihan harian. Juga pembuat soal pengumuman dan jadwal acak |
 | `js/engine.js` | Diagnosa, kesehatan materi, perkiraan nilai, jadwal 100 hari, dosis harian, lencana |
 | `js/app.js` | Semua layar aplikasi |
 | `js/sha256.js`, `js/kode.js` | Pemeriksa kode akses (hanya berisi sidik kode, bukan kodenya) |
