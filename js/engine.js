@@ -22,7 +22,7 @@
         { dari: '2027-02-08', sampai: '2027-03-09', nama: 'Ramadhan' },
         { dari: '2027-03-10', sampai: '2027-03-16', nama: 'Lebaran' }
       ],
-      riwayat: [], tes: [], harian: {}, lencana: {}, ulang: [], ortu: null, berjalan: null, seed: Math.floor(Math.random() * 1e9)
+      riwayat: [], tes: [], harian: {}, lencana: {}, ulang: [], ortu: null, belajar: {}, berjalan: null, seed: Math.floor(Math.random() * 1e9)
     };
   }
   E.S = null;
@@ -297,6 +297,30 @@
     var items = ms.map(function (m) { return soalUntuk(r, m, Math.min(3, E.levelUntuk(m) + 1), sudah); }).filter(Boolean);
     var mat = U.shuffle(r, items.filter(function (i) { return i.mapel === 'mat'; }));
     return { jenis: 'tantangan', nama: 'Tantangan Campuran', items: mat.concat(rapikan(items).filter(function (i) { return i.mapel === 'bi'; })), latihan: true };
+  };
+
+  // ---------- Ruang Belajar ----------
+  function materiGen(g) { for (var m in TKA.GEN_MAT) if (TKA.GEN_MAT[m].some(function (x) { return x[0].name === g; })) return m; return null; }
+  E.latihanPelajaran = function (id) {
+    var P = TKA.pelajaran(id), r = U.rng(seedDari('belajar' + id + Date.now())), items = [], sudah = {};
+    for (var i = 0; i < 3; i++) {
+      var it = null;
+      if (P.gen) { var g = P.gen[i % P.gen.length], m = materiGen(g); it = TKA.soalMat(r, m, Math.min(2, E.levelUntuk(m)), g); }
+      else { it = soalUntuk(r, P.m, 1, sudah); }
+      if (it) items.push(it);
+    }
+    return { jenis: 'ekstra', nama: 'Latihan: ' + P.judul, items: rapikan(items), latihan: true };
+  };
+  E.tandaiBelajar = function (id) { (E.S.belajar = E.S.belajar || {})[id] = E.hariIni(); E.simpan(); };
+  E.sudahBelajar = function (id) { return !!(E.S.belajar || {})[id]; };
+  // Saran pelajaran sebelum dosis: materi terlemah yang merah, utamakan kebiasaan salah terbanyak, belum dibaca 7 hari terakhir
+  E.saranBelajar = function (materi) {
+    if (E.kesehatan(materi).status !== 'merah') return null;
+    var batas = E.tambah(E.hariIni(), -7), B = E.S.belajar || {};
+    var belum = function (p) { return !B[p.id] || B[p.id] < batas; };
+    var kl = E.keluhan(5);
+    for (var i = 0; i < kl.length; i++) { var p = TKA.pelajaranUntukPola(kl[i].lab); if (p && p.m === materi && belum(p)) return p; }
+    return TKA.pelajaranMateri(materi).filter(belum)[0] || null;
   };
   // Soal tambahan setelah dosis selesai, untuk satu materi pilihan
   E.latihanMateri = function (materi, jumlah) {

@@ -64,6 +64,10 @@ Naikkan `VERSI` di `sw.js`. Tanpa itu, HP yang pernah membuka aplikasi tetap mem
 
 Simpan foto persegi bernama `img/foto-imam.jpg`. Selama file itu belum ada, aplikasi menampilkan inisial "IU".
 
+## Ruang Belajar
+
+30 pelajaran singkat (js/pelajaran.js): inti konsep, 2 contoh langkah demi langkah yang dibuka satu per satu, kesalahan umum, tips, lalu latihan 3 soal. Setiap pola kesalahan terhubung ke satu pelajaran. Pelajaran muncul di menu Belajar, di umpan balik saat jawaban salah, di Peta Materi, dan sebagai saran sebelum misi jika materi terlemah masih merah.
+
 ## Dua sudut pandang
 
 - **Siswa** melihat misi harian, nilai perkiraan dengan target 2 minggu, peta materi berwarna, dan pilihan latihan tambahan (dosis susulan maksimal 1 per hari, ulangi soal yang salah, tantangan campuran). Soal yang salah muncul lagi setelah 1, 3, dan 7 hari.
