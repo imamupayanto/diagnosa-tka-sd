@@ -90,6 +90,10 @@ footer { padding: 24px 0 110px; text-align: center; }
 .cek-hero li { position: relative; padding: 5px 0 5px 32px; font-weight: 800; font-size: 1.02rem; }
 .cek-hero li::before { content: '✓'; position: absolute; left: 0; top: 5px; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--tua); display: grid; place-items: center; font-size: .8rem; font-weight: 900; }
 .hp { background: #fff; border: 8px solid #0f172a; border-radius: 30px; padding: 18px 16px 16px; box-shadow: 0 16px 40px rgba(15,23,42,.18); max-width: 380px; margin: 8px auto 6px; }
+.nama-hasil { font-size: 1.2rem; font-weight: 900; margin: 2px 0 6px; }
+.coba-nama { background: #fff; border-radius: 16px; padding: 12px 14px; margin: 12px auto 0; max-width: 380px; box-shadow: var(--bayang); }
+.coba-nama label { display: block; font-size: .9rem; font-weight: 800; margin-bottom: 6px; }
+.coba-nama input { width: 100%; font: inherit; font-size: 1rem; padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 12px; }
 .merah-materi { margin-top: 24px; font-size: .95rem; }
 .contoh-salah { background: #f8fafc; border-radius: 16px; padding: 12px 14px; margin-top: 10px; }
 .soal-c { font-size: 1.3rem; font-weight: 900; margin: 4px 0; }
@@ -138,21 +142,23 @@ footer { padding: 24px 0 110px; text-align: center; }
 <section>
   <h2>Begini hasil yang Anda terima</h2>
   <div class="hp">
-    <div class="kecil">Contoh hasil pemeriksaan</div>
+    <div class="kecil">Hasil cek kilat</div>
+    <div class="nama-hasil">🩺 <span class="nm-anak">Rara</span>, kelas 6</div>
     <div class="meter"><div class="atas"><span>🔢 Matematika</span><span class="merah">38</span></div>
       <div class="bar"><i style="width:38%;background:var(--merah)"></i><u style="left:43%"><span>rata-rata 43</span></u></div></div>
     <div class="meter" style="margin-top:30px"><div class="atas"><span>📖 Bahasa Indonesia</span><span style="color:#ca8a04;font-weight:800">66</span></div>
       <div class="bar"><i style="width:66%;background:var(--kuning)"></i><u style="left:60%"><span>rata-rata 60</span></u></div></div>
     <p class="merah-materi">Perlu diperbaiki: <b>Pecahan</b> dan <b>Pengukuran</b></p>
     <div class="contoh-salah">
-      <div class="kecil">🔍 Contoh kesalahan anak</div>
+      <div class="kecil">🔍 Contoh kesalahan <span class="nm-anak">Rara</span></div>
       <div class="soal-c">½ + ⅓ = ...</div>
-      <div class="jw salah">❌ Jawaban anak: 2/5</div>
+      <div class="jw salah">❌ Jawaban <span class="nm-anak">Rara</span>: 2/5</div>
       <div class="jw benar">✅ Jawaban benar: 5/6</div>
       <div class="kecil">Penyebab: menjumlahkan penyebut langsung, tanpa menyamakannya dulu.</div>
     </div>
   </div>
-  <p class="kecil tengah">Contoh tampilan. Hasil anak Anda keluar setelah cek kilat.</p>
+  <div class="coba-nama"><label for="nama-anak">Ketik nama anak Anda untuk melihat contohnya</label><input id="nama-anak" maxlength="20" placeholder="Nama panggilan" autocomplete="off"></div>
+  <p class="kecil tengah">Contoh tampilan. Hasil asli anak Anda keluar setelah cek kilat.</p>
 </section>
 
 <section>
@@ -283,6 +289,8 @@ footer { padding: 24px 0 110px; text-align: center; }
   var hari = Math.max(0, Math.round((tka - kini) / 864e5));
   document.getElementById('h-hari').textContent = hari;
   document.getElementById('h-minggu').textContent = Math.floor(hari / 7);
+  var inp = document.getElementById('nama-anak');
+  inp.addEventListener('input', function () { var n = inp.value.trim() || 'Rara'; document.querySelectorAll('.nm-anak').forEach(function (x) { x.textContent = n; }); });
   var atas = document.getElementById('cta-atas'), lekat = document.getElementById('lekat');
   function cek() { lekat.classList.toggle('muncul', atas.getBoundingClientRect().bottom < 0); }
   window.addEventListener('scroll', cek, { passive: true });
