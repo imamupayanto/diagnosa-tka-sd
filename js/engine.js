@@ -22,7 +22,7 @@
         { dari: '2027-02-08', sampai: '2027-03-09', nama: 'Ramadhan' },
         { dari: '2027-03-10', sampai: '2027-03-16', nama: 'Lebaran' }
       ],
-      riwayat: [], tes: [], harian: {}, lencana: {}, berjalan: null, seed: Math.floor(Math.random() * 1e9)
+      riwayat: [], tes: [], harian: {}, lencana: {}, ulang: [], ortu: null, berjalan: null, seed: Math.floor(Math.random() * 1e9)
     };
   }
   E.S = null;
@@ -32,7 +32,7 @@
     return E.S;
   };
   E.simpan = function () { try { localStorage.setItem(KUNCI, JSON.stringify(E.S)); } catch (e) { /* penyimpanan penuh */ } };
-  E.reset = function () { var akses = E.S.akses; E.S = awal(); E.S.akses = akses; E.simpan(); };
+  E.reset = function () { var akses = E.S.akses, ortu = E.S.ortu; E.S = awal(); E.S.akses = akses; E.S.ortu = ortu; E.simpan(); };
 
   // Kode simpan progres (untuk pindah perangkat)
   var SUMBER = ['diag', 'kontrol', 'sim', 'latihan'];
@@ -91,9 +91,43 @@
     var ok = E.nilai(it, jawab);
     E.S.riwayat.push({ d: E.hariIni(), m: it.materi, p: it.mapel, ok: ok ? 1 : 0, s: sumber, g: it.mapel === 'bi' ? it.id : null, l: it.level, x: ok ? null : E.polaSalah(it, jawab) });
     E.S.jumlah = (E.S.jumlah || 0) + 1;
+    E.catatUlang(it, ok);
     if (E.S.riwayat.length > 2500) E.S.riwayat = E.S.riwayat.slice(-2500);
     return ok;
   };
+
+  // ---------- soal salah diulang setelah 1, 3 dan 7 hari (latihan berjarak) ----------
+  var JEDA = [1, 3, 7];
+  function kunciUlang(it) { return it.mapel === 'bi' ? (it.bacaan ? 'b:' + it.id : 'g:' + it.materi) : 'm:' + it.materi + ':' + it.gen; }
+  E.catatUlang = function (it, ok) {
+    var Q = E.S.ulang = E.S.ulang || [], k = it.ulangKey || kunciUlang(it), d = E.hariIni(), e = null, i;
+    for (i = 0; i < Q.length; i++) if (Q[i].k === k) { e = Q[i]; break; }
+    if (it.ulangKey) {
+      if (!e) return;
+      if (!ok) { e.t = 0; e.due = E.tambah(d, JEDA[0]); }
+      else if (++e.t >= JEDA.length) Q.splice(i, 1);
+      else e.due = E.tambah(d, JEDA[e.t]);
+      return;
+    }
+    if (ok) return;
+    if (e) { e.t = 0; e.due = E.tambah(d, JEDA[0]); return; }
+    Q.push({ k: k, m: it.materi, l: it.level || 2, t: 0, due: E.tambah(d, JEDA[0]) });
+    if (Q.length > 60) Q.splice(0, Q.length - 60);
+  };
+  E.ulangJatuhTempo = function () {
+    var d = E.hariIni();
+    return (E.S.ulang || []).filter(function (e) { return e.due <= d; }).sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
+  };
+  function salin(o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }
+  function soalUlang(r, e) {
+    var it = null, p = e.k.split(':');
+    if (p[0] === 'b') { var asli = TKA.semuaSoalBI().filter(function (x) { return x.id === p[1]; })[0]; it = asli ? salin(asli) : null; }
+    else if (p[0] === 'g') { var gens = TKA.GEN_BI[e.m]; it = gens ? U.pick(r, gens)(r, 2) : null; }
+    else it = TKA.soalMat(r, e.m, e.l, p[2] === 'null' ? null : p[2]);
+    if (it) { it.ulangKey = e.k; it.ulang = 1; }
+    return it;
+  }
+  E.soalUlang = soalUlang;
 
   // ---------- kesehatan materi ----------
   E.kesehatan = function (materi) {
@@ -131,6 +165,15 @@
     return { nilai: nilai, bawah: Math.max(0, nilai - m), atas: Math.min(100, nilai + m) };
   };
   E.RATA_NASIONAL = { mat: 43.41, bi: 60.14, tahun: 2026 };
+  // Posisi terhadap rata-rata nasional dan target kontrol berikutnya
+  E.statusMapel = function (mapel) {
+    var p = E.perkiraan(mapel); if (!p) return null;
+    var rata = E.RATA_NASIONAL[mapel], gap = Math.round(rata - p.nilai);
+    var zona = p.nilai < rata ? 'merah' : p.nilai < rata + 15 ? 'kuning' : 'hijau';
+    var naik = p.nilai < rata ? Math.max(6, Math.round((rata - p.nilai) / 2)) : 5;
+    return { p: p, rata: rata, gap: gap, zona: zona, target: Math.min(100, p.nilai + naik), naik: naik,
+      label: zona === 'merah' ? 'Di bawah rata-rata nasional' : zona === 'kuning' ? 'Sedikit di atas rata-rata' : 'Jauh di atas rata-rata' };
+  };
 
   // ---------- jadwal ----------
   E.sisaHari = function () { return E.selisih(E.hariIni(), E.S.tkaTgl); };
@@ -206,22 +249,54 @@
     return { jenis: 'sim', nama: 'Simulasi TKA ' + ke, items: U.shuffle(r, mat).concat(rapikan(items).filter(function (i) { return i.mapel === 'bi'; })), waktu: { mat: 75 * 60, bi: 75 * 60 } };
   };
 
-  // Dosis harian: 10 soal (5 di hari ringan), menyasar materi paling lemah
-  E.dosisHariIni = function () {
-    var ringan = E.hariRingan(), n = ringan ? 5 : 10, rk = E.peringkatLemah(), s = E.sisaHari();
-    var r = U.rng(seedDari('dosis' + E.hariIni() + E.S.seed)), plan = [], sudah = {};
+  // Dosis harian: 10 soal (5 di hari ringan), menyasar materi paling lemah.
+  // Slot ulangan diisi dulu dengan soal salah yang sudah waktunya diulang.
+  function buatDosis(jenis) {
+    var susul = jenis === 'susulan', ringan = susul ? null : E.hariRingan(), n = ringan ? 5 : 10, rk = E.peringkatLemah(), s = E.sisaHari();
+    var r = U.rng(seedDari(jenis + E.hariIni() + E.S.seed)), plan = [], sudah = {}, due = E.ulangJatuhTempo(), nU;
     if (s <= 14) {
-      for (var i = 0; i < n; i++) plan.push(rk[i % rk.length].m);
+      nU = Math.min(2, due.length);
+      for (var i = 0; i < n - nU; i++) plan.push(rk[i % rk.length].m);
     } else {
       var a = ringan ? 3 : 5, b = ringan ? 1 : 3, c = n - a - b;
-      for (var x = 0; x < a; x++) plan.push(rk[0].m);
-      for (var y = 0; y < b; y++) plan.push(rk[1].m);
-      // ulangan: materi yang kemarin-kemarin salah, atau materi acak
+      var m1 = rk[0].m, m2 = rk[1].m;
+      nU = Math.min(c, due.length);
+      for (var x = 0; x < a; x++) plan.push(m1);
+      for (var y = 0; y < b; y++) plan.push(m2);
       var salah = E.S.riwayat.filter(function (h) { return !h.ok; }).slice(-20);
-      for (var z = 0; z < c; z++) plan.push(salah.length ? U.pick(r, salah).m : U.pick(r, TKA.URUT_MATERI));
+      for (var z = 0; z < c - nU; z++) plan.push(salah.length ? U.pick(r, salah).m : U.pick(r, TKA.URUT_MATERI));
     }
-    var items = plan.map(function (m) { return soalUntuk(r, m, E.levelUntuk(m), sudah); }).filter(Boolean);
-    return { jenis: 'dosis', nama: ringan ? 'Dosis Ringan (' + ringan.nama + ')' : 'Dosis Hari Ini', items: rapikan(items), latihan: true };
+    var items = plan.map(function (m) { return soalUntuk(r, m, E.levelUntuk(m), sudah); });
+    due.slice(0, nU).forEach(function (e) { items.push(soalUlang(r, e)); });
+    var nama = susul ? 'Dosis Susulan' : ringan ? 'Dosis Ringan (' + ringan.nama + ')' : 'Dosis Hari Ini';
+    return { jenis: jenis, nama: nama, items: rapikan(items.filter(Boolean)), latihan: true };
+  }
+  E.dosisHariIni = function () { return buatDosis('dosis'); };
+  E.dosisSusulan = function () { return buatDosis('susulan'); };
+  // Hari belajar (bukan hari ringan) yang terlewat dalam 7 hari terakhir, terbaru dulu
+  E.hariTerlewat = function () {
+    var L = []; if (!E.S.mulai) return L;
+    for (var i = 1; i <= 7; i++) {
+      var d = E.tambah(E.hariIni(), -i); if (d < E.S.mulai) break;
+      var h = E.S.harian[d]; if (!(h && h.dosis) && !E.hariRingan(d)) L.push(d);
+    }
+    return L;
+  };
+  // Dosis susulan: paling banyak 1 kali sehari, setelah dosis hari ini selesai
+  E.susulanBoleh = function () {
+    var h = E.S.harian[E.hariIni()];
+    return E.dosisSelesai() && !(h && h.susulan) && E.hariTerlewat().length > 0;
+  };
+  E.latihanUlang = function () {
+    var r = U.rng(seedDari('ulang' + Date.now())), items = E.ulangJatuhTempo().slice(0, 10).map(function (e) { return soalUlang(r, e); }).filter(Boolean);
+    return { jenis: 'ulang', nama: 'Ulangi Soal yang Salah', items: rapikan(items), latihan: true };
+  };
+  // Tantangan campuran: satu soal dari setiap materi ditambah satu dari materi terlemah, satu tingkat lebih sulit
+  E.tantangan = function () {
+    var r = U.rng(seedDari('tantang' + Date.now())), sudah = {}, ms = TKA.URUT_MATERI.concat([E.peringkatLemah()[0].m]);
+    var items = ms.map(function (m) { return soalUntuk(r, m, Math.min(3, E.levelUntuk(m) + 1), sudah); }).filter(Boolean);
+    var mat = U.shuffle(r, items.filter(function (i) { return i.mapel === 'mat'; }));
+    return { jenis: 'tantangan', nama: 'Tantangan Campuran', items: mat.concat(rapikan(items).filter(function (i) { return i.mapel === 'bi'; })), latihan: true };
   };
   // Soal tambahan setelah dosis selesai, untuk satu materi pilihan
   E.latihanMateri = function (materi, jumlah) {
@@ -255,9 +330,20 @@
   E.catatDosis = function (benar, jumlah, jenis) {
     var d = E.hariIni(), h = E.S.harian[d] = E.S.harian[d] || { n: 0, b: 0, dosis: 0 };
     h.n += jumlah; h.b += benar; if (jenis === 'dosis') h.dosis = 1;
+    if (jenis === 'susulan') {
+      var t = E.hariTerlewat()[0]; h.susulan = 1;
+      if (t) { var ht = E.S.harian[t] = E.S.harian[t] || { n: 0, b: 0, dosis: 0 }; ht.dosis = 2; h.susulKe = t; }
+    }
     E.cekLencana(); E.simpan();
   };
   E.dosisSelesai = function () { var h = E.S.harian[E.hariIni()]; return !!(h && h.dosis); };
+
+  // Berapa hari dosis dikerjakan dalam n hari terakhir (hari ini ikut dihitung)
+  E.hariAktif = function (n) {
+    var a = 0, soal = 0, benar = 0;
+    for (var i = 0; i < n; i++) { var h = E.S.harian[E.tambah(E.hariIni(), -i)]; if (h) { if (h.dosis) a++; soal += h.n; benar += h.b; } }
+    return { hari: a, soal: soal, benar: benar };
+  };
 
   // Runtutan hari belajar: hari ringan yang terlewat tidak memutus runtutan
   E.runtutan = function () {

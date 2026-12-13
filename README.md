@@ -18,6 +18,7 @@ Aplikasi ini berupa file statis (HTML, CSS, JavaScript) tanpa server. Semua data
 | `js/app.js` | Semua layar aplikasi |
 | `js/sha256.js`, `js/kode.js` | Pemeriksa kode akses (hanya berisi sidik kode, bukan kodenya) |
 | `sw.js`, `manifest.webmanifest`, `img/` | Fitur offline dan ikon (bisa dipasang di layar HP) |
+| `font/nunito-latin.woff2` | Huruf Nunito (lisensi SIL Open Font License, boleh dipakai dan dibagikan) |
 
 Folder `diagnosa-tka-sd-PRIVAT` (terpisah) berisi daftar kode akses asli. **Jangan pernah diunggah.**
 
@@ -59,7 +60,14 @@ Naikkan `VERSI` di `sw.js`. Tanpa itu, HP yang pernah membuka aplikasi tetap mem
 
 Simpan foto persegi bernama `img/foto-imam.jpg`. Selama file itu belum ada, aplikasi menampilkan inisial "IU".
 
+## Dua sudut pandang
+
+- **Siswa** melihat misi harian, nilai perkiraan dengan target 2 minggu, peta materi berwarna, dan pilihan latihan tambahan (dosis susulan maksimal 1 per hari, ulangi soal yang salah, tantangan campuran). Soal yang salah muncul lagi setelah 1, 3, dan 7 hari.
+- **Orang tua** membuka Dashboard Orang Tua dengan PIN 4 angka yang dibuat sendiri. Isinya posisi nilai terhadap rata-rata nasional, risiko, konsistensi belajar, dan cara mendampingi. Jika lupa PIN, PIN baru bisa dibuat dengan memasukkan kode akses pembelian.
+
 ## Batasan yang perlu diketahui
+
+- PIN orang tua hanya penghalang ringan agar anak tidak membuka halaman orang tua, bukan pengaman data.
 
 - Satu kode bisa dipakai di beberapa perangkat. Mengunci kode ke satu perangkat butuh server dan akun layanan tambahan.
 - Data tersimpan di browser. Jika riwayat browser dihapus, progres hilang. Karena itu ada **kode simpan progres** di menu Pengaturan untuk cadangan dan pindah perangkat.

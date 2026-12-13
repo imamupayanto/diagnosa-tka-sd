@@ -8,15 +8,15 @@
   };
 
   TKA.MATERI = {
-    pecahan: { mapel: 'mat', nama: 'Pecahan, desimal & persen', resep: 'Latih menyamakan penyebut, membandingkan pecahan, dan mengubah pecahan ke desimal atau persen.' },
-    operasi: { mapel: 'mat', nama: 'Operasi hitung bilangan', resep: 'Latih urutan operasi (kali dan bagi dulu) dan soal cerita bilangan besar.' },
-    kpk: { mapel: 'mat', nama: 'KPK, FPB & faktor', resep: 'Bedakan soal "bertemu lagi" (KPK) dan "dibagi rata sebanyak-banyaknya" (FPB).' },
-    geometri: { mapel: 'mat', nama: 'Bangun datar & bangun ruang', resep: 'Latih keliling, luas, volume, dan sifat-sifat bangun.' },
-    ukur: { mapel: 'mat', nama: 'Pengukuran (satuan, waktu, sudut)', resep: 'Latih tangga satuan, menghitung waktu (1 jam = 60 menit), kecepatan, dan sudut.' },
-    data: { mapel: 'mat', nama: 'Membaca data', resep: 'Latih membaca diagram batang, tabel, piktogram, dan menghitung rata-rata.' },
-    tekstual: { mapel: 'bi', nama: 'Menemukan informasi di teks', resep: 'Biasakan mencari bukti di teks sebelum memilih jawaban.' },
-    inferensial: { mapel: 'bi', nama: 'Ide pokok, simpulan & makna kata', resep: 'Latih menemukan ide pokok, menarik simpulan, dan menebak makna kata dari kalimatnya.' },
-    evaluasi: { mapel: 'bi', nama: 'Fakta-opini, pesan & watak', resep: 'Latih membedakan fakta dan opini, menemukan amanat, dan menilai watak tokoh dari perbuatannya.' }
+    pecahan: { ikon: '🍕', mapel: 'mat', nama: 'Pecahan, desimal & persen', resep: 'Latih menyamakan penyebut, membandingkan pecahan, dan mengubah pecahan ke desimal atau persen.' },
+    operasi: { ikon: '➗', mapel: 'mat', nama: 'Operasi hitung bilangan', resep: 'Latih urutan operasi (kali dan bagi dulu) dan soal cerita bilangan besar.' },
+    kpk: { ikon: '🔗', mapel: 'mat', nama: 'KPK, FPB & faktor', resep: 'Bedakan soal "bertemu lagi" (KPK) dan "dibagi rata sebanyak-banyaknya" (FPB).' },
+    geometri: { ikon: '📐', mapel: 'mat', nama: 'Bangun datar & bangun ruang', resep: 'Latih keliling, luas, volume, dan sifat-sifat bangun.' },
+    ukur: { ikon: '📏', mapel: 'mat', nama: 'Pengukuran (satuan, waktu, sudut)', resep: 'Latih tangga satuan, menghitung waktu (1 jam = 60 menit), kecepatan, dan sudut.' },
+    data: { ikon: '📊', mapel: 'mat', nama: 'Membaca data', resep: 'Latih membaca diagram batang, tabel, piktogram, dan menghitung rata-rata.' },
+    tekstual: { ikon: '🔎', mapel: 'bi', nama: 'Menemukan informasi di teks', resep: 'Biasakan mencari bukti di teks sebelum memilih jawaban.' },
+    inferensial: { ikon: '💡', mapel: 'bi', nama: 'Ide pokok, simpulan & makna kata', resep: 'Latih menemukan ide pokok, menarik simpulan, dan menebak makna kata dari kalimatnya.' },
+    evaluasi: { ikon: '⚖️', mapel: 'bi', nama: 'Fakta-opini, pesan & watak', resep: 'Latih membedakan fakta dan opini, menemukan amanat, dan menilai watak tokoh dari perbuatannya.' }
   };
   TKA.URUT_MATERI = ['pecahan', 'operasi', 'kpk', 'geometri', 'ukur', 'data', 'tekstual', 'inferensial', 'evaluasi'];
 
