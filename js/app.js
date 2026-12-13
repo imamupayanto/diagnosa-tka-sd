@@ -30,10 +30,17 @@
       if (L) setTimeout(function () { toast(L[1] + ' Lencana baru: <b>' + L[2] + '</b>'); }, i * 900);
     });
   }
+  // Akses: diagnosa gratis untuk semua, program 100 hari untuk yang punya kode.
+  var PRATINJAU = /pembeli/.test(location.search);
+  try { if (PRATINJAU) sessionStorage.setItem('tka-pembeli', '1'); else PRATINJAU = sessionStorage.getItem('tka-pembeli') === '1'; } catch (e) {}
+  function terbuka() { return !!S.akses || (TKA.TANPA_KODE && !PRATINJAU); }
+  APP.terbuka = function () { return terbuka(); };
+  var LAYAR_GRATIS = { profil: 1, beranda: 1, tes: 1, jeda: 1, hasil: 1, bahas: 1, tentang: 1, kunci: 1, beli: 1, ortu: 1 };
+  var AKSI_BERBAYAR = { mulaiDosis: 1, mulaiKontrol: 1, mulaiSim: 1, mulaiSusulan: 1, mulaiUlang: 1, mulaiTantangan: 1, latih: 1, latihPelajaran: 1, bukaPelajaran: 1 };
   APP.ke = function (nama, arg) {
     if (timer) { clearInterval(timer); timer = null; }
-    if (!S.akses && !TKA.TANPA_KODE) nama = 'kunci';
-    else if (!S.profil && nama !== 'tentang') nama = 'profil';
+    if (!terbuka() && !LAYAR_GRATIS[nama]) nama = 'beli';
+    if (!S.profil && nama !== 'tentang' && nama !== 'kunci' && nama !== 'beli') nama = 'profil';
     if (nama !== 'ortu') ortuBuka = false;
     layar = nama;
     (V[nama] || V.beranda)(arg);
@@ -117,9 +124,54 @@
       '<div class="kartu"><label for="kode">Masukkan kode akses</label><input id="kode" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="12">' +
       '<button class="utama" data-act="masuk">Masuk</button><div id="pesan" class="kecil merah-t"></div></div>' +
       '<p class="kecil">Kode akses didapat setelah pembelian. Satu kode untuk satu anak.</p>' +
+      '<p><button class="tipis" data-go="beli">Belum punya kode? Lihat cara membeli</button> <button class="tipis" data-go="beranda">‹ Kembali</button></p>' +
       '<details class="kecil"><summary>Pindah dari perangkat lain?</summary><p>Masukkan kode akses dulu, lalu buka Pengaturan dan tempel kode simpan progres.</p></details>' +
       kartuPembuat() + '<p class="kecil">Bukan produk resmi Kemendikdasmen.</p></div>', false);
     el('kode').addEventListener('keydown', function (e) { if (e.key === 'Enter') aksi.masuk(); });
+  };
+
+  // ---------- halaman untuk orang tua calon pembeli ----------
+  function rupiah(n) { return 'Rp' + U.fmt(n); }
+  function pesanWA() {
+    var J = TKA.JUAL, P = S.profil || {}, t = 'Halo Pak Imam, saya orang tua ' + (P.nama || 'siswa') + (P.sekolah ? ' (' + P.sekolah + ')' : '') + '.';
+    if (E.diagSelesai()) {
+      t += '\nHasil diagnosa TKA anak saya:';
+      ['mat', 'bi'].forEach(function (m) { var st = E.statusMapel(m); if (st) t += '\n- ' + TKA.MAPEL[m].nama + ': ' + st.p.nilai + ' (rata-rata nasional ' + Math.round(st.rata) + ')'; });
+      var merah = TKA.URUT_MATERI.filter(function (m) { return E.kesehatan(m).status === 'merah'; }).map(function (m) { return TKA.MATERI[m].nama; });
+      if (merah.length) t += '\n- Materi yang perlu diobati: ' + merah.join(', ');
+    }
+    return t + '\n\nSaya ingin membuka program 100 hari (' + rupiah(J.HARGA) + '). Bagaimana cara pembayarannya?';
+  }
+  V.beli = function () {
+    var J = TKA.JUAL, P = S.profil || {}, nama = esc(P.nama || 'anak Anda'), h = '';
+    TKA.lacak('ViewContent', { content_name: 'program-100-hari' });
+    if (E.diagSelesai()) {
+      var merahM = ['mat', 'bi'].filter(function (m) { var s = E.statusMapel(m); return s && s.zona === 'merah'; });
+      var merah = TKA.URUT_MATERI.filter(function (m) { return E.kesehatan(m).status === 'merah'; });
+      h += '<div class="vonis zona-' + zonaTerburuk() + '"><div class="kecil">Untuk Ayah/Bunda</div><h1>Hasil pemeriksaan ' + nama + '</h1><p>' +
+        (merahM.length ? 'Perkiraan nilai ' + merahM.map(function (m) { return '<b>' + TKA.MAPEL[m].nama + '</b>'; }).join(' dan ') + ' masih di bawah rata-rata nasional. Tanpa latihan yang terarah, nilai TKA ' + nama + ' berisiko ikut di bawah rata-rata.'
+          : 'Nilai ' + nama + ' sudah di atas rata-rata nasional. Latihan terarah menjaga nilainya tetap aman sampai hari TKA.') + '</p></div>';
+      h += '<div class="kartu"><h2>Perkiraan nilai TKA</h2>' + meteran('mat', true) + meteran('bi', true) + '</div>';
+      if (merah.length) h += '<div class="kartu"><h2>Materi yang perlu diobati</h2>' + merah.map(function (m) { return '<div class="materi-baris"><span>' + TKA.MATERI[m].ikon + '</span><span>' + TKA.MATERI[m].nama + '</span><b class="merah-t">merah</b></div>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="vonis zona-abu"><div class="kecil">Untuk Ayah/Bunda</div><h1>Mulai dari pemeriksaan gratis</h1><p>Minta ' + nama + ' mengerjakan pemeriksaan awal dulu (30 soal). Hasilnya menunjukkan perkiraan nilai TKA dan materi yang perlu diobati.</p><button class="utama" data-go="beranda">Ke pemeriksaan awal</button></div>';
+    }
+    var sisa = Math.max(0, E.sisaHari());
+    h += '<div class="kartu"><h2>Program ' + (sisa && sisa < 100 ? sisa + ' hari' : '100 hari') + ' sampai TKA</h2><ul class="daftar-cek">' +
+      '<li>Misi harian 10 soal (±15–20 menit), dipilih otomatis dari materi paling lemah</li>' +
+      '<li>Soal yang salah muncul lagi setelah 1, 3, dan 7 hari supaya benar-benar paham</li>' +
+      '<li>Materi pelajaran singkat dengan contoh, untuk setiap topik TKA</li>' +
+      '<li>Kontrol tiap 2 minggu untuk melihat apakah nilai perkiraan naik</li>' +
+      '<li>Simulasi TKA lengkap, 2 × 75 menit, seperti hari H</li>' +
+      '<li>Dashboard orang tua dengan PIN: kemajuan, hari bolong, dan materi yang masih merah</li></ul>' +
+      '<div class="harga"><s>' + rupiah(J.HARGA_CORET) + '</s> <b>' + rupiah(J.HARGA) + '</b><span>sekali bayar, sampai hari TKA, untuk 1 anak</span></div>' +
+      '<a class="utama besar tombol-wa" href="https://wa.me/' + J.WA + '?text=' + encodeURIComponent(pesanWA()) + '" target="_blank" rel="noopener" data-lacak="Contact">💬 Buka program lewat WhatsApp</a>' +
+      '<p class="kecil tengah">Pesan berisi hasil pemeriksaan sudah disiapkan. Setelah transfer, Anda menerima kode akses lewat WhatsApp.</p></div>';
+    h += '<div class="kartu garansi"><h2>🛡️ Garansi kemajuan</h2><p>Jika ' + nama + ' sudah menjalankan misi harian minimal ' + J.GARANSI_HARI + ' hari dan nilai perkiraan di kontrol tidak naik, uang Anda kembali penuh. Cukup kirim laporan dari dashboard orang tua.</p></div>';
+    h += '<button class="tipis" data-go="kunci">Sudah punya kode akses? Masukkan di sini</button>' + kartuPembuat() +
+      '<p class="kecil">Perkiraan nilai adalah gambaran dari hasil latihan, bukan jaminan nilai TKA. Bukan produk resmi Kemendikdasmen.</p>' +
+      '<button class="tipis" data-go="beranda">‹ Kembali</button>';
+    tampil(h);
   };
 
   // ---------- profil ----------
@@ -134,7 +186,7 @@
   // ---------- beranda (untuk siswa) ----------
   V.beranda = function () {
     var s = E.sisaHari(), f = E.fase(), rt = E.runtutan(), h = '';
-    if (TKA.TANPA_KODE) h += '<div class="mode-uji">🧪 Mode uji: tanpa kode akses</div>';
+    if (TKA.TANPA_KODE) h += '<div class="mode-uji">🧪 Mode uji: ' + (PRATINJAU ? 'tampilan calon pembeli' : 'tanpa kode akses') + '</div>';
     h += '<div class="hero"><div class="h-kiri"><div class="h-halo">Halo, ' + esc(S.profil.nama) + ' 👋</div><div class="h-fase">' + f.nama + '</div></div>' +
       '<div class="h-hitung"><b>' + (s > 0 ? s : '0') + '</b><span>' + (s > 0 ? 'hari lagi TKA' : 'Hari TKA!') + '</span></div>' +
       (E.diagSelesai() ? '<div class="h-streak">🔥 ' + rt + ' hari beruntun</div>' : '') + '</div>';
@@ -146,6 +198,13 @@
         '<p class="kecil">Tes ini <b>sengaja sedikit lebih sulit</b> dari soal TKA sungguhan, supaya kelemahan kecil pun ketahuan. Jadi nilai awalmu biasanya lebih rendah. Itu wajar, dan justru dari situ kita tahu apa yang harus diobati.</p>' +
         '<button class="utama besar" data-act="mulaiDiag">Mulai pemeriksaan</button></div>';
       h += '<button class="tautan-ortu" data-go="ortu">🔒 Untuk orang tua</button>';
+      if (!terbuka()) h += '<p class="tengah kecil">Pemeriksaan awal ini gratis. <button class="tautan" data-go="kunci">Sudah punya kode akses?</button></p>';
+      tampil(h); return;
+    }
+    if (!terbuka()) {
+      h += '<div class="kartu"><h2>🩺 Hasil pemeriksaanmu sudah keluar</h2><p>Lihat lagi nilai perkiraan dan materi yang perlu diobati.</p><button class="tipis" data-go="hasil">Lihat hasil</button></div>';
+      h += '<div class="kartu terkunci"><div class="m-label">Langkah 2</div><h2>🔒 Program 100 hari belum dibuka</h2><p>Misi harian, ulang soal yang salah, kontrol 2 mingguan, dan simulasi TKA ada di sini. Tunjukkan hasil pemeriksaanmu ke Ayah atau Bunda supaya programnya bisa dibuka.</p>' +
+        '<button class="utama besar" data-go="beli">Tunjukkan ke Ayah/Bunda</button><p class="tengah kecil"><button class="tautan" data-go="kunci">Sudah punya kode akses?</button></p></div>';
       tampil(h); return;
     }
     var selesai = E.dosisSelesai(), ringan = E.hariRingan(), target = ringan ? 5 : 10, hr = S.harian[E.hariIni()] || { n: 0 };
@@ -257,6 +316,7 @@
     hasil.pred = { mat: E.perkiraan('mat'), bi: E.perkiraan('bi') };
     S.terakhir = { tes: tes, jawab: B.jawab };
     S.berjalan = null; E.simpan();
+    if (tes.jenis === 'diag' && !S.akses) TKA.lacak('CompleteRegistration', { content_name: 'diagnosa' });
     APP.ke('hasil', S.tes.length - 1);
   }
   function selesaiLatihan() {
@@ -294,7 +354,7 @@
     var kl = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 3).map(function (k) { return { nama: TKA.PENYAKIT[k][0], resep: TKA.PENYAKIT[k][1] }; });
     if (kl.length) h += '<div class="kartu"><h2>Diagnosa: kebiasaan salahmu</h2>' + kl.map(function (k, j) { return '<div class="keluhan"><b>' + (j + 1) + '. ' + k.nama + '</b><div class="kecil">💊 Obatnya: ' + k.resep + '</div></div>'; }).join('') + '</div>';
     h += '<div class="kartu resep"><h2>💊 Resep 14 hari ke depan</h2><p>Setiap hari 10 soal (±15–20 menit). Soalnya otomatis dipilih dari materi yang paling lemah, dan soal yang salah akan muncul lagi setelah 1, 3, dan 7 hari supaya benar-benar nempel. Dua minggu lagi kita kontrol: apakah targetmu tercapai?</p>' +
-      (E.dosisSelesai() ? '' : '<button class="utama besar" data-act="mulaiDosis">Mulai dosis pertama</button>') + '</div>';
+      (E.dosisSelesai() ? '' : terbuka() ? '<button class="utama besar" data-act="mulaiDosis">Mulai dosis pertama</button>' : '<button class="utama besar" data-go="beli">Buka resepnya bersama Ayah/Bunda</button>') + '</div>';
     if (S.terakhir) h += '<button class="tipis" data-act="lihatBahas">Lihat pembahasan semua soal</button> ';
     h += '<button class="tipis" data-go="ortu">🔒 Laporan untuk orang tua</button> <button class="utama" data-go="beranda">Ke beranda</button>';
     tampil(h);
@@ -454,6 +514,10 @@
     t += '- Materi perlu terapi: ' + (TKA.URUT_MATERI.filter(function (m) { return E.kesehatan(m).status === 'merah'; }).map(function (m) { return TKA.MATERI[m].nama; }).join(', ') || 'tidak ada') + '\n';
     if (kl.length) t += '- Kebiasaan salah: ' + kl.map(function (k) { return k.nama; }).join('; ') + '\n';
     if (R.length) t += '- Perlu perhatian: ' + R.map(function (r) { return r.t; }).join(' ') + '\n';
+    var hariMisi = Object.keys(S.harian).filter(function (d) { return S.harian[d].dosis; }).length;
+    var awal = S.tes.filter(function (x) { return x.jenis === 'diag' && x.pred; })[0], kt = S.tes.filter(function (x) { return x.jenis === 'kontrol' && x.pred; }).pop();
+    t += '- Hari misi selesai sejak mulai: ' + hariMisi + ' hari\n';
+    if (awal && kt) t += '- Perkiraan awal ke kontrol terakhir: ' + ['mat', 'bi'].map(function (m) { return TKA.MAPEL[m].nama + ' ' + (awal.pred[m] ? awal.pred[m].nilai : '-') + ' ke ' + (kt.pred[m] ? kt.pred[m].nilai : '-'); }).join(', ') + '\n';
     return t;
   }
   V.ortu = function (arg) {
@@ -516,7 +580,8 @@
     masuk: function () {
       var k = el('kode').value, h = TKA.cekKode(k);
       if (!h) { el('pesan').textContent = 'Kode belum cocok. Periksa lagi huruf dan angkanya (contoh: AB3K-7QXZ).'; return; }
-      S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); APP.ke('beranda');
+      S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.lacak('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' });
+      try { sessionStorage.removeItem('tka-pembeli'); } catch (e) {} PRATINJAU = false; APP.ke('beranda');
     },
     keKunci: function () { APP.ke('kunci'); },
     simpanProfil: function () {
@@ -616,8 +681,10 @@
   APP.mulai = function () {
     S = E.muat();
     document.addEventListener('click', function (e) {
+      var lk = e.target.closest('[data-lacak]'); if (lk) TKA.lacak(lk.dataset.lacak);
       var b = e.target.closest('[data-act],[data-go]'); if (!b || b.disabled) return;
       if (b.dataset.go) { if (S.berjalan && layar === 'tes') E.simpan(); APP.ke(b.dataset.go, b.dataset.arg); }
+      else if (AKSI_BERBAYAR[b.dataset.act] && !terbuka()) APP.ke('beli');
       else if (aksi[b.dataset.act]) aksi[b.dataset.act](b);
     });
     APP.ke('beranda');

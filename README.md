@@ -51,6 +51,15 @@ Domain sendiri bisa ditambahkan belakangan di pengaturan Pages atau Netlify.
 
 Saat ini `js/setelan.js` berisi `TKA.TANPA_KODE = true`, jadi aplikasi bisa dibuka tanpa kode akses untuk uji coba. **Sebelum dijual, ubah menjadi `false`** dan naikkan `VERSI` di `sw.js`.
 
+### Alur jualan
+
+- `landing/` adalah halaman iklan Meta. Arahkan iklan ke `https://imamupayanto.github.io/diagnosa-tka-sd/landing/`.
+- Pemeriksaan awal gratis untuk semua orang. Program harian, materi, kontrol, dan simulasi terbuka setelah kode akses dimasukkan.
+- Setelah pemeriksaan, orang tua melihat halaman hasil dengan tombol WhatsApp yang sudah berisi hasil anaknya.
+- Nomor WhatsApp, harga, harga coret, dan syarat garansi diatur di `js/setelan.js` (`TKA.JUAL`). Nomor saat ini masih dummy.
+- Untuk melihat tampilan calon pembeli selama mode uji, buka aplikasi dengan `?pembeli` di akhir alamat.
+- Meta Pixel belum dipasang. Tempel kodenya di `<head>` `landing/index.html` dan `index.html`; aplikasi sudah mengirim kejadian CompleteRegistration, ViewContent, Contact, dan Purchase.
+
 ## Menambah kode akses
 
 1. Buka `buat-kode.html` di folder PRIVAT (dobel klik).
