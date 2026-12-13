@@ -1,6 +1,6 @@
 /* Penyimpan offline: semua file aplikasi disimpan agar bisa dipakai tanpa internet.
    Naikkan nomor VERSI setiap kali mengunggah versi baru. */
-var VERSI = 'tkasd-6';
+var VERSI = 'tkasd-7';
 var FILE = ['./', 'index.html', 'css/style.css', 'manifest.webmanifest', 'img/ikon-192.png', 'img/ikon-512.png', 'font/nunito-latin.woff2',
   'js/setelan.js', 'js/dasar.js', 'js/materi.js', 'js/soal-mat.js', 'js/soal-mat2.js', 'js/soal-bi.js', 'js/soal-bi2.js', 'js/pelajaran.js', 'js/sha256.js', 'js/kode.js', 'js/engine.js', 'js/app.js'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSI).then(function (c) { return c.addAll(FILE); }).then(function () { return self.skipWaiting(); })); });

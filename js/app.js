@@ -93,7 +93,7 @@
     if (E.susulanBoleh()) h += '<button class="k-tombol k-susul" data-act="mulaiSusulan"><span class="k-ikon">⏪</span><span><b>Dosis susulan</b><small>Kamu melewatkan ' + tl + ' hari minggu ini. Tebus 1 hari sekarang (10 soal).</small></span></button>';
     h += '<button class="k-tombol" data-act="latih" data-m="' + lemah + '"><span class="k-ikon">' + TKA.MATERI[lemah].ikon + '</span><span><b>Latih materi terlemah</b><small>' + TKA.MATERI[lemah].nama + ', 5 soal</small></span></button>';
     h += '<button class="k-tombol" data-act="mulaiUlang"' + (nU ? '' : ' disabled') + '><span class="k-ikon">🔁</span><span><b>Ulangi soal yang salah</b><small>' + (nU ? Math.min(10, nU) + ' soal sudah waktunya diulang' : 'Belum ada soal yang waktunya diulang') + '</small></span></button>';
-    h += '<button class="k-tombol" data-act="mulaiTantangan"><span class="k-ikon">⚡</span><span><b>Tantangan campuran</b><small>10 soal dari semua materi, sedikit lebih sulit</small></span></button>';
+    h += '<button class="k-tombol" data-act="mulaiTantangan"><span class="k-ikon">⚡</span><span><b>Tantangan campuran</b><small>10 soal dari semua materi, sedikit lebih sulit' + (S.rekor ? '. Rekormu: ' + S.rekor + ' benar' : '') + '</small></span></button>';
     return h + '</div>';
   }
   function konfeti() {
@@ -189,7 +189,7 @@
     if (TKA.TANPA_KODE) h += '<div class="mode-uji">🧪 Mode uji: ' + (PRATINJAU ? 'tampilan calon pembeli' : 'tanpa kode akses') + '</div>';
     h += '<div class="hero"><div class="h-kiri"><div class="h-halo">Halo, ' + esc(S.profil.nama) + ' 👋</div><div class="h-fase">' + f.nama + '</div></div>' +
       '<div class="h-hitung"><b>' + (s > 0 ? s : '0') + '</b><span>' + (s > 0 ? 'hari lagi TKA' : 'Hari TKA!') + '</span></div>' +
-      (E.diagSelesai() ? '<div class="h-streak">🔥 ' + rt + ' hari beruntun</div>' : '') + '</div>';
+      (E.diagSelesai() ? '<div class="h-streak">' + (rt > 0 ? '🔥 ' + rt + ' hari beruntun' : '📅 ' + Object.keys(S.harian).filter(function (d) { return S.harian[d].dosis; }).length + ' hari sudah belajar') + '</div>' : '') + '</div>';
     if (S.berjalan) {
       h += '<div class="kartu sorot"><b>Ada yang belum selesai</b><p>' + esc(S.berjalan.tes.nama) + ', soal ' + (S.berjalan.idx + 1) + ' dari ' + S.berjalan.tes.items.length + '.</p><button class="utama" data-act="lanjut">Lanjutkan</button> <button class="tipis" data-act="batalTes">Batalkan</button></div>';
     }
@@ -207,14 +207,16 @@
         '<button class="utama besar" data-go="beli">Tunjukkan ke Ayah/Bunda</button><p class="tengah kecil"><button class="tautan" data-go="kunci">Sudah punya kode akses?</button></p></div>';
       tampil(h); return;
     }
-    var selesai = E.dosisSelesai(), ringan = E.hariRingan(), target = ringan ? 5 : 10, hr = S.harian[E.hariIni()] || { n: 0 };
-    var rk = E.peringkatLemah(), nU = Math.min(ringan ? 1 : 2, E.ulangJatuhTempo().length);
+    var selesai = E.dosisSelesai(), ringan = E.hariRingan(), tg = E.targetHariIni(), target = tg.n, hr = S.harian[E.hariIni()] || { n: 0 };
+    var rk = E.peringkatLemah(), nU = Math.min(target === 5 ? 1 : 2, E.ulangJatuhTempo().length);
     h += '<div class="kartu misi' + (selesai ? ' tuntas' : '') + '"><div class="baris-misi">' + cincin(selesai ? 1 : 0, selesai ? '✓' : target, selesai ? 'var(--hijau)' : 'var(--oranye)') + '<div>' +
-      '<div class="m-label">' + (ringan ? 'Misi ringan hari ini' : 'Misi hari ini') + '</div>';
+      '<div class="m-label">' + ({ ringan: 'Misi ringan hari ini', kembali: 'Selamat datang kembali!', juara: '🏆 Misi juara hari ini' }[tg.jenis] || 'Misi hari ini') + '</div>';
     if (selesai) h += '<h2>Misi selesai! 🎉</h2><p>Kamu sudah mengerjakan ' + hr.n + ' soal hari ini.</p></div></div><h3>Mau kejar ketinggalan?</h3>' + blokKejar();
     else {
-      h += '<h2>' + target + ' soal, ±' + (ringan ? '10' : '15–20') + ' menit</h2><p>Fokus: ' + TKA.MATERI[rk[0].m].ikon + ' <b>' + PENDEK[rk[0].m] + '</b> dan ' + TKA.MATERI[rk[1].m].ikon + ' <b>' + PENDEK[rk[1].m] + '</b>' +
-        (nU ? ', plus ' + nU + ' soal yang dulu salah' : '') + '.</p></div></div>' +
+      h += '<h2>' + target + ' soal, ±' + (target === 5 ? '10' : '15–20') + ' menit</h2>' + (tg.jenis === 'juara' ? '<p>Semua soal tingkat tersulit. Targetmu: <b>nilai 90 ke atas</b>.</p></div></div>' :
+        '<p>Fokus: ' + TKA.MATERI[rk[0].m].ikon + ' <b>' + PENDEK[rk[0].m] + '</b> dan ' + TKA.MATERI[rk[1].m].ikon + ' <b>' + PENDEK[rk[1].m] + '</b>' +
+        (nU ? ', plus ' + nU + ' soal yang dulu salah' : '') + '.</p></div></div>') +
+        (tg.jenis === 'kembali' ? '<p class="kecil">Kamu sempat libur beberapa hari. Tidak apa-apa! Hari ini cukup 5 soal dulu, dimulai dari yang paling mudah.</p>' : '') +
         (ringan ? '<p class="kecil">Sedang ' + esc(ringan.nama) + ': cukup 5 soal. Runtutanmu tidak putus kalau terlewat.</p>' : '') +
         '<button class="utama besar" data-act="mulaiDosis">Mulai misi</button>';
       var sb = E.saranBelajar(rk[0].m);
@@ -323,8 +325,9 @@
     var B = S.berjalan, b = 0, n = 0;
     B.tes.items.forEach(function (it, i) { if (B.cek[i]) { n++; if (E.nilai(it, B.jawab[i])) b++; } });
     var jenis = B.tes.jenis; S.berjalan = null;
+    var rekorBaru = jenis === 'tantangan' && b > (S.rekor || 0); if (rekorBaru) S.rekor = b;
     E.catatDosis(b, n, jenis);
-    APP.ke('hasilLatihan', { b: b, n: n, jenis: jenis });
+    APP.ke('hasilLatihan', { b: b, n: n, jenis: jenis, rekor: rekorBaru });
   }
   V.jeda = function () {
     tampil('<div class="tengah"><div class="logo">☕</div><h1>Bagian Matematika selesai</h1><p>Istirahat sebentar, minum air, lalu lanjut ke Bahasa Indonesia. Waktu belum berjalan sampai kamu menekan tombol.</p><button class="utama" data-act="lanjut">Mulai Bahasa Indonesia</button></div>', false);
@@ -381,6 +384,7 @@
       (misi ? '<div class="m-label">' + (r.jenis === 'susulan' ? 'Satu hari berhasil ditebus' : 'Misi hari ini selesai') + '</div>' : '') +
       '<h1>' + pujian + '</h1>' + cincin(pr, '<b>' + r.b + '</b><small>dari ' + r.n + '</small>', pr >= 0.8 ? 'var(--hijau)' : pr >= 0.5 ? 'var(--oranye)' : 'var(--merah)') + '<p>soal benar</p>' +
       (misi ? '<p class="streak-besar">🔥 ' + rt + ' hari beruntun</p>' : '') +
+      (r.rekor ? '<p class="streak-besar">🏆 Rekor baru tantangan: ' + r.b + ' benar!</p>' : '') +
       (pr < 1 ? '<p class="kecil">Soal yang salah akan muncul lagi besok, lalu 3 dan 7 hari lagi. Itu cara paling ampuh supaya tidak lupa.</p>' : '') + '</div>';
     if (E.dosisSelesai()) h += '<h3>Masih semangat? Kejar ketinggalan:</h3>' + blokKejar();
     h += '<div class="tengah"><button class="utama" data-go="beranda">Ke beranda</button></div>';
