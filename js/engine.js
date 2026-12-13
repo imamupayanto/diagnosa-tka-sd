@@ -87,11 +87,12 @@
     }
     return null;
   };
-  E.catat = function (it, jawab, sumber) {
-    var ok = E.nilai(it, jawab);
-    E.S.riwayat.push({ d: E.hariIni(), m: it.materi, p: it.mapel, ok: ok ? 1 : 0, s: sumber, g: it.mapel === 'bi' ? it.id : null, l: it.level, x: ok ? null : E.polaSalah(it, jawab) });
+  // bantuan: benar setelah melihat petunjuk dihitung belum mandiri, jadi soalnya diulang lagi nanti
+  E.catat = function (it, jawab, sumber, bantuan) {
+    var ok = E.nilai(it, jawab), mandiri = ok && !bantuan;
+    E.S.riwayat.push({ d: E.hariIni(), m: it.materi, p: it.mapel, ok: mandiri ? 1 : 0, s: sumber, g: it.mapel === 'bi' ? it.id : null, l: it.level, x: ok ? null : E.polaSalah(it, jawab) });
     E.S.jumlah = (E.S.jumlah || 0) + 1;
-    E.catatUlang(it, ok);
+    E.catatUlang(it, mandiri);
     if (E.S.riwayat.length > 2500) E.S.riwayat = E.S.riwayat.slice(-2500);
     return ok;
   };
@@ -227,14 +228,20 @@
   }
 
   // Tes diagnosa awal: sengaja sedikit lebih sulit dari TKA, dan aplikasi mengatakannya terus terang
-  E.buatDiag = function () {
+  // mode: tanpa argumen = lengkap 30 soal; 'kilat' = 12 soal gratis (±15 menit); 'lanjutan' = 18 soal sisanya setelah membeli
+  var KILAT_MAT = [0, 2, 4, 5, 7, 9, 12, 14], KILAT_BI = ['t02-1', 't02-2', 't02-3', 't02-4'];
+  E.buatDiag = function (mode) {
     var r = U.rng(20270405), items = [];
     var rencana = [['pecahan', 3, 2], ['pecahan', 2, 1], ['operasi', 3, 1], ['operasi', 2, 1], ['kpk', 3, 1], ['kpk', 2, 1],
       ['geometri', 3, 2], ['geometri', 2, 1], ['ukur', 3, 2], ['ukur', 2, 1], ['data', 3, 1], ['data', 2, 1]];
-    rencana.forEach(function (x) { for (var i = 0; i < x[2]; i++) items.push(TKA.soalMat(r, x[0], x[1])); });
-    TKA.semuaSoalBI().forEach(function (it) { if (['t01', 't02', 't03'].indexOf(it.bacaan) >= 0) items.push(it); });
+    rencana.forEach(function (x) { for (var i = 0; i < x[2]; i++) { var it = TKA.soalMat(r, x[0], x[1]); it.kilat = KILAT_MAT.indexOf(items.length) >= 0; items.push(it); } });
+    TKA.semuaSoalBI().forEach(function (it) { if (['t01', 't02', 't03'].indexOf(it.bacaan) >= 0) { it = Object.assign({}, it, { kilat: KILAT_BI.indexOf(it.id) >= 0 }); items.push(it); } });
+    if (mode === 'kilat') return { jenis: 'diag', kilat: true, nama: 'Cek Kilat', items: rapikan(items.filter(function (i) { return i.kilat; })), waktu: { mat: 10 * 60, bi: 8 * 60 } };
+    if (mode === 'lanjutan') return { jenis: 'diag', lanjutan: true, nama: 'Pemeriksaan Lengkap', items: rapikan(items.filter(function (i) { return !i.kilat; })), waktu: { mat: 30 * 60, bi: 35 * 60 } };
     return { jenis: 'diag', nama: 'Tes Diagnosa Awal', items: rapikan(items), waktu: { mat: 45 * 60, bi: 45 * 60 } };
   };
+  // sudah cek kilat tetapi pemeriksaan lengkapnya belum
+  E.diagKilatSaja = function () { return E.S.tes.some(function (t) { return t.jenis === 'diag' && t.kilat; }); };
   E.buatKontrol = function () {
     var r = U.rng(seedDari('kontrol' + E.hariIni() + E.S.seed)), items = [], sudah = {};
     MAT.forEach(function (m) { items.push(TKA.soalMat(r, m, 2)); items.push(TKA.soalMat(r, m, 2)); });
@@ -371,7 +378,14 @@
       var pm = perMateri[it.materi] = perMateri[it.materi] || { b: 0, n: 0 }; pm.n++; if (ok) pm.b++;
     });
     var hasil = { jenis: tes.jenis, nama: tes.nama, tgl: E.hariIni(), skor: skor, perMateri: perMateri };
-    E.S.tes.push(hasil);
+    if (tes.kilat) hasil.kilat = true;
+    var lama = tes.lanjutan && E.S.tes.filter(function (t) { return t.jenis === 'diag' && t.kilat; })[0];
+    if (lama) {
+      // gabungkan dengan cek kilat menjadi satu pemeriksaan lengkap 30 soal
+      ['mat', 'bi'].forEach(function (m) { lama.skor[m].b += skor[m].b; lama.skor[m].n += skor[m].n; });
+      Object.keys(perMateri).forEach(function (m) { var a = lama.perMateri[m] = lama.perMateri[m] || { b: 0, n: 0 }; a.b += perMateri[m].b; a.n += perMateri[m].n; });
+      delete lama.kilat; lama.nama = 'Tes Diagnosa Awal'; lama.tgl = E.hariIni(); hasil = lama;
+    } else E.S.tes.push(hasil);
     if (tes.jenis === 'diag' && !E.S.mulai) E.S.mulai = E.hariIni();
     E.cekLencana();
     E.simpan();

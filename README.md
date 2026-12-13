@@ -54,7 +54,7 @@ Saat ini `js/setelan.js` berisi `TKA.TANPA_KODE = true`, jadi aplikasi bisa dibu
 ### Alur jualan
 
 - `landing/` adalah halaman iklan Meta. Arahkan iklan ke `https://imamupayanto.github.io/diagnosa-tka-sd/landing/`.
-- Pemeriksaan awal gratis untuk semua orang. Program harian, materi, kontrol, dan simulasi terbuka setelah kode akses dimasukkan.
+- Cek kilat gratis (12 soal, ±15 menit) untuk semua orang; pemeriksaan lengkap 18 soal sisanya terbuka setelah membeli. Pengunjung dari browser Facebook/Instagram diajak pindah ke Chrome/Safari, dan hasilnya ikut pindah. Program harian, materi, kontrol, dan simulasi terbuka setelah kode akses dimasukkan.
 - Setelah pemeriksaan, orang tua melihat halaman hasil dengan tombol WhatsApp yang sudah berisi hasil anaknya.
 - Nomor WhatsApp, harga, harga coret, dan syarat garansi diatur di `js/setelan.js` (`TKA.JUAL`). Nomor saat ini masih dummy.
 - Untuk melihat tampilan calon pembeli selama mode uji, buka aplikasi dengan `?pembeli` di akhir alamat.
