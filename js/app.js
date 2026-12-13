@@ -536,8 +536,7 @@
   };
 
   // ---------- peta materi ----------
-  // Peta materi berbentuk jalur: 9 pos tersambung jalan berkelok
-  var POS_X = [22, 52, 80, 58, 26, 46, 78, 54, 24];
+  // Peta materi berbentuk peta pikiran: TKA SD -> 2 mapel -> 9 materi
   function kartuPos(m) {
     var k = E.kesehatan(m), pc = k.p == null ? null : Math.round(k.p * 100), M = TKA.MATERI[m];
     return '<div class="pos-info p-' + k.status + '"><div class="baris"><div class="m-judul"><span class="m-ikon">' + M.ikon + '</span><b>' + M.nama + '</b></div><button class="tipis kecil" data-act="tutupPos" aria-label="Tutup">✕</button></div>' +
@@ -545,21 +544,21 @@
       '<div class="pi-tombol"><button class="utama" data-act="latih" data-m="' + m + '">Latih 5 soal</button><button class="tipis" data-go="belajar" data-arg="' + m + '">📘 Pelajari</button></div></div>';
   }
   V.peta = function () {
-    var urut = TKA.URUT_MATERI, dy = 104, top = 70, rk = E.diagSelesai() ? E.peringkatLemah()[0].m : null;
-    var titik = urut.map(function (m, i) { return { x: POS_X[i % POS_X.length], y: top + i * dy + (TKA.MATERI[m].mapel === 'bi' ? 50 : 0) }; });
-    var H = titik[titik.length - 1].y + 70, d = 'M' + titik[0].x + ' ' + titik[0].y;
-    for (var i = 1; i < titik.length; i++) { var p = titik[i - 1], q = titik[i], t = (q.y - p.y) / 2; d += ' C' + p.x + ' ' + (p.y + t) + ' ' + q.x + ' ' + (q.y - t) + ' ' + q.x + ' ' + q.y; }
-    var h = '<h1>Peta Materi</h1><div class="peta-legenda"><span><i class="titik" style="background:var(--hijau)"></i>Kuat</span><span><i class="titik" style="background:var(--kuning)"></i>Hampir</span><span><i class="titik" style="background:var(--merah)"></i>Lemah</span><span><i class="titik" style="background:var(--abu)"></i>Belum</span></div>';
-    h += '<div class="peta-jalur" style="height:' + H + 'px"><svg viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '" class="jalan-dasar"/><path d="' + d + '" class="jalan-garis"/></svg>';
-    var biMulai = urut.filter(function (m) { return TKA.MATERI[m].mapel === 'mat'; }).length;
-    h += '<div class="peta-bab" style="top:8px">' + TKA.MAPEL.mat.ikon + ' Matematika</div><div class="peta-bab" style="top:' + (titik[biMulai].y - 66) + 'px">' + TKA.MAPEL.bi.ikon + ' Bahasa Indonesia</div>';
-    urut.forEach(function (m, i) {
-      var k = E.kesehatan(m), pc = k.p == null ? null : Math.round(k.p * 100);
-      h += '<button class="pos p-' + k.status + (m === rk ? ' mulai' : '') + '" style="left:' + titik[i].x + '%;top:' + titik[i].y + 'px" data-act="pilihPos" data-m="' + m + '">' +
-        (m === rk ? '<span class="pos-bendera">Mulai di sini</span>' : '') + '<span class="pos-bulat">' + TKA.MATERI[m].ikon + '</span><span class="pos-nama">' + PENDEK[m] + '</span>' +
-        (pc != null ? '<span class="pos-pc">' + pc + '%</span>' : '') + '</button>';
+    var no = {};
+    if (E.diagSelesai()) E.peringkatLemah().filter(function (x) { return x.k.status === 'merah' || x.k.status === 'kuning'; }).slice(0, 3).forEach(function (x, i) { no[x.m] = i + 1; });
+    var h = '<h1>Peta Materi</h1><div class="peta-legenda"><span><i class="titik" style="background:var(--hijau)"></i>Kuat</span><span><i class="titik" style="background:var(--kuning)"></i>Hampir</span><span><i class="titik" style="background:var(--merah)"></i>Lemah</span><span><i class="titik" style="background:var(--abu)"></i>Belum dicoba</span></div>';
+    h += '<p class="pp-petunjuk">' + (Object.keys(no).length ? 'Mulai dari nomor 1. Ketuk kotaknya untuk latihan.' : 'Ketuk kotak materi untuk latihan.') + '</p>';
+    h += '<div class="pp"><div class="pp-akar">🎯 TKA SD</div><div class="pp-batang"></div><div class="pp-cabang">';
+    ['mat', 'bi'].forEach(function (mp) {
+      h += '<div class="pp-kol"><div class="pp-mapel">' + TKA.MAPEL[mp].ikon + ' ' + (mp === 'mat' ? 'Matematika' : 'B. Indonesia') + '</div><div class="pp-anak">';
+      TKA.URUT_MATERI.filter(function (m) { return TKA.MATERI[m].mapel === mp; }).forEach(function (m) {
+        var k = E.kesehatan(m), pc = k.p == null ? null : Math.round(k.p * 100);
+        h += '<button class="pp-simpul p-' + k.status + '" data-act="pilihPos" data-m="' + m + '">' + (no[m] ? '<span class="pp-no n' + no[m] + '">' + no[m] + '</span>' : '') +
+          '<span class="pp-ikon">' + TKA.MATERI[m].ikon + '</span><span class="pp-teks"><b>' + PENDEK[m] + '</b><small>' + (pc != null ? pc + '% benar' : 'belum dicoba') + '</small></span></button>';
+      });
+      h += '</div></div>';
     });
-    h += '</div><div id="pos-lembar" class="pos-lembar"></div>';
+    h += '</div></div><div id="pos-lembar" class="pos-lembar"></div>';
     h += '<div class="kartu"><h2>Perkembangan nilaimu</h2>' + grafikRiwayat() + '</div>';
     tampil(h);
   };
@@ -787,8 +786,8 @@
       k.querySelector('.jawab-contoh').classList.remove('tutup'); b.remove();
     },
     latihPelajaran: function (b) { if (S.berjalan && !confirm('Ada soal yang belum selesai. Ganti dengan latihan ini? Kemajuan soal itu akan hilang.')) return; mulaiTes(E.latihanPelajaran(b.dataset.id)); },
-    pilihPos: function (b) { var L = el('pos-lembar'); if (!L) return; L.innerHTML = kartuPos(b.dataset.m); L.classList.add('buka'); },
-    tutupPos: function () { var L = el('pos-lembar'); if (L) { L.classList.remove('buka'); L.innerHTML = ''; } },
+    pilihPos: function (b) { var L = el('pos-lembar'); if (!L) return; L.innerHTML = kartuPos(b.dataset.m); L.classList.add('buka'); [].forEach.call(document.querySelectorAll('.pp-simpul'), function (x) { x.classList.toggle('dipilih', x === b); }); },
+    tutupPos: function () { var L = el('pos-lembar'); if (L) { L.classList.remove('buka'); L.innerHTML = ''; } [].forEach.call(document.querySelectorAll('.pp-simpul.dipilih'), function (x) { x.classList.remove('dipilih'); }); },
     latih: function (b) { if (S.berjalan && !confirm('Ada tes yang belum selesai. Ganti dengan latihan ini? Kemajuan tes itu akan hilang.')) return; mulaiTes(E.latihanMateri(b.dataset.m, 5)); },
     lanjut: function () { APP.ke('tes'); },
     batalTes: function () { if (confirm('Batalkan dan hapus kemajuan ' + S.berjalan.tes.nama + '?')) { S.berjalan = null; E.simpan(); APP.ke('beranda'); } },
