@@ -31,7 +31,7 @@
   }
   APP.ke = function (nama, arg) {
     if (timer) { clearInterval(timer); timer = null; }
-    if (!S.akses) nama = 'kunci';
+    if (!S.akses && !TKA.TANPA_KODE) nama = 'kunci';
     else if (!S.profil && nama !== 'tentang') nama = 'profil';
     if (nama !== 'ortu') ortuBuka = false;
     layar = nama;
@@ -133,6 +133,7 @@
   // ---------- beranda (untuk siswa) ----------
   V.beranda = function () {
     var s = E.sisaHari(), f = E.fase(), rt = E.runtutan(), h = '';
+    if (TKA.TANPA_KODE) h += '<div class="mode-uji">🧪 Mode uji: tanpa kode akses</div>';
     h += '<div class="hero"><div class="h-kiri"><div class="h-halo">Halo, ' + esc(S.profil.nama) + ' 👋</div><div class="h-fase">' + f.nama + '</div></div>' +
       '<div class="h-hitung"><b>' + (s > 0 ? s : '0') + '</b><span>' + (s > 0 ? 'hari lagi TKA' : 'Hari TKA!') + '</span></div>' +
       (E.diagSelesai() ? '<div class="h-streak">🔥 ' + rt + ' hari beruntun</div>' : '') + '</div>';
@@ -498,7 +499,7 @@
     ortuLupaBuka: function () { V.ortu('lupa'); },
     ortuLupa: function () {
       var h = TKA.cekKode(el('o-kode').value);
-      if (!h || !S.akses || h !== S.akses.h) { el('pesan').textContent = 'Kode akses tidak cocok dengan kode yang dipakai di perangkat ini.'; return; }
+      if (!h || (S.akses && h !== S.akses.h)) { el('pesan').textContent = 'Kode akses tidak cocok dengan kode yang dipakai di perangkat ini.'; return; }
       S.ortu = null; E.simpan(); V.ortu();
     },
     ortuKunci: function () { ortuBuka = false; APP.ke('beranda'); },

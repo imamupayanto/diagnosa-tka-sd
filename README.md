@@ -45,6 +45,10 @@ Karena repo publik, siapa pun bisa melihat kode aplikasinya. Daftar kode akses t
 
 Domain sendiri bisa ditambahkan belakangan di pengaturan Pages atau Netlify.
 
+## Mode uji tanpa kode
+
+Saat ini `js/setelan.js` berisi `TKA.TANPA_KODE = true`, jadi aplikasi bisa dibuka tanpa kode akses untuk uji coba. **Sebelum dijual, ubah menjadi `false`** dan naikkan `VERSI` di `sw.js`.
+
 ## Menambah kode akses
 
 1. Buka `buat-kode.html` di folder PRIVAT (dobel klik).
