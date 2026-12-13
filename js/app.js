@@ -15,8 +15,10 @@
 
   // ---------- kerangka ----------
   function tampil(html, nav) {
-    el('isi').innerHTML = html;
+    var isi = el('isi'); isi.innerHTML = html;
+    isi.classList.remove('masuk'); void isi.offsetWidth; isi.classList.add('masuk');
     el('nav').style.display = nav === false ? 'none' : '';
+    hitungNaik();
     document.querySelectorAll('#nav button').forEach(function (b) { b.classList.toggle('aktif', b.dataset.go === (layar === 'pelajaran' ? 'belajar' : layar)); });
     window.scrollTo(0, 0);
   }
@@ -35,7 +37,7 @@
   try { if (PRATINJAU) sessionStorage.setItem('tka-pembeli', '1'); else PRATINJAU = sessionStorage.getItem('tka-pembeli') === '1'; } catch (e) {}
   function terbuka() { return !!S.akses || (TKA.TANPA_KODE && !PRATINJAU); }
   APP.terbuka = function () { return terbuka(); };
-  var LAYAR_GRATIS = { profil: 1, beranda: 1, tes: 1, jeda: 1, hasil: 1, bahas: 1, tentang: 1, kunci: 1, beli: 1, ortu: 1 };
+  var LAYAR_GRATIS = { analisis: 1, profil: 1, beranda: 1, tes: 1, jeda: 1, hasil: 1, bahas: 1, tentang: 1, kunci: 1, beli: 1, ortu: 1 };
   var AKSI_BERBAYAR = { mulaiDosis: 1, mulaiKontrol: 1, mulaiSim: 1, mulaiSusulan: 1, mulaiUlang: 1, mulaiTantangan: 1, latih: 1, latihPelajaran: 1, bukaPelajaran: 1, mulaiLanjutan: 1 };
   APP.ke = function (nama, arg) {
     if (timer) { clearInterval(timer); timer = null; }
@@ -46,6 +48,42 @@
     (V[nama] || V.beranda)(arg);
   };
 
+  // ---------- ikon garis dan efek ----------
+  var GERAK = !!window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var IKON = {
+    awas: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',
+    perisai: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/>',
+    bintang: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/>',
+    stetoskop: '<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/>'
+  };
+  function ikon(k) { return '<svg class="ikon-garis" viewBox="0 0 24 24" aria-hidden="true">' + (IKON[k] || '') + '</svg>'; }
+  // Angka bertanda data-hitung naik dari 0 saat layar dibuka
+  function hitungNaik() {
+    if (!GERAK || !window.requestAnimationFrame) return;
+    document.querySelectorAll('[data-hitung]').forEach(function (n) {
+      var akhir = +n.getAttribute('data-hitung'), t0 = null;
+      function langkah(t) {
+        if (t0 == null) t0 = t;
+        var k = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 3);
+        n.textContent = Math.round(akhir * e);
+        if (k < 1) requestAnimationFrame(langkah);
+      }
+      n.textContent = '0'; requestAnimationFrame(langkah);
+    });
+  }
+  // Meteran setengah lingkaran untuk perkiraan nilai satu mapel
+  function meteranBulat(mapel, pred, bawah) {
+    var M = TKA.MAPEL[mapel], rata = E.RATA_NASIONAL[mapel];
+    if (!pred) return '';
+    var v = pred.nilai, zona = v < rata ? 'merah' : v < rata + 15 ? 'kuning' : 'hijau';
+    var a = Math.PI * (1 - rata / 100), x1 = 60 + 41 * Math.cos(a), y1 = 60 - 41 * Math.sin(a), x2 = 60 + 57 * Math.cos(a), y2 = 60 - 57 * Math.sin(a);
+    return '<div class="gauge g-' + zona + '"><svg viewBox="0 0 120 68" aria-hidden="true">' +
+      '<path d="M11 60a49 49 0 0 1 98 0" class="g-latar" pathLength="100"/>' +
+      '<path d="M11 60a49 49 0 0 1 98 0" class="g-isi" pathLength="100" style="--sisa:' + (100 - v) + '"/>' +
+      '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" class="g-rata"/></svg>' +
+      '<div class="g-angka"><b data-hitung="' + v + '">' + v + '</b><span>dari 100</span></div>' +
+      '<div class="g-nama">' + M.ikon + ' ' + M.nama + '</div><div class="g-ket">' + (bawah || '') + '</div></div>';
+  }
   // ---------- potongan tampilan ----------
   function kartuPembuat() {
     return '<div class="pembuat"><div class="foto"><img src="' + PEMBUAT.foto + '" alt="Foto ' + PEMBUAT.nama + '" onerror="this.remove()"><span>' + PEMBUAT.inisial + '</span></div>' +
@@ -117,6 +155,13 @@
   }
 
   var V = {};
+  V.analisis = function (a) {
+    var langkah = ['Memeriksa ' + a.n + ' jawaban', 'Mencocokkan dengan 37 pola kesalahan', 'Membandingkan dengan rata-rata nasional ' + E.RATA_NASIONAL.tahun, 'Menyusun resep latihan'];
+    tampil('<div class="analisis"><div class="a-pindai"><span></span><span></span>' + ikon('stetoskop') + '</div><h1>Menganalisis hasil ' + esc(S.profil.nama) + '</h1>' +
+      '<ul class="a-langkah">' + langkah.map(function (t, i) { return '<li style="animation-delay:' + (0.25 + i * 0.7) + 's">' + t + '</li>'; }).join('') + '</ul></div>', false);
+    setTimeout(function () { if (layar === 'analisis') APP.ke('hasil', a.idx); }, 3400);
+  };
+
 
   // ---------- kunci akses ----------
   V.kunci = function () {
@@ -406,7 +451,8 @@
     S.terakhir = { tes: tes, jawab: B.jawab };
     S.berjalan = null; E.simpan();
     if (tes.jenis === 'diag' && !S.akses) TKA.lacak('CompleteRegistration', { content_name: 'diagnosa' });
-    APP.ke('hasil', S.tes.indexOf(hasil));
+    var idxH = S.tes.indexOf(hasil);
+    if (GERAK) APP.ke('analisis', { idx: idxH, n: tes.items.length }); else APP.ke('hasil', idxH);
   }
   function selesaiLatihan() {
     var B = S.berjalan, b = 0, n = 0;
@@ -424,11 +470,16 @@
   V.hasil = function (i) {
     var idx = i == null ? S.tes.length - 1 : i, t = S.tes[idx]; if (!t) return APP.ke('beranda');
     var z = zonaTerburuk(), merahM = ['mat', 'bi'].filter(function (m) { var s = E.statusMapel(m); return s && s.zona === 'merah'; }).map(function (m) { return TKA.MAPEL[m].nama; });
-    var JUDUL = { merah: ['⚠️', 'Perlu terapi segera', 'Nilai perkiraanmu di <b>' + merahM.join(' dan ') + '</b> masih di bawah rata-rata nasional. Kalau dibiarkan, nilai TKA-mu bisa ikut di bawah rata-rata. Kabar baiknya: penyebabnya sudah ketemu, dan resepnya siap mulai hari ini.'],
-      kuning: ['🟡', 'Cukup, tapi belum aman', 'Nilaimu sudah di atas rata-rata nasional, tapi selisihnya tipis. Satu atau dua materi yang lemah bisa menurunkan nilai TKA-mu.'],
-      hijau: ['💚', 'Hasil yang bagus!', 'Nilaimu jauh di atas rata-rata nasional. Tugasmu sekarang: jaga dan tutup sisa kelemahan kecil.'] }[z] || ['🩺', 'Hasil pemeriksaan', ''];
-    var h = '<div class="vonis zona-' + z + '"><div class="v-ikon">' + JUDUL[0] + '</div><div class="kecil">' + esc(t.nama) + ' · ' + E.tglIndo(t.tgl) + '</div><h1>' + JUDUL[1] + '</h1><p>' + JUDUL[2] + '</p></div>';
-    h += '<div class="skor">' + ['mat', 'bi'].map(function (m) { var s = t.skor[m]; return s.n ? '<div><span>' + TKA.MAPEL[m].ikon + ' ' + TKA.MAPEL[m].nama + '</span><b>' + s.b + '/' + s.n + '</b><span>soal benar</span></div>' : ''; }).join('') + '</div>';
+    var JUDUL = { merah: [ikon('awas'), 'Perlu terapi segera', 'Nilai perkiraanmu di <b>' + merahM.join(' dan ') + '</b> masih di bawah rata-rata nasional. Kalau dibiarkan, nilai TKA-mu bisa ikut di bawah rata-rata. Kabar baiknya: penyebabnya sudah ketemu, dan resepnya siap mulai hari ini.'],
+      kuning: [ikon('perisai'), 'Cukup, tapi belum aman', 'Nilaimu sudah di atas rata-rata nasional, tapi selisihnya tipis. Satu atau dua materi yang lemah bisa menurunkan nilai TKA-mu.'],
+      hijau: [ikon('bintang'), 'Hasil yang bagus!', 'Nilaimu jauh di atas rata-rata nasional. Tugasmu sekarang: jaga dan tutup sisa kelemahan kecil.'] }[z] || [ikon('stetoskop'), 'Hasil pemeriksaan', ''];
+    var noLap = 'TKA-' + String(t.tgl || '').replace(/-/g, '').slice(2) + '-' + ('0' + (idx + 1)).slice(-2);
+    var h = '<div class="vonis zona-' + z + '"><div class="v-kop"><span>Laporan ' + esc(t.nama).toLowerCase() + '</span><span>No. ' + noLap + '</span></div>' +
+      '<div class="v-ikon">' + JUDUL[0] + '</div><div class="kecil">' + esc(S.profil.nama) + ' · ' + E.tglIndo(t.tgl) + '</div><h1>' + JUDUL[1] + '</h1><p>' + JUDUL[2] + '</p></div>';
+    var adaPred = t.pred && (t.pred.mat || t.pred.bi);
+    if (adaPred) h += '<div class="kartu gauge-kartu"><div class="m-label">Perkiraan nilai TKA</div><div class="gauge-baris">' + ['mat', 'bi'].map(function (m) {
+      var s = t.skor[m]; return s.n ? meteranBulat(m, t.pred[m], s.b + ' dari ' + s.n + ' soal benar') : ''; }).join('') + '</div><div class="kecil tengah">Garis tipis di busur = rata-rata nasional ' + E.RATA_NASIONAL.tahun + '</div></div>';
+    else h += '<div class="skor">' + ['mat', 'bi'].map(function (m) { var s = t.skor[m]; return s.n ? '<div><span>' + TKA.MAPEL[m].ikon + ' ' + TKA.MAPEL[m].nama + '</span><b>' + s.b + '/' + s.n + '</b><span>soal benar</span></div>' : ''; }).join('') + '</div>';
     if (t.jenis === 'diag') h += kartuDalamApp(true) + '<div class="info">' + (t.kilat ? 'Ini cek kilat 12 soal, jadi rentang perkiraannya masih lebar. Soalnya juga sengaja sedikit lebih sulit dari TKA. ' + (terbuka() ? 'Lengkapi pemeriksaan 18 soal lagi di beranda supaya perkiraannya lebih tepat.' : 'Pemeriksaan lengkap 18 soal lagi ada di dalam program.')
       : 'Tes ini sengaja sedikit lebih sulit dari TKA, jadi kemampuanmu yang sebenarnya bisa sedikit lebih tinggi. Tapi jangan tenang dulu: zona merah artinya ada materi yang benar-benar perlu diobati.') + '</div>';
     var sebelum = S.tes.slice(0, idx).filter(function (x) { return x.pred; }).pop();
@@ -436,7 +487,7 @@
       var naik = ['mat', 'bi'].map(function (m) { return t.pred[m] && sebelum.pred[m] ? { m: m, d: t.pred[m].nilai - sebelum.pred[m].nilai } : null; }).filter(Boolean);
       h += '<div class="kartu perubahan">' + naik.map(function (x) { return '<div class="' + (x.d > 0 ? 'naik' : x.d < 0 ? 'turun' : '') + '">' + TKA.MAPEL[x.m].ikon + ' ' + TKA.MAPEL[x.m].nama + ': <b>' + (x.d > 0 ? '▲ naik ' + x.d : x.d < 0 ? '▼ turun ' + (-x.d) : 'tetap') + '</b>' + (x.d ? ' poin' : '') + ' dari pemeriksaan sebelumnya</div>'; }).join('') + '</div>';
     }
-    h += '<div class="kartu"><h2>Perkiraan nilai TKA-mu</h2>' + meteran('mat') + meteran('bi') + '</div>';
+    h += '<div class="kartu"><h2>' + (adaPred ? 'Dibanding rata-rata nasional' : 'Perkiraan nilai TKA-mu') + '</h2>' + meteran('mat') + meteran('bi') + '</div>';
     h += '<div class="kartu"><h2>Hasil per materi</h2>' + TKA.URUT_MATERI.filter(function (m) { return t.perMateri[m]; }).map(function (m) {
       var pm = t.perMateri[m], p = pm.b / pm.n, st = p >= 0.75 ? 'hijau' : p >= 0.5 ? 'kuning' : 'merah';
       return '<div class="materi-baris"><span>' + TKA.MATERI[m].ikon + '</span><span>' + TKA.MATERI[m].nama + '<span class="u-bar b-' + st + '"><i style="width:' + Math.max(4, Math.round(p * 100)) + '%"></i></span></span><b>' + pm.b + '/' + pm.n + '</b></div>';

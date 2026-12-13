@@ -21,6 +21,7 @@ Aplikasi ini berupa file statis (HTML, CSS, JavaScript) tanpa server. Semua data
 | `js/sha256.js`, `js/kode.js` | Pemeriksa kode akses (hanya berisi sidik kode, bukan kodenya) |
 | `sw.js`, `manifest.webmanifest`, `img/` | Fitur offline dan ikon (bisa dipasang di layar HP) |
 | `font/nunito-latin.woff2` | Huruf Nunito (lisensi SIL Open Font License, boleh dipakai dan dibagikan) |
+| `font/jakarta-latin.woff2` | Huruf Plus Jakarta Sans untuk judul dan angka (lisensi SIL Open Font License) |
 
 Folder `diagnosa-tka-sd-PRIVAT` (terpisah) berisi daftar kode akses asli. **Jangan pernah diunggah.**
 
