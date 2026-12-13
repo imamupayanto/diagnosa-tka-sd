@@ -113,7 +113,7 @@
     if (ok) return;
     if (e) { e.t = 0; e.due = E.tambah(d, JEDA[0]); return; }
     Q.push({ k: k, m: it.materi, l: it.level || 2, t: 0, due: E.tambah(d, JEDA[0]) });
-    if (Q.length > 60) Q.splice(0, Q.length - 60);
+    if (Q.length > 20) Q.splice(0, Q.length - 20);
   };
   E.ulangJatuhTempo = function () {
     var d = E.hariIni();
@@ -163,18 +163,20 @@
     var n = Na + 0.3 * Nl;
     if (Na === 0) return null;
     var p = (Ba + 0.3 * Bl) / n, nilai = Math.round(p * 100);
-    var m = Math.max(3, Math.min(10, Math.round(30 / Math.sqrt(n))));
+    var m = Math.max(3, Math.min(15, Math.round(50 / Math.sqrt(n))));
     return { nilai: nilai, bawah: Math.max(0, nilai - m), atas: Math.min(100, nilai + m) };
   };
   E.RATA_NASIONAL = { mat: 43.41, bi: 60.14, tahun: 2026 };
+  // Hijau hanya kalau perkiraan terendahnya pun masih jelas di atas rata-rata
+  E.zonaNilai = function (p, rata) { return p.nilai < rata ? 'merah' : (p.nilai < rata + 15 || p.bawah < rata + 5) ? 'kuning' : 'hijau'; };
   // Posisi terhadap rata-rata nasional dan target kontrol berikutnya
   E.statusMapel = function (mapel) {
     var p = E.perkiraan(mapel); if (!p) return null;
     var rata = E.RATA_NASIONAL[mapel], gap = Math.round(rata - p.nilai);
-    var zona = p.nilai < rata ? 'merah' : p.nilai < rata + 15 ? 'kuning' : 'hijau';
+    var zona = E.zonaNilai(p, rata);
     var naik = p.nilai < rata ? Math.max(6, Math.round((rata - p.nilai) / 2)) : 5;
     return { p: p, rata: rata, gap: gap, zona: zona, target: Math.min(100, p.nilai + naik), naik: naik,
-      label: zona === 'merah' ? 'Di bawah rata-rata nasional' : zona === 'kuning' ? 'Sedikit di atas rata-rata' : 'Jauh di atas rata-rata' };
+      label: zona === 'merah' ? 'Di bawah rata-rata nasional' : zona === 'kuning' ? 'Belum aman' : 'Jauh di atas rata-rata' };
   };
 
   // ---------- jadwal ----------
@@ -281,19 +283,31 @@
   E.targetHariIni = function () {
     if (E.hariRingan()) return { n: 5, jenis: 'ringan' };
     if (E.baruKembali()) return { n: 5, jenis: 'kembali' };
-    return { n: 10, jenis: E.modeJuara() ? 'juara' : 'biasa' };
+    return { n: E.jumlahMisi(), jenis: E.modeJuara() ? 'juara' : 'biasa' };
+  };
+  // Misi diatur supaya selesai sekitar 15 menit: dari waktu 2 misi terakhir, 6 sampai 10 soal
+  E.jumlahMisi = function () {
+    var men = 0, n = 0, k = 0;
+    for (var i = 1; i <= 14 && k < 2; i++) { var h = E.S.harian[E.tambah(E.hariIni(), -i)]; if (h && h.menit && h.nDosis) { men += h.menit; n += h.nDosis; k++; } }
+    if (!n) return 10;
+    return Math.max(6, Math.min(10, Math.round(16 / (men / n))));
+  };
+  // Pembagian slot misi: 2 soal pembuka dari materi terkuat, lalu materi terlemah, materi kedua, dan soal yang dulu salah
+  E.bagiMisi = function (n, juara) {
+    var buka = !juara && n >= 6 ? 2 : 0, m = n - buka, c = m >= 7 ? 2 : m >= 5 ? 1 : 0, b = m >= 6 ? 2 : 1;
+    var due = E.ulangJatuhTempo().length, dekat = E.sisaHari() <= 14;
+    return { buka: buka, a: m - b - c, b: b, c: c, m: m, nU: Math.min(dekat ? 2 : c, due) };
   };
   function buatDosis(jenis) {
-    var susul = jenis === 'susulan', ringan = susul ? null : E.hariRingan(), tg = susul ? { n: 10, jenis: 'biasa' } : E.targetHariIni(), n = tg.n, rk = E.peringkatLemah(), s = E.sisaHari();
-    var juara = tg.jenis === 'juara';
-    var r = U.rng(seedDari(jenis + E.hariIni() + E.S.seed)), plan = [], sudah = {}, due = E.ulangJatuhTempo(), nU;
+    var susul = jenis === 'susulan', ringan = susul ? null : E.hariRingan(), tg = susul ? { n: E.jumlahMisi(), jenis: 'biasa' } : E.targetHariIni(), n = tg.n, rk = E.peringkatLemah(), s = E.sisaHari();
+    var juara = tg.jenis === 'juara', bg = E.bagiMisi(n, juara);
+    var r = U.rng(seedDari(jenis + E.hariIni() + E.S.seed)), plan = [], sudah = {}, due = E.ulangJatuhTempo(), nU = bg.nU;
+    n = bg.m;
     if (s <= 14) {
-      nU = Math.min(2, due.length);
       for (var i = 0; i < n - nU; i++) plan.push(rk[i % rk.length].m);
     } else {
-      var a = n === 5 ? 3 : 5, b = n === 5 ? 1 : 3, c = n - a - b;
+      var a = bg.a, b = bg.b, c = bg.c;
       var m1 = rk[0].m, m2 = rk[1].m;
-      nU = Math.min(c, due.length);
       for (var x = 0; x < a; x++) plan.push(m1);
       for (var y = 0; y < b; y++) plan.push(m2);
       var salah = E.S.riwayat.filter(function (h) { return !h.ok; }).slice(-20);
@@ -301,8 +315,13 @@
     }
     var items = plan.map(function (m) { return soalUntuk(r, m, juara ? 3 : E.levelUntuk(m), sudah); });
     due.slice(0, nU).forEach(function (e) { items.push(soalUlang(r, e)); });
+    var kuat = rk.filter(function (x) { return BI.indexOf(x.m) < 0; }), pembuka = [];
+    for (var o = 0; o < bg.buka && kuat.length; o++) {
+      var mk = kuat[kuat.length - 1 - (o % Math.min(2, kuat.length))].m, sp = TKA.soalMat(r, mk, Math.max(1, E.levelUntuk(mk) - 1));
+      if (sp) { sp.buka = 1; pembuka.push(sp); }
+    }
     var nama = susul ? 'Dosis Susulan' : ringan ? 'Dosis Ringan (' + ringan.nama + ')' : tg.jenis === 'kembali' ? 'Misi Kembali' : juara ? 'Misi Juara' : 'Dosis Hari Ini';
-    return { jenis: jenis, nama: nama, items: rapikan(items.filter(Boolean), !juara), latihan: true };
+    return { jenis: jenis, nama: nama, items: pembuka.concat(rapikan(items.filter(Boolean), !juara)), latihan: true };
   }
   E.dosisHariIni = function () { return buatDosis('dosis'); };
   E.dosisSusulan = function () { return buatDosis('susulan'); };
@@ -391,9 +410,11 @@
     E.simpan();
     return hasil;
   };
-  E.catatDosis = function (benar, jumlah, jenis) {
+  E.jam = function () { return Date.now(); };
+  E.catatDosis = function (benar, jumlah, jenis, ms) {
     var d = E.hariIni(), h = E.S.harian[d] = E.S.harian[d] || { n: 0, b: 0, dosis: 0 };
     h.n += jumlah; h.b += benar; if (jenis === 'dosis') h.dosis = 1;
+    if ((jenis === 'dosis' || jenis === 'susulan') && ms && jumlah) { h.menit = Math.round(ms / 6000) / 10; h.nDosis = jumlah; }
     if (jenis === 'susulan') {
       var t = E.hariTerlewat()[0]; h.susulan = 1;
       if (t) { var ht = E.S.harian[t] = E.S.harian[t] || { n: 0, b: 0, dosis: 0 }; ht.dosis = 2; h.susulKe = t; }
