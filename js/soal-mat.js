@@ -347,7 +347,7 @@
       : (tanyaK ? 'Sebuah kebun berbentuk persegi panjang berukuran ' + p + ' m × ' + l + ' m akan dipagari di sekelilingnya. Berapa meter pagar yang dibutuhkan?' : 'Lantai kamar berukuran ' + p + ' m × ' + l + ' m akan ditutup karpet seluruhnya. Berapa luas karpet yang dibutuhkan?');
     var sat = lv === 1 ? 'cm' : 'm';
     return mk(r, {
-      mapel: M, materi: 'geometri', level: lv, gen: 'geoPersegiPanjang', teks: teks,
+      mapel: M, materi: 'geometri', level: lv, gen: 'geoPersegiPanjang', teks: teks + TKA.gb.persegiPanjang(p, l, sat),
       benar: tanyaK ? K + ' ' + sat : L + ' ' + sat + '²',
       salah: tanyaK ? [[L + ' ' + sat, 'keliling-luas'], [(p + l) + ' ' + sat, 'keliling-luas'], [(2 * p + l) + ' ' + sat, 'salah-hitung']]
         : [[K + ' ' + sat + '²', 'keliling-luas'], [(p + l) + ' ' + sat + '²', 'keliling-luas'], [(L + p) + ' ' + sat + '²', 'salah-hitung']],
@@ -361,7 +361,7 @@
     var teks = lv === 1 ? 'Luas segitiga dengan alas ' + a + ' cm dan tinggi ' + t + ' cm adalah ...'
       : 'Sebuah bendera berbentuk segitiga memiliki alas ' + a + ' cm dan tinggi ' + t + ' cm. Berapa luas kain bendera itu?';
     return mk(r, {
-      mapel: M, materi: 'geometri', level: lv, gen: 'geoSegitiga', teks: teks,
+      mapel: M, materi: 'geometri', level: lv, gen: 'geoSegitiga', teks: teks + TKA.gb.segitiga(a, t, 'cm'),
       benar: fmt(L) + ' cm²', salah: [[fmt(a * t) + ' cm²', 'lupa-setengah'], [fmt(a + t) + ' cm²', 'keliling-luas'], [fmt(L / 2) + ' cm²', 'salah-hitung'], [fmt(2 * (a + t)) + ' cm²', 'keliling-luas']],
       bahas: 'Luas segitiga = alas × tinggi : 2 = ' + a + ' × ' + t + ' : 2 = ' + fmt(L) + ' cm².'
     });
@@ -370,7 +370,7 @@
     if (lv === 1) {
       var s = ri(r, 3, 12);
       return mk(r, {
-        mapel: M, materi: 'geometri', level: 1, gen: 'geoVolume', teks: 'Volume kubus dengan panjang rusuk ' + s + ' cm adalah ...',
+        mapel: M, materi: 'geometri', level: 1, gen: 'geoVolume', teks: 'Volume kubus dengan panjang rusuk ' + s + ' cm adalah ...' + TKA.gb.kubus(s, 'cm'),
         benar: fmt(s * s * s) + ' cm³', salah: [[fmt(s * 3) + ' cm³', 'volume-salah'], [fmt(s * s) + ' cm³', 'volume-salah'], [fmt(6 * s * s) + ' cm³', 'volume-salah'], [fmt(12 * s) + ' cm³', 'sifat-bangun']],
         bahas: 'Volume kubus = s × s × s = ' + s + ' × ' + s + ' × ' + s + ' = ' + fmt(s * s * s) + ' cm³.'
       });
@@ -381,13 +381,13 @@
       var cm3 = p * l * t;
       return mk(r, {
         mapel: M, materi: 'geometri', level: 3, gen: 'geoVolume',
-        teks: 'Sebuah akuarium berbentuk balok berukuran panjang ' + p + ' cm, lebar ' + l + ' cm, dan tinggi ' + t + ' cm. Jika diisi air sampai penuh, berapa liter air di dalamnya? (1 liter = 1.000 cm³)',
+        teks: 'Sebuah akuarium berbentuk balok berukuran panjang ' + p + ' cm, lebar ' + l + ' cm, dan tinggi ' + t + ' cm. Jika diisi air sampai penuh, berapa liter air di dalamnya? (1 liter = 1.000 cm³)' + TKA.gb.balok(p, l, t, 'cm'),
         benar: fmt(cm3 / 1000) + ' liter', salah: [[fmt(cm3) + ' liter', 'konversi-satuan'], [fmt(cm3 / 100) + ' liter', 'konversi-satuan'], [fmt((p + l + t)) + ' liter', 'volume-salah'], [fmt(p * l / 1000 * 10) + ' liter', 'volume-salah']],
         bahas: 'Volume = ' + p + ' × ' + l + ' × ' + t + ' = ' + fmt(cm3) + ' cm³. Karena 1 liter = 1.000 cm³, maka ' + fmt(cm3) + ' : 1.000 = ' + fmt(cm3 / 1000) + ' liter.'
       });
     }
     return mk(r, {
-      mapel: M, materi: 'geometri', level: 2, gen: 'geoVolume', teks: 'Sebuah kotak berbentuk balok berukuran ' + p + ' cm × ' + l + ' cm × ' + t + ' cm. Volume kotak itu adalah ...',
+      mapel: M, materi: 'geometri', level: 2, gen: 'geoVolume', teks: 'Sebuah kotak berbentuk balok berukuran ' + p + ' cm × ' + l + ' cm × ' + t + ' cm. Volume kotak itu adalah ...' + TKA.gb.balok(p, l, t, 'cm'),
       benar: fmt(p * l * t) + ' cm³', salah: [[fmt(p + l + t) + ' cm³', 'volume-salah'], [fmt(2 * (p * l + p * t + l * t)) + ' cm³', 'volume-salah'], [fmt(p * l) + ' cm³', 'volume-salah']],
       bahas: 'Volume balok = p × l × t = ' + p + ' × ' + l + ' × ' + t + ' = ' + fmt(p * l * t) + ' cm³.'
     });
@@ -399,7 +399,7 @@
     var pakaiD = lv === 3;
     var teks = (tanyaL ? 'Luas' : 'Keliling') + ' lingkaran dengan ' + (pakaiD ? 'diameter ' + d : 'jari-jari ' + rr) + ' cm adalah ... (π = ' + fr(22, 7) + ')';
     return mk(r, {
-      mapel: M, materi: 'geometri', level: lv, gen: 'geoLingkaran', teks: teks,
+      mapel: M, materi: 'geometri', level: lv, gen: 'geoLingkaran', teks: teks + TKA.gb.lingkaran(pakaiD ? d : rr, pakaiD ? 'd' : 'r', 'cm'),
       benar: tanyaL ? fmt(luas) + ' cm²' : fmt(kel) + ' cm',
       salah: tanyaL ? [[fmt(kel) + ' cm²', 'lingkaran-rumus'], [fmt(22 * d * d / 7) + ' cm²', 'lingkaran-rumus'], [fmt(22 * rr / 7) + ' cm²', 'lingkaran-rumus'], [fmt(luas / 2) + ' cm²', 'salah-hitung']]
         : [[fmt(luas) + ' cm', 'lingkaran-rumus'], [fmt(22 * rr / 7) + ' cm', 'lingkaran-rumus'], [fmt(kel * 2) + ' cm', 'lingkaran-rumus']],
@@ -429,13 +429,13 @@
   function geoKawat(r, lv) {
     var s = ri(r, 5, 25), kubus = lv < 3;
     if (kubus) return mk(r, {
-      mapel: M, materi: 'geometri', level: lv, gen: 'geoKawat', teks: 'Kerangka sebuah kubus dibuat dari kawat. Panjang setiap rusuknya ' + s + ' cm. Berapa panjang kawat yang dibutuhkan?',
+      mapel: M, materi: 'geometri', level: lv, gen: 'geoKawat', teks: 'Kerangka sebuah kubus dibuat dari kawat. Panjang setiap rusuknya ' + s + ' cm. Berapa panjang kawat yang dibutuhkan?' + TKA.gb.kubus(s, 'cm'),
       benar: fmt(12 * s) + ' cm', salah: [[fmt(8 * s) + ' cm', 'sifat-bangun'], [fmt(6 * s) + ' cm', 'sifat-bangun'], [fmt(4 * s) + ' cm', 'sifat-bangun'], [fmt(s * s * s) + ' cm', 'volume-salah']],
       bahas: 'Kubus memiliki 12 rusuk. Panjang kawat = 12 × ' + s + ' = ' + fmt(12 * s) + ' cm.'
     });
     var p = ri(r, 10, 30), l = ri(r, 5, 15), t = ri(r, 5, 20), K = 4 * (p + l + t);
     return mk(r, {
-      mapel: M, materi: 'geometri', level: 3, gen: 'geoKawat', teks: 'Kerangka balok berukuran ' + p + ' cm × ' + l + ' cm × ' + t + ' cm dibuat dari kawat. Berapa panjang kawat yang dibutuhkan?',
+      mapel: M, materi: 'geometri', level: 3, gen: 'geoKawat', teks: 'Kerangka balok berukuran ' + p + ' cm × ' + l + ' cm × ' + t + ' cm dibuat dari kawat. Berapa panjang kawat yang dibutuhkan?' + TKA.gb.balok(p, l, t, 'cm'),
       benar: fmt(K) + ' cm', salah: [[fmt(p + l + t) + ' cm', 'sifat-bangun'], [fmt(2 * (p + l + t)) + ' cm', 'sifat-bangun'], [fmt(p * l * t) + ' cm', 'volume-salah']],
       bahas: 'Balok memiliki 4 rusuk panjang, 4 rusuk lebar, dan 4 rusuk tinggi. Kawat = 4 × (' + p + ' + ' + l + ' + ' + t + ') = ' + fmt(K) + ' cm.'
     });

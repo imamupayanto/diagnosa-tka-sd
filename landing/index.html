@@ -95,6 +95,18 @@ footer { padding: 24px 0 110px; text-align: center; }
 .coba-nama label { display: block; font-size: .9rem; font-weight: 800; margin-bottom: 6px; }
 .coba-nama input { width: 100%; font: inherit; font-size: 1rem; padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 12px; }
 .merah-materi { margin-top: 24px; font-size: .95rem; }
+.rapor-vonis { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; border-radius: 14px; padding: 10px 12px; font-weight: 900; font-size: 1.1rem; text-align: center; margin: 8px 0 12px; }
+.rapor { border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+.r-kepala, .r-baris { display: grid; grid-template-columns: 1.6fr .7fr .9fr; align-items: center; gap: 6px; padding: 8px 12px; }
+.r-kepala { background: #f8fafc; font-size: .78rem; font-weight: 800; color: var(--pudar); }
+.r-baris { border-top: 1px solid #eef2f7; grid-template-columns: 1.6fr .7fr .9fr; position: relative; padding-bottom: 28px; }
+.r-baris b { font-size: 1.5rem; font-weight: 900; }
+.r-baris .pill { position: absolute; left: 12px; bottom: 6px; }
+.kuning-t { color: #b45309; }
+.pill { font-style: normal; font-size: .75rem; font-weight: 900; border-radius: 99px; padding: 2px 10px; }
+.pill.p-merah { background: #ffe4e6; color: #be123c; } .pill.p-kuning { background: #fef3c7; color: #92400e; }
+.r-materi { margin: 12px 0 4px; font-size: .95rem; }
+.r-saran { background: #ecfdf5; border-radius: 14px; padding: 10px 12px; margin-top: 10px; font-size: .95rem; }
 .contoh-salah { background: #f8fafc; border-radius: 16px; padding: 12px 14px; margin-top: 10px; }
 .soal-c { font-size: 1.3rem; font-weight: 900; margin: 4px 0; }
 .jw { border-radius: 10px; padding: 6px 10px; margin: 6px 0; font-weight: 700; font-size: .95rem; }
@@ -147,57 +159,51 @@ footer { padding: 24px 0 110px; text-align: center; }
   <h2>Begini hasil yang Anda terima</h2>
   <div class="hp">
     <div class="kecil">Hasil cek kilat</div>
-    <div class="nama-hasil">🩺 <span class="nm-anak">Rara</span>, kelas 6</div>
-    <div class="meter"><div class="atas"><span>🔢 Matematika</span><span class="merah">38</span></div>
-      <div class="bar"><i style="width:38%;background:var(--merah)"></i><u style="left:43%"><span>rata-rata 43</span></u></div></div>
-    <div class="meter" style="margin-top:30px"><div class="atas"><span>📖 Bahasa Indonesia</span><span style="color:#ca8a04;font-weight:800">66</span></div>
-      <div class="bar"><i style="width:66%;background:var(--kuning)"></i><u style="left:60%"><span>rata-rata 60</span></u></div></div>
-    <p class="merah-materi">Perlu diperbaiki: <b>Pecahan</b> dan <b>Pengukuran</b></p>
-    <div class="contoh-salah">
-      <div class="kecil">🔍 Contoh kesalahan <span class="nm-anak">Rara</span></div>
-      <div class="soal-c">½ + ⅓ = ...</div>
-      <div class="jw salah">❌ Jawaban <span class="nm-anak">Rara</span>: 2/5</div>
-      <div class="jw benar">✅ Jawaban benar: 5/6</div>
-      <div class="kecil">Penyebab: menjumlahkan penyebut langsung, tanpa menyamakannya dulu.</div>
+    <div class="nama-hasil"><span class="nm-anak">Aditya Naufal</span>, kelas 6</div>
+    <div class="rapor-vonis">⚠️ Nilainya masih kurang</div>
+    <div class="rapor">
+      <div class="r-kepala"><span>Mapel</span><span>Nilai</span><span>Rata-rata</span></div>
+      <div class="r-baris"><span>🔢 Matematika</span><b class="merah">38</b><span>43</span><i class="pill p-merah">Kurang</i></div>
+      <div class="r-baris"><span>📖 B. Indonesia</span><b class="kuning-t">62</b><span>60</span><i class="pill p-kuning">Pas-pasan</i></div>
     </div>
+    <div class="r-materi"><b>3 materi perlu diperbaiki:</b> Pecahan, Pengukuran, Membaca teks</div>
+    <div class="contoh-salah">
+      <div class="kecil">Contoh kesalahan <span class="nm-pgl">Aditya</span></div>
+      <div class="soal-c">½ + ⅓ = ...</div>
+      <div class="jw salah">❌ Jawaban <span class="nm-pgl">Aditya</span>: 2/5</div>
+      <div class="jw benar">✅ Jawaban benar: 5/6</div>
+    </div>
+    <div class="r-saran"><b>💊 Saran:</b> ikuti program latihan 15 menit sehari, mulai dari 3 materi tadi.</div>
   </div>
-  <div class="coba-nama"><label for="nama-anak">Ketik nama anak Anda untuk melihat contohnya</label><input id="nama-anak" maxlength="20" placeholder="Nama panggilan" autocomplete="off"></div>
-  <p class="kecil tengah">Contoh tampilan. Hasil asli anak Anda keluar setelah cek kilat.</p>
+  <div class="coba-nama"><label for="nama-anak">Coba ketik nama anak Anda</label><input id="nama-anak" maxlength="24" placeholder="Nama anak" autocomplete="off"></div>
+  <p class="kecil tengah">Ini contoh. Hasil asli anak Anda keluar setelah cek kilat.</p>
 </section>
 
 <section>
   <h2>Rata-rata nasional masih rendah</h2>
   <div class="angka-besar"><div><b>43,41</b>Matematika</div><div><b>60,14</b>Bahasa Indonesia</div></div>
   <p class="kecil tengah">Rata-rata nilai TKA SD nasional tahun 2026</p>
-  <p>Banyak orang tua baru tahu anaknya lemah di mana <b>setelah nilai keluar</b>. Saat itu sudah tidak ada waktu.</p>
-  <ul class="sakit">
-    <li>Sudah les atau beli buku, tapi tidak jelas apa yang belum dikuasai.</li>
-    <li>Soal yang salah tidak pernah diulang, jadi terbawa sampai hari TKA.</li>
-    <li>Orang tua sibuk, tidak sempat memeriksa latihan setiap hari.</li>
-  </ul>
+  <p>Banyak orang tua baru tahu kelemahan anak <b>setelah nilai keluar</b>. Saat itu sudah terlambat.</p>
 </section>
 
 <section>
   <h2>Cara kerjanya seperti dokter</h2>
-  <div class="langkah"><div class="no">1</div><div><b>Periksa, gratis</b>12 soal model TKA, sekitar 15 menit. Sengaja sedikit lebih sulit, supaya kelemahan kecil ketahuan.</div></div>
-  <div class="langkah"><div class="no">2</div><div><b>Diagnosa</b>Anda melihat perkiraan nilai, materi yang merah, dan kebiasaan salah anak.</div></div>
-  <div class="langkah"><div class="no">3</div><div><b>Resep harian sampai TKA</b>10 soal sehari (±15 menit) dari materi paling lemah. Tiap 2 minggu ada kontrol.</div></div>
+  <div class="langkah"><div class="no">1</div><div><b>Periksa, gratis</b>12 soal, ±15 menit.</div></div>
+  <div class="langkah"><div class="no">2</div><div><b>Diagnosa</b>Anda tahu nilai anak dan materi yang kurang.</div></div>
+  <div class="langkah"><div class="no">3</div><div><b>Latihan harian</b>15 menit sehari, fokus ke materi yang kurang.</div></div>
 </section>
 
 <section>
   <h2>Yang anak Anda dapatkan</h2>
   <div class="unggulan"><div class="u-ikon">🧠</div><h3>Teknologi diagnosa cerdas, bukan sekadar skor</h3>
-    <p>Sistem membaca setiap pilihan jawaban anak dan mengenali <b>37 pola kesalahan</b> yang khas, misalnya menjumlahkan penyebut pecahan secara langsung. Lalu latihan disusun otomatis untuk kelemahan itu.</p></div>
+    <p>Sistem mengenali <b>37 pola kesalahan</b> anak, lalu menyusun latihan khusus untuk kelemahan itu.</p></div>
   <div class="nilai-grid">
-    <div><span>🩺</span><b>Pemeriksaan lengkap 30 soal</b><small>Termasuk pola kesalahan dan obatnya</small></div>
+    <div><span>🩺</span><b>Pemeriksaan lengkap</b><small>30 soal, lengkap dengan obatnya</small></div>
     <div><span>🎯</span><b>Misi harian 10 soal</b><small>Dari materi paling lemah, ±15 menit</small></div>
-    <div><span>📚</span><b>Ribuan soal model TKA</b><small>60 pola Matematika, 210 soal Bahasa Indonesia</small></div>
-    <div><span>🔁</span><b>Soal salah diulang</b><small>Muncul lagi setelah 1, 3, dan 7 hari</small></div>
-    <div><span>📘</span><b>Materi dan tombol petunjuk</b><small>Anak belajar cara benarnya, bukan menebak</small></div>
-    <div><span>📋</span><b>Kontrol tiap 2 minggu</b><small>Anda tahu latihannya berhasil atau belum</small></div>
-    <div><span>⏱️</span><b>Simulasi TKA lengkap</b><small>2 × 75 menit, seperti hari H</small></div>
-    <div><span>🔒</span><b>Dashboard orang tua</b><small>Cek kemajuan anak dalam satu menit</small></div>
-    <div><span>🌙</span><b>Jadwal ikut kalender</b><small>Misi lebih ringan saat libur dan Ramadhan</small></div>
+    <div><span>📚</span><b>Ribuan soal model TKA</b><small>Matematika dan Bahasa Indonesia</small></div>
+    <div><span>🔁</span><b>Soal salah diulang</b><small>Sampai anak benar-benar bisa</small></div>
+    <div><span>📋</span><b>Kontrol tiap 2 minggu</b><small>Plus laporan untuk orang tua</small></div>
+    <div><span>⏱️</span><b>Simulasi TKA lengkap</b><small>Persis seperti hari H</small></div>
   </div>
 </section>
 
@@ -210,18 +216,8 @@ footer { padding: 24px 0 110px; text-align: center; }
     <div class="b-baris"><div class="b-atas"><span>Buku soal</span><b>±Rp100 ribu</b></div><div class="b-bar"><i style="width:3%"></i></div></div>
     <div class="b-baris kami"><div class="b-atas"><span>Diagnosa TKA SD</span><b>Rp97.000</b></div><div class="b-bar"><i style="width:3%"></i></div></div>
   </div>
-  <div class="kartu">
-    <b>Yang Anda dapat dengan Rp97.000</b>
-    <ul class="centang">
-      <li>Tahu kelemahan anak sejak awal</li>
-      <li>Latihan menyesuaikan kelemahan anak</li>
-      <li>Soal yang salah diulang terjadwal</li>
-      <li>Laporan untuk orang tua</li>
-      <li>Kapan saja, tanpa antar jemput</li>
-    </ul>
-    <p class="kecil">Tidak ada guru yang menjelaskan langsung. Penjelasannya lewat materi, pembahasan, dan petunjuk di aplikasi.</p>
-  </div>
-  <div class="sorot-kotak"><b>Satu pertemuan les privat sudah lebih mahal dari seluruh program ini.</b> Program ini tidak menggantikan guru, tapi memastikan setiap menit latihan dipakai untuk kelemahan yang tepat.</div>
+  <p class="kecil">Tanpa guru yang menjelaskan langsung. Anak belajar lewat materi, pembahasan, dan petunjuk di aplikasi.</p>
+  <div class="sorot-kotak"><b>Satu kali les privat sudah lebih mahal dari seluruh program ini.</b></div>
   <details><summary>Lihat tabel perbandingan lengkap</summary>
   <div class="gulir"><table class="tabel">
     <thead><tr><th></th><th>Les privat</th><th>Bimbel online</th><th>Buku soal</th><th class="kami">Diagnosa TKA SD</th></tr></thead>
@@ -264,24 +260,24 @@ footer { padding: 24px 0 110px; text-align: center; }
   <h2>Dibuat oleh guru SD</h2>
   <div class="kartu pembuat"><div class="foto"><img src="../img/foto-imam.jpg" alt="Foto Imam Upayanto" onerror="this.remove()"><span>IU</span></div>
     <div><b>Imam Upayanto</b><div class="kecil">Guru SD di Banjarnegara, pemenang penghargaan nasional produk metaverse dari Ditjen Dikti, dan salah satu pendiri Metaverse Global Academy.</div></div></div>
-  <p>Aplikasi ini lahir dari kelas: anak yang sebenarnya mampu, tapi kehilangan nilai karena kesalahan kecil yang tidak pernah ketahuan. Diagnosa dulu, baru latihan.</p>
+  <p>Banyak anak sebenarnya mampu, tapi kehilangan nilai karena kesalahan kecil yang tidak ketahuan.</p>
 </section>
 
 <section>
   <h2>Pertanyaan yang sering muncul</h2>
-  <details><summary>Apakah pemeriksaannya benar-benar gratis?</summary><p>Ya. Anak bisa mengerjakan cek kilat 12 soal dan melihat hasilnya, termasuk contoh soal yang ia salah, tanpa membayar. Pemeriksaan lengkap 18 soal lagi ada di dalam program. Anda baru membayar jika ingin membuka program latihan harian.</p></details>
-  <details><summary>Kenapa harganya jauh lebih murah dari les?</summary><p>Tidak ada biaya gedung, guru per jam, atau server. Aplikasi berjalan langsung di HP Anda, dan materinya disusun sekali untuk banyak anak. Karena itu harganya bisa ditekan.</p></details>
-  <details><summary>Anak saya sudah les. Masih perlu?</summary><p>Justru cocok. Hasil diagnosa bisa Anda tunjukkan ke guru lesnya, dan misi harian 15 menit mengisi hari-hari tanpa les.</p></details>
-  <details><summary>Perlu daftar atau pasang aplikasi?</summary><p>Tidak. Cukup buka lewat browser di HP, tablet, atau laptop. Bisa juga ditambahkan ke layar utama HP supaya mudah dibuka.</p></details>
+  <details><summary>Apakah pemeriksaannya benar-benar gratis?</summary><p>Ya. Cek kilat 12 soal dan hasilnya gratis. Anda baru membayar jika ingin membuka program latihan harian.</p></details>
+  <details><summary>Kenapa harganya jauh lebih murah dari les?</summary><p>Tidak ada biaya gedung atau guru per jam. Aplikasi berjalan langsung di HP Anda.</p></details>
+  <details><summary>Anak saya sudah les. Masih perlu?</summary><p>Justru cocok. Hasilnya bisa ditunjukkan ke guru les, dan latihan 15 menit mengisi hari tanpa les.</p></details>
+  <details><summary>Perlu daftar atau pasang aplikasi?</summary><p>Tidak. Cukup buka lewat browser di HP, tablet, atau laptop.</p></details>
   <details><summary>Data anak disimpan di mana?</summary><p>Hanya di perangkat yang dipakai. Tidak ada data anak yang dikirim ke server.</p></details>
   <details><summary>Bagaimana cara membayar?</summary><p>Setelah melihat hasil pemeriksaan, tekan tombol WhatsApp. Anda transfer, lalu menerima kode akses untuk membuka program.</p></details>
-  <details><summary>Apakah nilainya dijamin naik?</summary><p>Tidak ada yang bisa menjamin nilai TKA. Yang kami berikan adalah garansi kemajuan: jika anak rutin berlatih 30 hari dan nilai perkiraannya tidak naik, uang kembali.</p></details>
+  <details><summary>Apakah nilainya dijamin naik?</summary><p>Nilai TKA tidak bisa dijamin siapa pun. Tapi jika anak rutin berlatih 30 hari dan nilainya tidak naik, uang kembali.</p></details>
   <details><summary>Apakah ini produk resmi pemerintah?</summary><p>Bukan. Ini aplikasi latihan mandiri yang mengikuti kisi-kisi TKA SD, bukan produk resmi Kemendikdasmen.</p></details>
 </section>
 
 <section class="akhir">
-  <h2>Setiap minggu yang lewat adalah 7 misi yang hilang</h2>
-  <p>Mulai dari pemeriksaan gratis hari ini. Dalam 15 menit Anda tahu apa yang perlu diperbaiki.</p>
+  <h2>Makin cepat tahu, makin banyak waktu memperbaiki</h2>
+  <p>Dalam 15 menit Anda tahu apa yang perlu diperbaiki.</p>
   <a class="cta" href="../?pembeli">🩺 Cek nilai anak saya, gratis</a>
 </section>
 </main>
@@ -296,7 +292,11 @@ footer { padding: 24px 0 110px; text-align: center; }
   document.getElementById('h-hari').textContent = hari;
   document.getElementById('h-minggu').textContent = Math.floor(hari / 7);
   var inp = document.getElementById('nama-anak');
-  inp.addEventListener('input', function () { var n = inp.value.trim() || 'Rara'; document.querySelectorAll('.nm-anak').forEach(function (x) { x.textContent = n; }); });
+  inp.addEventListener('input', function () {
+    var n = inp.value.trim().replace(/\s+/g, ' ') || 'Aditya Naufal', pgl = n.split(' ')[0];
+    document.querySelectorAll('.nm-anak').forEach(function (x) { x.textContent = n; });
+    document.querySelectorAll('.nm-pgl').forEach(function (x) { x.textContent = pgl; });
+  });
   var atas = document.getElementById('cta-atas'), lekat = document.getElementById('lekat');
   function cek() { lekat.classList.toggle('muncul', atas.getBoundingClientRect().bottom < 0); }
   window.addEventListener('scroll', cek, { passive: true });

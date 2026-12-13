@@ -109,8 +109,7 @@
         (st.zona === 'merah' ? '<b class="merah-t">Selisih ' + st.gap + ' poin di bawah rata-rata.</b>' : 'Sudah ' + (-st.gap) + ' poin di atas rata-rata.') + '</div>';
     } else {
       h += '<div class="m-ket"><span class="zona-label">' + st.label + '</span> ' +
-        (st.zona === 'merah' ? 'Kamu masih kurang <b>' + st.gap + ' poin</b> untuk menyamai rata-rata nasional.' : st.zona === 'kuning' ? 'Sudah lewat rata-rata nasional, tapi belum aman. Terus naikkan!' : 'Hebat! Jaga terus dengan latihan rutin.') +
-        ' 🚩 Target 2 minggu: <b>' + st.target + '</b></div><div class="kecil">Perkiraan ' + p.bawah + '–' + p.atas + ', bukan jaminan.</div>';
+        '🚩 Target: <b>' + st.target + '</b></div>';
     }
     return h + '</div>';
   }
@@ -244,8 +243,10 @@
   var UA = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
   var DALAM_APP = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview/i.test(UA), ANDROID = /Android/i.test(UA);
   function kodePindah() {
-    var tr = S.terakhir, P = S.profil, sek = P && P.sekolah; S.terakhir = null; if (P) P.sekolah = '';
-    var k = E.ekspor(); S.terakhir = tr; if (P) P.sekolah = sek; return k;
+    var tr = S.terakhir, P = S.profil, sek = P && P.sekolah, bk = S.bukti; S.terakhir = null; if (P) P.sekolah = '';
+    // gambar soal dibuang supaya tautan pindah tetap pendek; gambar dibuat ulang tidak perlu untuk bukti
+    if (bk) S.bukti = bk.map(function (b) { var c = {}; for (var x in b) c[x] = b[x]; c.teks = String(b.teks).replace(/<div class="gbr">[\s\S]*?<\/svg><\/div>/g, ''); return c; });
+    var k = E.ekspor(); S.terakhir = tr; S.bukti = bk; if (P) P.sekolah = sek; return k;
   }
   function alamatDasar() { return location.origin + location.pathname + (PRATINJAU ? '?pembeli' : ''); }
   function tautanChrome(bawaData) {
@@ -316,11 +317,11 @@
     }
     if (!E.diagSelesai()) {
       if (!S.berjalan) h += kartuDalamApp(false);
-      if (!S.berjalan && !terbuka()) h += '<div class="kartu misi"><div class="m-label">Langkah 1 · gratis</div><h2>⚡ Cek kilat</h2><p>12 soal: 8 Matematika dan 4 Bahasa Indonesia, sekitar 15 menit. Hasilnya langsung keluar.</p>' +
-        '<p class="kecil">Soalnya <b>sengaja sedikit lebih sulit</b> dari soal TKA sungguhan, supaya kelemahan kecil pun ketahuan. Jadi nilai awalmu biasanya lebih rendah. Itu wajar, dan justru dari situ kita tahu apa yang harus diobati.</p>' +
+      if (!S.berjalan && !terbuka()) h += '<div class="kartu misi"><div class="m-label">Langkah 1 · gratis</div><h2>⚡ Cek kilat</h2><p>12 soal, ±15 menit. Hasilnya langsung keluar.</p>' +
+        '<p class="kecil">Soalnya sedikit lebih sulit dari TKA. Kalau nilainya rendah, itu wajar.</p>' +
         '<button class="utama besar" data-act="mulaiDiag">Mulai cek kilat</button></div>';
-      else if (!S.berjalan) h += '<div class="kartu misi"><div class="m-label">Langkah 1</div><h2>🩺 Pemeriksaan awal</h2><p>30 soal: 15 Matematika dan 15 Bahasa Indonesia, sekitar 60–90 menit. Boleh dicicil, kemajuanmu tersimpan otomatis.</p>' +
-        '<p class="kecil">Tes ini <b>sengaja sedikit lebih sulit</b> dari soal TKA sungguhan, supaya kelemahan kecil pun ketahuan. Jadi nilai awalmu biasanya lebih rendah. Itu wajar, dan justru dari situ kita tahu apa yang harus diobati.</p>' +
+      else if (!S.berjalan) h += '<div class="kartu misi"><div class="m-label">Langkah 1</div><h2>🩺 Pemeriksaan awal</h2><p>30 soal, 60–90 menit. Boleh dicicil.</p>' +
+        '<p class="kecil">Soalnya sedikit lebih sulit dari TKA. Kalau nilainya rendah, itu wajar.</p>' +
         '<button class="utama besar" data-act="mulaiDiag">Mulai pemeriksaan</button></div>';
       h += '<button class="tautan-ortu" data-go="ortu">🔒 Untuk orang tua</button>';
       if (!terbuka()) h += '<p class="tengah kecil">Cek kilat ini gratis. <button class="tautan" data-go="kunci">Sudah punya kode akses?</button></p>';
@@ -328,14 +329,14 @@
     }
     if (!terbuka()) {
       h += kartuDalamApp(true);
-      h += '<div class="kartu"><h2>🩺 Hasil pemeriksaanmu sudah keluar</h2><p>Lihat lagi nilai perkiraan dan materi yang perlu diobati.</p><button class="tipis" data-go="hasil">Lihat hasil</button></div>';
-      h += '<div class="kartu terkunci"><div class="m-label">Langkah 2</div><h2>🔒 Program 100 hari belum dibuka</h2><p>Misi harian, ulang soal yang salah, kontrol 2 mingguan, dan simulasi TKA ada di sini. Tunjukkan hasil pemeriksaanmu ke Ayah atau Bunda supaya programnya bisa dibuka.</p>' +
+      h += '<div class="kartu"><h2>🩺 Hasilmu sudah keluar</h2><button class="tipis" data-go="hasil">Lihat hasil</button></div>';
+      h += '<div class="kartu terkunci"><div class="m-label">Langkah 2</div><h2>🔒 Program 100 hari masih terkunci</h2><p>Tunjukkan hasilmu ke Ayah atau Bunda untuk membukanya.</p>' +
         '<button class="utama besar" data-go="beli">Tunjukkan ke Ayah/Bunda</button><p class="tengah kecil"><button class="tautan" data-go="kunci">Sudah punya kode akses?</button></p></div>';
       tampil(h); return;
     }
     var selesai = E.dosisSelesai(), ringan = E.hariRingan(), tg = E.targetHariIni(), target = tg.n, hr = S.harian[E.hariIni()] || { n: 0 };
     var rk = E.peringkatLemah(), nU = Math.min(target === 5 ? 1 : 2, E.ulangJatuhTempo().length);
-    if (E.diagKilatSaja() && !S.berjalan) h += '<div class="kartu sorot"><div class="m-label">Langkah pertama</div><h2>🩺 Lengkapi pemeriksaan</h2><p>Cek kilat baru 12 soal. Kerjakan 18 soal lagi (±45–60 menit, boleh dicicil) supaya resep dan perkiraan nilaimu lebih tepat.</p><button class="utama" data-act="mulaiLanjutan">Lengkapi sekarang</button></div>';
+    if (E.diagKilatSaja() && !S.berjalan) h += '<div class="kartu sorot"><div class="m-label">Langkah pertama</div><h2>🩺 Lengkapi pemeriksaan</h2><p>Tinggal 18 soal lagi supaya hasilnya lebih tepat. Boleh dicicil.</p><button class="utama" data-act="mulaiLanjutan">Lengkapi sekarang</button></div>';
     h += '<div class="kartu misi' + (selesai ? ' tuntas' : '') + '"><div class="baris-misi">' + cincin(selesai ? 1 : 0, selesai ? '✓' : target, selesai ? 'var(--hijau)' : 'var(--oranye)') + '<div>' +
       '<div class="m-label">' + ({ ringan: 'Misi ringan hari ini', kembali: 'Selamat datang kembali!', juara: '🏆 Misi juara hari ini' }[tg.jenis] || 'Misi hari ini') + '</div>';
     if (selesai) h += '<h2>Misi selesai! 🎉</h2><p>Kamu sudah mengerjakan ' + hr.n + ' soal hari ini.</p></div></div><h3>Mau kejar ketinggalan?</h3>' + blokKejar();
@@ -343,21 +344,21 @@
       h += '<h2>' + target + ' soal, ±' + (target === 5 ? '10' : '15–20') + ' menit</h2>' + (tg.jenis === 'juara' ? '<p>Semua soal tingkat tersulit. Targetmu: <b>nilai 90 ke atas</b>.</p></div></div>' :
         '<p>Fokus: ' + TKA.MATERI[rk[0].m].ikon + ' <b>' + PENDEK[rk[0].m] + '</b> dan ' + TKA.MATERI[rk[1].m].ikon + ' <b>' + PENDEK[rk[1].m] + '</b>' +
         (nU ? ', plus ' + nU + ' soal yang dulu salah' : '') + '.</p></div></div>') +
-        (tg.jenis === 'kembali' ? '<p class="kecil">Kamu sempat libur beberapa hari. Tidak apa-apa! Hari ini cukup 5 soal dulu, dimulai dari yang paling mudah.</p>' : '') +
-        (ringan ? '<p class="kecil">Sedang ' + esc(ringan.nama) + ': cukup 5 soal. Runtutanmu tidak putus kalau terlewat.</p>' : '') +
+        (tg.jenis === 'kembali' ? '<p class="kecil">Selamat datang lagi! Hari ini cukup 5 soal yang mudah dulu.</p>' : '') +
+        (ringan ? '<p class="kecil">' + esc(ringan.nama) + ': cukup 5 soal.</p>' : '') +
         '<button class="utama besar" data-act="mulaiDosis">Mulai misi</button>';
       var sb = E.saranBelajar(rk[0].m);
-      if (sb) h += '<div class="saran-belajar"><span class="sb-ikon">📘</span><div><b>Pelajari dulu, 3 menit</b><div class="kecil">' + esc(sb.judul) + '. Materi ini masih merah, jadi baca caranya dulu sebelum misi.</div></div><button class="tipis" data-act="bukaPelajaran" data-id="' + sb.id + '">Baca</button></div>';
+      if (sb) h += '<div class="saran-belajar"><span class="sb-ikon">📘</span><div><b>Baca caranya dulu, 3 menit</b><div class="kecil">' + esc(sb.judul) + '</div></div><button class="tipis" data-act="bukaPelajaran" data-id="' + sb.id + '">Baca</button></div>';
     }
     h += '</div>';
-    if (E.kontrolJatuhTempo()) h += '<div class="kartu kontrol"><h2>📋 Waktunya kontrol!</h2><p>12 soal untuk melihat seberapa jauh kamu sudah naik. Nilai perkiraanmu akan diperbarui.</p><button class="utama" data-act="mulaiKontrol">Mulai kontrol</button></div>';
+    if (E.kontrolJatuhTempo()) h += '<div class="kartu kontrol"><h2>📋 Waktunya kontrol!</h2><p>12 soal untuk melihat kemajuanmu.</p><button class="utama" data-act="mulaiKontrol">Mulai kontrol</button></div>';
     var nSim = E.simDikerjakan();
-    if (E.simTerbuka()) h += '<div class="kartu"><h2>🎯 Simulasi TKA</h2><p>30 soal Matematika dan 30 soal Bahasa Indonesia, masing-masing 75 menit, seperti TKA sungguhan.' + (nSim ? ' Sudah kamu kerjakan ' + nSim + ' kali.' : '') + '</p><button class="utama" data-act="mulaiSim">Mulai simulasi ' + (nSim + 1) + '</button></div>';
+    if (E.simTerbuka()) h += '<div class="kartu"><h2>🎯 Simulasi TKA</h2><p>Persis seperti TKA sungguhan.' + (nSim ? ' Sudah ' + nSim + ' kali.' : '') + '</p><button class="utama" data-act="mulaiSim">Mulai simulasi ' + (nSim + 1) + '</button></div>';
     h += '<div class="kartu"><h2>Nilaimu sekarang</h2>' + meteran('mat') + meteran('bi') +
       (E.kontrolBerikut() && !E.kontrolJatuhTempo() && s > 0 ? '<div class="kecil">Cek target di kontrol berikutnya: ' + E.tglIndo(E.kontrolBerikut()) + '.</div>' : '') + '</div>';
-    h += '<div class="kartu"><div class="baris"><h2>Peta kesehatan materi</h2><button class="tipis kecil" data-go="peta">Detail</button></div><p class="kecil">Ketuk materi untuk latihan 5 soal.</p>' + petakMateri() + '</div>';
+    h += '<div class="kartu"><div class="baris"><h2>Peta materi</h2><button class="tipis kecil" data-go="peta">Buka peta</button></div>' + petakMateri() + '</div>';
     var kl = E.keluhan(3);
-    if (kl.length) h += '<div class="kartu"><h2>Kebiasaan salah yang perlu diobati</h2>' + kl.map(function (k) { return '<div class="keluhan"><b>💊 ' + k.nama + '</b><div class="kecil">Obatnya: ' + k.resep + '</div>' + tombolPelajaran(k.lab) + '</div>'; }).join('') + '</div>';
+    if (kl.length) h += '<div class="kartu"><h2>Kebiasaan salahmu</h2>' + kl.slice(0, 2).map(function (k) { return '<div class="keluhan"><b>💊 ' + k.nama + '</b>' + tombolPelajaran(k.lab) + '</div>'; }).join('') + '</div>';
     if (!E.simTerbuka() && s > 28) h += '<p class="kecil tengah">🎯 Simulasi TKA penuh terbuka mulai ' + E.tglIndo(E.tambah(S.tkaTgl, -28)) + '.</p>';
     h += '<button class="tautan-ortu" data-go="ortu">🔒 Untuk orang tua</button>';
     tampil(h);
@@ -470,9 +471,9 @@
   V.hasil = function (i) {
     var idx = i == null ? S.tes.length - 1 : i, t = S.tes[idx]; if (!t) return APP.ke('beranda');
     var z = zonaTerburuk(), merahM = ['mat', 'bi'].filter(function (m) { var s = E.statusMapel(m); return s && s.zona === 'merah'; }).map(function (m) { return TKA.MAPEL[m].nama; });
-    var JUDUL = { merah: [ikon('awas'), 'Perlu terapi segera', 'Nilai perkiraanmu di <b>' + merahM.join(' dan ') + '</b> masih di bawah rata-rata nasional. Kalau dibiarkan, nilai TKA-mu bisa ikut di bawah rata-rata. Kabar baiknya: penyebabnya sudah ketemu, dan resepnya siap mulai hari ini.'],
-      kuning: [ikon('perisai'), 'Cukup, tapi belum aman', 'Nilaimu sudah di atas rata-rata nasional, tapi selisihnya tipis. Satu atau dua materi yang lemah bisa menurunkan nilai TKA-mu.'],
-      hijau: [ikon('bintang'), 'Hasil yang bagus!', 'Nilaimu jauh di atas rata-rata nasional. Tugasmu sekarang: jaga dan tutup sisa kelemahan kecil.'] }[z] || [ikon('stetoskop'), 'Hasil pemeriksaan', ''];
+    var JUDUL = { merah: [ikon('awas'), 'Perlu terapi segera', '<b>' + merahM.join(' dan ') + '</b> masih di bawah rata-rata. Tenang, penyebabnya sudah ketemu.'],
+      kuning: [ikon('perisai'), 'Cukup, tapi belum aman', 'Sudah di atas rata-rata, tapi tipis. Ayo naikkan lagi!'],
+      hijau: [ikon('bintang'), 'Hasil yang bagus!', 'Jauh di atas rata-rata. Pertahankan!'] }[z] || [ikon('stetoskop'), 'Hasil pemeriksaan', ''];
     var noLap = 'TKA-' + String(t.tgl || '').replace(/-/g, '').slice(2) + '-' + ('0' + (idx + 1)).slice(-2);
     var h = '<div class="vonis zona-' + z + '"><div class="v-kop"><span>Laporan ' + esc(t.nama).toLowerCase() + '</span><span>No. ' + noLap + '</span></div>' +
       '<div class="v-ikon">' + JUDUL[0] + '</div><div class="kecil">' + esc(S.profil.nama) + ' · ' + E.tglIndo(t.tgl) + '</div><h1>' + JUDUL[1] + '</h1><p>' + JUDUL[2] + '</p></div>';
@@ -480,8 +481,8 @@
     if (adaPred) h += '<div class="kartu gauge-kartu"><div class="m-label">Perkiraan nilai TKA</div><div class="gauge-baris">' + ['mat', 'bi'].map(function (m) {
       var s = t.skor[m]; return s.n ? meteranBulat(m, t.pred[m], s.b + ' dari ' + s.n + ' soal benar') : ''; }).join('') + '</div><div class="kecil tengah">Garis tipis di busur = rata-rata nasional ' + E.RATA_NASIONAL.tahun + '</div></div>';
     else h += '<div class="skor">' + ['mat', 'bi'].map(function (m) { var s = t.skor[m]; return s.n ? '<div><span>' + TKA.MAPEL[m].ikon + ' ' + TKA.MAPEL[m].nama + '</span><b>' + s.b + '/' + s.n + '</b><span>soal benar</span></div>' : ''; }).join('') + '</div>';
-    if (t.jenis === 'diag') h += kartuDalamApp(true) + '<div class="info">' + (t.kilat ? 'Ini cek kilat 12 soal, jadi rentang perkiraannya masih lebar. Soalnya juga sengaja sedikit lebih sulit dari TKA. ' + (terbuka() ? 'Lengkapi pemeriksaan 18 soal lagi di beranda supaya perkiraannya lebih tepat.' : 'Pemeriksaan lengkap 18 soal lagi ada di dalam program.')
-      : 'Tes ini sengaja sedikit lebih sulit dari TKA, jadi kemampuanmu yang sebenarnya bisa sedikit lebih tinggi. Tapi jangan tenang dulu: zona merah artinya ada materi yang benar-benar perlu diobati.') + '</div>';
+    if (t.jenis === 'diag') h += kartuDalamApp(true) + '<div class="info">' + (t.kilat ? 'Ini cek kilat 12 soal, jadi angkanya masih perkiraan kasar. Soalnya juga sengaja lebih sulit dari TKA.'
+      : 'Soalnya sengaja lebih sulit dari TKA, jadi nilai aslimu bisa sedikit lebih tinggi.') + '</div>';
     var sebelum = S.tes.slice(0, idx).filter(function (x) { return x.pred; }).pop();
     if (sebelum && t.pred) {
       var naik = ['mat', 'bi'].map(function (m) { return t.pred[m] && sebelum.pred[m] ? { m: m, d: t.pred[m].nilai - sebelum.pred[m].nilai } : null; }).filter(Boolean);
@@ -496,7 +497,7 @@
     var cnt = {}; S.riwayat.forEach(function (x) { if (x.x && x.s === t.jenis && x.d === t.tgl && TKA.PENYAKIT[x.x]) cnt[x.x] = (cnt[x.x] || 0) + 1; });
     var kl = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 3).map(function (k) { return { nama: TKA.PENYAKIT[k][0], resep: TKA.PENYAKIT[k][1] }; });
     if (kl.length) h += '<div class="kartu"><h2>Diagnosa: kebiasaan salahmu</h2>' + kl.map(function (k, j) { return '<div class="keluhan"><b>' + (j + 1) + '. ' + k.nama + '</b><div class="kecil">💊 Obatnya: ' + k.resep + '</div></div>'; }).join('') + '</div>';
-    h += '<div class="kartu resep"><h2>💊 Resep 14 hari ke depan</h2><p>Setiap hari 10 soal (±15–20 menit). Soalnya otomatis dipilih dari materi yang paling lemah, dan soal yang salah akan muncul lagi setelah 1, 3, dan 7 hari supaya benar-benar nempel. Dua minggu lagi kita kontrol: apakah targetmu tercapai?</p>' +
+    h += '<div class="kartu resep"><h2>💊 Resep 14 hari</h2><p>Setiap hari 10 soal, ±15 menit. Soal yang salah akan diulang sampai kamu bisa.</p>' +
       (E.dosisSelesai() ? '' : terbuka() ? '<button class="utama besar" data-act="mulaiDosis">Mulai dosis pertama</button>' : '<button class="utama besar" data-go="beli">Buka resepnya bersama Ayah/Bunda</button>') + '</div>';
     if (S.terakhir) h += '<button class="tipis" data-act="lihatBahas">Lihat pembahasan semua soal</button> ';
     h += '<button class="tipis" data-go="ortu">🔒 Laporan untuk orang tua</button> <button class="utama" data-go="beranda">Ke beranda</button>';
@@ -534,18 +535,31 @@
   };
 
   // ---------- peta materi ----------
+  // Peta materi berbentuk jalur: 9 pos tersambung jalan berkelok
+  var POS_X = [22, 52, 80, 58, 26, 46, 78, 54, 24];
+  function kartuPos(m) {
+    var k = E.kesehatan(m), pc = k.p == null ? null : Math.round(k.p * 100), M = TKA.MATERI[m];
+    return '<div class="pos-info p-' + k.status + '"><div class="baris"><div class="m-judul"><span class="m-ikon">' + M.ikon + '</span><b>' + M.nama + '</b></div><button class="tipis kecil" data-act="tutupPos" aria-label="Tutup">✕</button></div>' +
+      '<div class="pi-status"><span class="titik" style="background:' + WARNA[k.status] + '"></span>' + k.label + (pc != null ? ' · ' + pc + '% benar' : '') + '</div>' +
+      '<div class="pi-tombol"><button class="utama" data-act="latih" data-m="' + m + '">Latih 5 soal</button><button class="tipis" data-go="belajar" data-arg="' + m + '">📘 Pelajari</button></div></div>';
+  }
   V.peta = function () {
-    var h = '<h1>Peta Materi</h1><p class="kecil">Warna dihitung dari 12 jawaban terakhirmu di setiap materi. Hijau = sehat (75% ke atas), kuning = perlu perhatian, merah = perlu terapi, abu-abu = belum cukup data.</p>';
-    ['mat', 'bi'].forEach(function (mp) {
-      h += '<h2>' + TKA.MAPEL[mp].ikon + ' ' + TKA.MAPEL[mp].nama + '</h2>';
-      TKA.URUT_MATERI.filter(function (m) { return TKA.MATERI[m].mapel === mp; }).forEach(function (m) {
-        var k = E.kesehatan(m), pc = k.p == null ? 0 : Math.round(k.p * 100);
-        h += '<div class="kartu materi m-' + k.status + '"><div class="baris"><div class="m-judul"><span class="m-ikon">' + TKA.MATERI[m].ikon + '</span><b>' + TKA.MATERI[m].nama + '</b></div><span class="label-' + k.status + '">' + k.label + (k.p != null ? ' · ' + pc + '%' : '') + '</span></div>' +
-          '<span class="u-bar b-' + k.status + '"><i style="width:' + (k.p == null ? 0 : Math.max(4, pc)) + '%"></i></span>' +
-          '<div class="kecil">' + TKA.MATERI[m].resep + '</div><button class="tipis kecil" data-act="latih" data-m="' + m + '">Latih 5 soal</button> <button class="tipis kecil" data-go="belajar" data-arg="' + m + '">📘 Pelajari (' + TKA.pelajaranMateri(m).length + ')</button></div>';
-      });
+    var urut = TKA.URUT_MATERI, dy = 104, top = 70, rk = E.diagSelesai() ? E.peringkatLemah()[0].m : null;
+    var titik = urut.map(function (m, i) { return { x: POS_X[i % POS_X.length], y: top + i * dy + (TKA.MATERI[m].mapel === 'bi' ? 50 : 0) }; });
+    var H = titik[titik.length - 1].y + 70, d = 'M' + titik[0].x + ' ' + titik[0].y;
+    for (var i = 1; i < titik.length; i++) { var p = titik[i - 1], q = titik[i], t = (q.y - p.y) / 2; d += ' C' + p.x + ' ' + (p.y + t) + ' ' + q.x + ' ' + (q.y - t) + ' ' + q.x + ' ' + q.y; }
+    var h = '<h1>Peta Materi</h1><div class="peta-legenda"><span><i class="titik" style="background:var(--hijau)"></i>Kuat</span><span><i class="titik" style="background:var(--kuning)"></i>Hampir</span><span><i class="titik" style="background:var(--merah)"></i>Lemah</span><span><i class="titik" style="background:var(--abu)"></i>Belum</span></div>';
+    h += '<div class="peta-jalur" style="height:' + H + 'px"><svg viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '" class="jalan-dasar"/><path d="' + d + '" class="jalan-garis"/></svg>';
+    var biMulai = urut.filter(function (m) { return TKA.MATERI[m].mapel === 'mat'; }).length;
+    h += '<div class="peta-bab" style="top:8px">' + TKA.MAPEL.mat.ikon + ' Matematika</div><div class="peta-bab" style="top:' + (titik[biMulai].y - 66) + 'px">' + TKA.MAPEL.bi.ikon + ' Bahasa Indonesia</div>';
+    urut.forEach(function (m, i) {
+      var k = E.kesehatan(m), pc = k.p == null ? null : Math.round(k.p * 100);
+      h += '<button class="pos p-' + k.status + (m === rk ? ' mulai' : '') + '" style="left:' + titik[i].x + '%;top:' + titik[i].y + 'px" data-act="pilihPos" data-m="' + m + '">' +
+        (m === rk ? '<span class="pos-bendera">Mulai di sini</span>' : '') + '<span class="pos-bulat">' + TKA.MATERI[m].ikon + '</span><span class="pos-nama">' + PENDEK[m] + '</span>' +
+        (pc != null ? '<span class="pos-pc">' + pc + '%</span>' : '') + '</button>';
     });
-    h += '<div class="kartu"><h2>Perkembangan perkiraan nilai</h2>' + grafikRiwayat() + '</div>';
+    h += '</div><div id="pos-lembar" class="pos-lembar"></div>';
+    h += '<div class="kartu"><h2>Perkembangan nilaimu</h2>' + grafikRiwayat() + '</div>';
     tampil(h);
   };
 
@@ -576,7 +590,7 @@
     E.tandaiBelajar(id);
     var h = '<div class="tes-atas">' + (S.berjalan && S.berjalan.tes.latihan ? '<button class="tipis kecil" data-act="lanjut">‹ Kembali ke soal</button>' : '<button class="tipis kecil" data-go="belajar">‹ Ruang Belajar</button>') + '<span></span></div>';
     h += '<div class="pel-kepala"><span class="m-ikon">' + (P.m ? TKA.MATERI[P.m].ikon : '🧭') + '</span><div><div class="m-label">' + (P.m ? TKA.MATERI[P.m].nama : 'Cara mengerjakan soal') + '</div><h1>' + esc(P.judul) + '</h1></div></div>';
-    h += '<div class="kartu pel"><h2>💡 Intinya</h2>' + P.inti + '</div>';
+    h += '<div class="kartu pel"><h2>💡 Intinya</h2>' + ((TKA.GAMBAR_PELAJARAN || {})[P.id] || '') + P.inti + '</div>';
     P.contoh.forEach(function (c, i) {
       h += '<div class="kartu pel contoh" id="contoh' + i + '"><h2>✏️ Contoh ' + (i + 1) + '</h2><div class="soal">' + c.s + '</div><ol class="langkah">' +
         c.l.map(function (l, k) { return '<li' + (k ? ' class="tutup"' : '') + '>' + l + '</li>'; }).join('') + '</ol>' +
@@ -772,6 +786,8 @@
       k.querySelector('.jawab-contoh').classList.remove('tutup'); b.remove();
     },
     latihPelajaran: function (b) { if (S.berjalan && !confirm('Ada soal yang belum selesai. Ganti dengan latihan ini? Kemajuan soal itu akan hilang.')) return; mulaiTes(E.latihanPelajaran(b.dataset.id)); },
+    pilihPos: function (b) { var L = el('pos-lembar'); if (!L) return; L.innerHTML = kartuPos(b.dataset.m); L.classList.add('buka'); },
+    tutupPos: function () { var L = el('pos-lembar'); if (L) { L.classList.remove('buka'); L.innerHTML = ''; } },
     latih: function (b) { if (S.berjalan && !confirm('Ada tes yang belum selesai. Ganti dengan latihan ini? Kemajuan tes itu akan hilang.')) return; mulaiTes(E.latihanMateri(b.dataset.m, 5)); },
     lanjut: function () { APP.ke('tes'); },
     batalTes: function () { if (confirm('Batalkan dan hapus kemajuan ' + S.berjalan.tes.nama + '?')) { S.berjalan = null; E.simpan(); APP.ke('beranda'); } },

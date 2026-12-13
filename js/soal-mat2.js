@@ -339,7 +339,7 @@
   function geoTrapesium(r, lv) {
     if (lv === 1) {
       var a = ri(r, 6, 20), t = ri(r, 4, 12), sm = t + ri(r, 1, 4);
-      return mk(r, { mapel: M, materi: 'geometri', level: 1, gen: 'geoTrapesium', teks: 'Sebuah jajargenjang mempunyai alas ' + a + ' cm, tinggi ' + t + ' cm, dan sisi miring ' + sm + ' cm. Luas jajargenjang itu adalah ...',
+      return mk(r, { mapel: M, materi: 'geometri', level: 1, gen: 'geoTrapesium', teks: 'Sebuah jajargenjang mempunyai alas ' + a + ' cm, tinggi ' + t + ' cm, dan sisi miring ' + sm + ' cm. Luas jajargenjang itu adalah ...' + TKA.gb.jajargenjang(a, t, 'cm'),
         benar: (a * t) + ' cm²', salah: [[(a * t / 2) + ' cm²', 'lupa-setengah'], [(a * sm) + ' cm²', 'salah-hitung'], [(2 * (a + sm)) + ' cm²', 'keliling-luas']],
         isi: fill(a * t, 4, ' cm²'), bahas: 'Luas jajargenjang = alas × tinggi = ' + a + ' × ' + t + ' = ' + (a * t) + ' cm². Sisi miring tidak dipakai karena bukan tinggi.' });
     }
@@ -347,7 +347,7 @@
       var A, B, T;
       do { A = ri(r, 6, 20); B = ri(r, 4, A - 2); T = ri(r, 4, 12); } while ((A + B) * T % 2);
       var L = (A + B) * T / 2;
-      return mk(r, { mapel: M, materi: 'geometri', level: 2, gen: 'geoTrapesium', teks: 'Sebuah trapesium mempunyai sisi sejajar ' + A + ' cm dan ' + B + ' cm, serta tinggi ' + T + ' cm. Luas trapesium itu adalah ...',
+      return mk(r, { mapel: M, materi: 'geometri', level: 2, gen: 'geoTrapesium', teks: 'Sebuah trapesium mempunyai sisi sejajar ' + A + ' cm dan ' + B + ' cm, serta tinggi ' + T + ' cm. Luas trapesium itu adalah ...' + TKA.gb.trapesium(A, B, T, 'cm'),
         benar: L + ' cm²', salah: [[((A + B) * T) + ' cm²', 'lupa-setengah'], [(A * B * T / 2) + ' cm²', 'salah-hitung'], [(A * T) + ' cm²', 'salah-hitung']],
         isi: fill(L, 4, ' cm²'), bahas: 'Luas trapesium = (jumlah sisi sejajar) × tinggi : 2 = (' + A + ' + ' + B + ') × ' + T + ' : 2 = ' + L + ' cm².' });
     }
@@ -396,13 +396,13 @@
   function geoPermukaan(r, lv) {
     if (lv === 1) {
       var s = ri(r, 3, 15);
-      return mk(r, { mapel: M, materi: 'geometri', level: 1, gen: 'geoPermukaan', teks: 'Luas permukaan kubus dengan panjang rusuk ' + s + ' cm adalah ...',
+      return mk(r, { mapel: M, materi: 'geometri', level: 1, gen: 'geoPermukaan', teks: 'Luas permukaan kubus dengan panjang rusuk ' + s + ' cm adalah ...' + TKA.gb.kubus(s, 'cm'),
         benar: fmt(6 * s * s) + ' cm²', salah: [[fmt(s * s * s) + ' cm²', 'volume-salah'], [fmt(4 * s * s) + ' cm²', 'salah-hitung'], [(6 * s) + ' cm²', 'salah-hitung']],
         isi: fill(6 * s * s, 6, ' cm²'), bahas: 'Kubus punya 6 sisi berbentuk persegi. Luas permukaan = 6 × ' + s + ' × ' + s + ' = ' + fmt(6 * s * s) + ' cm².' });
     }
     var p = ri(r, 6, 20), l = ri(r, 3, p - 1), t = ri(r, 2, 12), full = 2 * (p * l + p * t + l * t);
     if (lv === 2) {
-      return mk(r, { mapel: M, materi: 'geometri', level: 2, gen: 'geoPermukaan', teks: 'Luas permukaan balok berukuran ' + p + ' cm × ' + l + ' cm × ' + t + ' cm adalah ...',
+      return mk(r, { mapel: M, materi: 'geometri', level: 2, gen: 'geoPermukaan', teks: 'Luas permukaan balok berukuran ' + p + ' cm × ' + l + ' cm × ' + t + ' cm adalah ...' + TKA.gb.balok(p, l, t, 'cm'),
         benar: fmt(full) + ' cm²', salah: [[fmt(p * l * t) + ' cm²', 'volume-salah'], [fmt(full / 2) + ' cm²', 'salah-hitung'], [fmt(2 * p * l + p * t + l * t) + ' cm²', 'salah-hitung']],
         isi: fill(full, 4, ' cm²'), bahas: 'Luas permukaan balok = 2 × (p×l + p×t + l×t) = 2 × (' + (p * l) + ' + ' + (p * t) + ' + ' + (l * t) + ') = ' + fmt(full) + ' cm².' });
     }
