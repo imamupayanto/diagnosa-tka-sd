@@ -58,6 +58,10 @@ begin
   if p_mat is null or p_bi is null or p_mat not between 0 and 20 or p_bi not between 0 and 20 then raise exception 'Nilai tidak valid.'; end if;
   if p_detik is null or p_detik not between 120 and 3700 then raise exception 'Waktu pengerjaan tidak valid.'; end if;
   if p_detik < (p_mat + p_bi) * 15 then raise exception 'Waktu pengerjaan tidak wajar.'; end if;
+  -- batas jumlah baris per pekan, supaya tabel tidak bisa dibanjiri kiriman palsu
+  if (select count(*) from tryout_skor where minggu = p_minggu) >= (case when p_minggu = 'uji' then 300 else 5000 end) then
+    raise exception 'Kuota peserta pekan ini sudah penuh.';
+  end if;
   if p_minggu = 'uji' then
     insert into tryout_skor (minggu, perangkat, nama, kota, benar_mat, benar_bi, detik)
     values (p_minggu, p_perangkat, v_nama, v_kota, p_mat, p_bi, p_detik)

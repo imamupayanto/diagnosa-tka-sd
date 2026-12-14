@@ -94,3 +94,10 @@ Simpan foto persegi bernama `img/foto-imam.jpg`. Selama file itu belum ada, apli
 - Tanggal libur semester, Ramadhan, dan Lebaran masih perkiraan dan bisa diubah anak atau orang tua di Pengaturan.
 - Perkiraan nilai adalah gambaran dari hasil latihan, bukan jaminan nilai TKA.
 - Bukan produk resmi Kemendikdasmen.
+
+## Tryout mingguan (Supabase)
+
+- Database: proyek Supabase "imamupayanto's Project". Tabel `tryout_skor` dan dua fungsi (`kirim_tryout`, `papan_tryout`) sudah dipasang dari `supabase/tryout.sql`.
+- Alamat proyek dan kunci publik ada di `js/setelan.js` (`TKA.SUPABASE`). Kunci publik memang boleh terlihat. Jangan memasang kunci `service_role` di aplikasi.
+- Selama `TANPA_KODE = true`, aplikasi memakai papan "uji" yang terpisah dan boleh diulang. Setelah diubah ke `false`, tryout hanya dibuka Sabtu 00.00 sampai Minggu 23.59 WIB, sekali per perangkat, dan papan tampil setelah 10 peserta.
+- Paket gratis Supabase menjeda proyek yang tidak dipakai sekitar seminggu. Jika papan peringkat tidak bisa dimuat, buka dasbor Supabase dan aktifkan lagi proyeknya.

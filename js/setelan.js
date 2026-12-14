@@ -27,7 +27,7 @@
   // Tryout mingguan (papan peringkat online). URL proyek dan kunci publik (anon/publishable) dari Supabase.
   // Kunci ini memang boleh terlihat di aplikasi. JANGAN pernah memasang kunci service_role di sini.
   // Jika dikosongkan, kartu tryout mingguan tidak tampil.
-  TKA.SUPABASE = { URL: '', KUNCI: '' };
+  TKA.SUPABASE = { URL: 'https://kucsnpxaihwpgntnkset.supabase.co', KUNCI: 'sb_publishable_N-jGocwTwTS-Eo0L6YtefA_KJJnMxRL' };
   // Pelacak iklan: jika Meta Pixel dipasang di index.html, kejadian penting ikut terkirim.
   TKA.lacak = function (nama, data) { try { if (typeof G.fbq === 'function') G.fbq('track', nama, data || {}); } catch (e) {} };
 })(typeof window !== 'undefined' ? window : globalThis);
