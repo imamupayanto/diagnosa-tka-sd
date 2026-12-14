@@ -177,7 +177,7 @@
   // ---------- halaman untuk orang tua calon pembeli ----------
   function rupiah(n) { return 'Rp' + U.fmt(n); }
   function pesanWA() {
-    var J = TKA.JUAL, P = S.profil || {}, t = 'Halo Pak Imam, saya orang tua ' + (P.nama || 'siswa') + (P.sekolah ? ' (' + P.sekolah + ')' : '') + '.';
+    var J = TKA.JUAL, P = S.profil || {}, t = '[CEK] Halo Pak Imam, saya orang tua ' + (P.nama || 'siswa') + (P.sekolah ? ' (' + P.sekolah + ')' : '') + '.';
     if (E.diagSelesai()) {
       t += E.diagKilatSaja() ? '\nHasil cek kilat TKA anak saya:' : '\nHasil diagnosa TKA anak saya:';
       ['mat', 'bi'].forEach(function (m) { var st = E.statusMapel(m); if (st) t += '\n- ' + TKA.MAPEL[m].nama + ': ' + st.p.nilai + ' (rata-rata nasional ' + Math.round(st.rata) + ')'; });

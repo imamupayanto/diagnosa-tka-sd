@@ -317,6 +317,7 @@ footer { padding: 24px 0 110px; text-align: center; }
       <p class="kecil" style="margin:6px 0 0">Setelah kuota habis atau <span class="j-label">Sabtu, 19 Desember 2026 pukul 23.59 WIB</span> lewat, harga kembali <b class="j-normal">Rp197.000</b>.</p>
     </div>
     <a class="cta isi" href="../?pembeli">🩺 Mulai dari pemeriksaan gratis</a>
+    <a class="cta-garis j-wa" href="#" target="_blank" rel="noopener">💬 Sudah yakin? Langsung beli lewat WhatsApp</a>
     <p class="kecil">Bayar hanya jika Anda setuju setelah melihat hasil anak. Program dibuka lewat WhatsApp.</p>
   </div>
   <div class="kartu garansi"><h2>🛡️ Garansi kemajuan</h2><p>Anak rutin misi harian minimal 30 hari, tapi nilai perkiraannya di kontrol tidak naik? <b>Uang Anda kembali penuh.</b> Cukup kirim laporan dari dashboard orang tua.</p></div>
@@ -356,6 +357,7 @@ footer { padding: 24px 0 110px; text-align: center; }
   <div class="libur"><b>Kenapa harus sebelum libur?</b><p style="margin:6px 0 0">Program 100 hari perlu mulai paling lambat <b>26 Desember</b> supaya selesai sebelum TKA 5 April. Tanggal itu jatuh di masa libur, saat anak longgar dan bisa mengejar materi yang lemah tanpa PR sekolah.</p></div>
   <p>Dalam 15 menit Anda tahu apa yang perlu diperbaiki.</p>
   <a class="cta" href="../?pembeli">🩺 Cek nilai anak saya, gratis</a>
+  <p class="kecil" style="text-align:center"><a class="j-wa" href="#" target="_blank" rel="noopener" style="color:inherit;font-weight:800">Sudah yakin? Langsung beli lewat WhatsApp</a></p>
 </section>
 </main>
 
@@ -394,6 +396,14 @@ footer { padding: 24px 0 110px; text-align: center; }
     return p.aktif;
   }
   if (promo()) setInterval(promo, 1000);
+  function pesanLangsung() {
+    var p = TKA.promo();
+    return '[LANGSUNG] Halo Pak Imam, saya mau langsung beli program Dokter TKA SD' + (p.aktif ? ' dengan harga diskon ' : ' seharga ') + rp(p.harga) + '. Bagaimana cara pembayarannya?';
+  }
+  if (window.TKA && TKA.JUAL) semua('.j-wa', function (a) {
+    a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung());
+    a.addEventListener('click', function () { a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung()); TKA.lacak('Contact', { jalur: 'langsung' }); });
+  });
   var atas = document.getElementById('cta-atas'), lekat = document.getElementById('lekat');
   function cek() { lekat.classList.toggle('muncul', atas.getBoundingClientRect().bottom < 0); }
   window.addEventListener('scroll', cek, { passive: true });
