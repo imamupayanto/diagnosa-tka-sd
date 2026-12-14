@@ -7,7 +7,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var PEMBUAT = {
     nama: 'Imam Upayanto',
-    ket: 'Guru SD di Banjarnegara, pemenang penghargaan nasional produk metaverse dari Ditjen Dikti, dan salah satu pendiri Metaverse Global Academy.',
+    ket: 'Guru · Peraih penghargaan aplikasi edukasi tingkat nasional dan internasional · CEO PT Metaverse Global Inovasi',
     foto: 'img/foto-imam.jpg', inisial: 'IU'
   };
   var WARNA = { hijau: 'var(--hijau)', kuning: 'var(--kuning)', merah: 'var(--merah)', abu: 'var(--abu)' };
@@ -87,7 +87,7 @@
   // ---------- potongan tampilan ----------
   function kartuPembuat() {
     return '<div class="pembuat"><div class="foto"><img src="' + PEMBUAT.foto + '" alt="Foto ' + PEMBUAT.nama + '" onerror="this.remove()"><span>' + PEMBUAT.inisial + '</span></div>' +
-      '<div><div class="kecil">Dibuat oleh</div><b>' + PEMBUAT.nama + '</b><div class="kecil">' + PEMBUAT.ket + '</div></div></div>';
+      '<div><div class="kecil">Disusun oleh tim yang dipimpin</div><b>' + PEMBUAT.nama + '</b><div class="kecil">' + PEMBUAT.ket + '</div></div></div>';
   }
   function titik(materi) { var k = E.kesehatan(materi); return '<span class="titik" style="background:' + WARNA[k.status] + '" title="' + esc(k.label) + '"></span>'; }
   var PENDEK = { pecahan: 'Pecahan', operasi: 'Operasi hitung', kpk: 'KPK & FPB', geometri: 'Bangun', ukur: 'Pengukuran', data: 'Data', tekstual: 'Info teks', inferensial: 'Simpulan', evaluasi: 'Fakta & opini' };

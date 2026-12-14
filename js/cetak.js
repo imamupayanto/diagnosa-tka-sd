@@ -52,7 +52,7 @@
       '<div class="c-cv-mapel"><span>🔢 Matematika</span><span>📖 Bahasa Indonesia</span></div>' +
       '<div class="c-cv-isi"><div><b>' + nM + '</b>soal Matematika</div><div><b>' + nB + '</b>soal B. Indonesia</div><div><b>2 × 75</b>menit</div></div>' +
       '<div class="c-cv-data"><div>Nama<i></i></div><div>Kelas<i></i></div><div>Sekolah<i></i></div><div>Nilai<i></i></div></div>' +
-      '<div class="c-cv-kaki"><b class="c-merek"><img src="img/logo-putih.svg" alt="">Dokter TKA <i>SD</i></b><span>Disusun oleh Imam Upayanto' + (denganKunci ? ' · dilengkapi kunci dan pembahasan' : '') + '</span></div></section>';
+      '<div class="c-cv-kaki"><b class="c-merek"><img src="img/logo-putih.svg" alt="">Dokter TKA <i>SD</i></b><span>Disusun oleh Imam Upayanto dan tim' + (denganKunci ? ' · dilengkapi kunci dan pembahasan' : '') + '</span></div></section>';
     h += '<section class="c-hal"><h2>Petunjuk</h2><ol class="c-petunjuk"><li>Tulis nama, kelas, dan sekolah di sampul.</li><li>Kerjakan Matematika dulu selama 75 menit, istirahat, lalu Bahasa Indonesia 75 menit.</li>' +
       '<li>Tandai jawaban di lembar jawaban di halaman belakang.</li><li>Soal bertanda "Jawaban bisa lebih dari satu" boleh memilih beberapa jawaban.</li><li>Untuk soal Benar/Salah, tandai B atau S pada setiap pernyataan.</li></ol>' +
       '<h2 class="c-bagian">Bagian A · Matematika</h2>' + P.mat.map(function (it, i) { return soalHtml(it, i + 1); }).join('') + '</section>';
