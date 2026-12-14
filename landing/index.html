@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cek Gratis Perkiraan Nilai TKA SD Anak Anda | Dokter TKA SD</title>
-<meta name="description" content="Cek kilat gratis 12 soal, sekitar 15 menit: perkiraan nilai TKA SD anak dan materi yang perlu diperbaiki. Lalu latihan harian terarah sampai hari TKA. Harga diskon untuk 100 orang tua pertama sebelum libur sekolah.">
+<meta name="description" content="Cek kilat gratis 12 soal, sekitar 15 menit: perkiraan nilai TKA SD anak dan materi yang perlu diperbaiki. Lalu latihan harian terarah sampai hari TKA. Program latihan sampai hari TKA.">
 <meta name="theme-color" content="#1e3a8a">
 <meta property="og:title" content="Nilai TKA kini dipakai untuk masuk SMP. Sudah siapkah anak Anda? Cek gratis.">
 <meta property="og:description" content="12 soal, sekitar 15 menit, hasilnya langsung: perkiraan nilai dan materi yang perlu diobati.">
@@ -168,6 +168,12 @@ footer { padding: 24px 0 110px; text-align: center; }
 .lekat-info { display: flex; justify-content: space-between; gap: 8px; font-size: .84rem; font-weight: 800; color: #b91c1c; margin-bottom: 6px; }
 .libur { background: #eff6ff; border-radius: 16px; padding: 14px 16px; margin: 14px 0; text-align: left; }
 .akhir .libur { color: #0f172a; }
+.nilai-rp { display: inline-block; margin-top: 6px; font-style: normal; font-weight: 900; font-size: .85rem; color: #1d4ed8; background: #eff6ff; padding: 2px 8px; border-radius: 8px; }
+.total-nilai { background: #fff; border: 2px dashed #93c5fd; border-radius: 18px; padding: 14px 16px; margin: 14px 0 0; }
+.tn-baris { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 800; padding: 4px 0; }
+.tn-baris s { color: var(--pudar); font-size: 1.1rem; }
+.tn-harga b { font-size: 1.5rem; font-weight: 900; color: var(--tua); }
+.total-nilai .kecil { margin: 6px 0 0; }
 @media (max-width: 360px) { .nilai-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 1.75rem; } }
 
 </style>
@@ -175,11 +181,6 @@ footer { padding: 24px 0 110px; text-align: center; }
 <body>
 
 <header class="hero"><div class="wadah">
-  <div class="promo" data-promo>
-    <div class="promo-judul">🔥 Diskon 50% untuk <span class="j-kuota">100</span> orang tua, sebelum libur sekolah</div>
-    <div class="kuota" aria-hidden="true"><i class="j-bar" style="width:100%"></i></div>
-    <div class="promo-baris"><span>Sisa <b class="j-sisa">100</b> kuota</span><span>Berakhir dalam <b class="mundur j-mundur">–</b></span></div>
-  </div>
   <div class="merek"><img src="../img/logo-putih.svg" alt="" width="34" height="34"><span>Dokter TKA</span><span class="lencana">SD</span></div>
   <span class="label">Untuk orang tua siswa kelas 6 · TKA SD 2027</span>
   <p class="kait">🎓 Nilai TKA kini dipakai untuk masuk SMP lewat jalur prestasi</p>
@@ -239,14 +240,19 @@ footer { padding: 24px 0 110px; text-align: center; }
   <div class="unggulan"><div class="u-ikon">🧠</div><h3>Teknologi diagnosa cerdas, bukan sekadar skor</h3>
     <p>Sistem mengenali <b>37 pola kesalahan</b> anak, lalu menyusun latihan khusus untuk kelemahan itu.</p></div>
   <div class="nilai-grid">
-    <div><span>🩺</span><b>Pemeriksaan lengkap</b><small>30 soal, lengkap dengan obatnya</small></div>
-    <div><span>🎯</span><b>Misi harian ±15 menit</b><small>Dari materi paling lemah, sesuai kecepatan anak</small></div>
-    <div><span>📚</span><b>Ribuan soal model TKA</b><small>Matematika dan Bahasa Indonesia</small></div>
-    <div><span>🔁</span><b>Soal salah diulang</b><small>Sampai anak benar-benar bisa</small></div>
-    <div><span>📋</span><b>Kontrol tiap 2 minggu</b><small>Plus laporan untuk orang tua</small></div>
-    <div><span>⏱️</span><b>Simulasi TKA lengkap</b><small>Persis seperti hari H</small></div>
-    <div><span>🖨️</span><b>Try out siap cetak</b><small>Paket baru kapan saja, bisa jadi PDF</small></div>
-    <div><span>📶</span><b>Bisa tanpa internet</b><small>Cukup dibuka sekali saat ada sinyal</small></div>
+    <div><span>🩺</span><b>Pemeriksaan lengkap</b><small>30 soal, lengkap dengan obatnya</small><em class="nilai-rp">Rp75.000</em></div>
+    <div><span>🎯</span><b>Misi harian ±15 menit</b><small>Dari materi paling lemah, sesuai kecepatan anak</small><em class="nilai-rp">Rp150.000</em></div>
+    <div><span>📚</span><b>Ribuan soal model TKA</b><small>Matematika dan Bahasa Indonesia</small><em class="nilai-rp">Rp100.000</em></div>
+    <div><span>🔁</span><b>Soal salah diulang</b><small>Sampai anak benar-benar bisa</small><em class="nilai-rp">Termasuk</em></div>
+    <div><span>📋</span><b>Kontrol tiap 2 minggu</b><small>Plus laporan untuk orang tua</small><em class="nilai-rp">Rp50.000</em></div>
+    <div><span>⏱️</span><b>Simulasi TKA lengkap</b><small>Persis seperti hari H</small><em class="nilai-rp">Rp50.000</em></div>
+    <div><span>🖨️</span><b>Try out siap cetak</b><small>Paket baru kapan saja, bisa jadi PDF</small><em class="nilai-rp">Rp100.000</em></div>
+    <div><span>📶</span><b>Bisa tanpa internet</b><small>Cukup dibuka sekali saat ada sinyal</small><em class="nilai-rp">Bonus</em></div>
+  </div>
+  <div class="total-nilai">
+    <div class="tn-baris"><span>Total nilai jika dibeli terpisah</span><s>Rp525.000</s></div>
+    <div class="tn-baris tn-harga"><span>Harga program Dokter TKA SD</span><b>Rp197.000</b></div>
+    <p class="kecil">Nilai perkiraan dari harga pasar layanan serupa, misalnya buku soal sekitar Rp100 ribu.</p>
   </div>
 </section>
 
@@ -274,15 +280,15 @@ footer { padding: 24px 0 110px; text-align: center; }
     <div class="b-baris"><div class="b-atas"><span>Les privat</span><b>±Rp3,6 juta</b></div><div class="b-bar"><i style="width:100%"></i></div></div>
     <div class="b-baris"><div class="b-atas"><span>Bimbel online</span><b>±Rp1,3 juta</b></div><div class="b-bar"><i style="width:36%"></i></div></div>
     <div class="b-baris"><div class="b-atas"><span>Buku soal</span><b>±Rp100 ribu</b></div><div class="b-bar"><i style="width:3%"></i></div></div>
-    <div class="b-baris kami"><div class="b-atas"><span>Dokter TKA SD</span><b class="j-harga">Rp97.000</b></div><div class="b-bar"><i style="width:3%"></i></div></div>
+    <div class="b-baris kami"><div class="b-atas"><span>Dokter TKA SD</span><b>Rp197.000</b></div><div class="b-bar"><i style="width:5.5%"></i></div></div>
   </div>
   <p class="kecil">Tanpa guru yang menjelaskan langsung. Anak belajar lewat materi, pembahasan, dan petunjuk di aplikasi.</p>
-  <div class="sorot-kotak"><b>Satu kali les privat sudah lebih mahal dari seluruh program ini.</b></div>
+  <div class="sorot-kotak"><b>Dua kali les privat sudah lebih mahal dari seluruh program ini.</b></div>
   <details><summary>Lihat tabel perbandingan lengkap</summary>
   <div class="gulir"><table class="tabel">
     <thead><tr><th></th><th>Les privat</th><th>Bimbel online</th><th>Buku soal</th><th class="kami">Dokter TKA SD</th></tr></thead>
     <tbody>
-      <tr class="hrg"><td>Biaya</td><td>±Rp3,6 juta</td><td>±Rp1,3 juta</td><td>±Rp100 ribu</td><td class="kami j-harga">Rp97.000</td></tr>
+      <tr class="hrg"><td>Biaya</td><td>±Rp3,6 juta</td><td>±Rp1,3 juta</td><td>±Rp100 ribu</td><td class="kami">Rp197.000</td></tr>
       <tr><td>Tahu kelemahan anak sejak awal</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
       <tr><td>Latihan menyesuaikan kelemahan</td><td class="ya">✓</td><td>Sebagian</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
       <tr><td>Soal salah diulang terjadwal</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
@@ -347,7 +353,7 @@ footer { padding: 24px 0 110px; text-align: center; }
 
 <section class="akhir">
   <h2>Makin cepat tahu, makin banyak waktu memperbaiki</h2>
-  <div class="libur"><b>Kenapa harus sebelum libur?</b><p style="margin:6px 0 0">Program 100 hari perlu mulai paling lambat <b>26 Desember</b> supaya selesai sebelum TKA 5 April. Tanggal itu jatuh di masa libur, saat anak longgar dan bisa mengejar materi yang lemah tanpa PR sekolah.</p><p data-promo style="margin:6px 0 0">Harga diskon hanya untuk <span class="j-kuota">100</span> orang tua pertama. Sisa <b class="j-sisa">100</b> kuota.</p></div>
+  <div class="libur"><b>Kenapa harus sebelum libur?</b><p style="margin:6px 0 0">Program 100 hari perlu mulai paling lambat <b>26 Desember</b> supaya selesai sebelum TKA 5 April. Tanggal itu jatuh di masa libur, saat anak longgar dan bisa mengejar materi yang lemah tanpa PR sekolah.</p></div>
   <p>Dalam 15 menit Anda tahu apa yang perlu diperbaiki.</p>
   <a class="cta" href="../?pembeli">🩺 Cek nilai anak saya, gratis</a>
 </section>
@@ -355,7 +361,7 @@ footer { padding: 24px 0 110px; text-align: center; }
 
 <footer class="wadah kecil">Perkiraan nilai adalah gambaran dari hasil latihan, bukan jaminan nilai TKA. Bukan produk resmi Kemendikdasmen.</footer>
 
-<div class="lekat" id="lekat"><div class="lekat-info" data-promo><span><span class="j-harga">Rp97.000</span> · sisa <span class="j-sisa">100</span> kuota</span><span class="mundur j-mundur">–</span></div><a class="cta isi" href="../?pembeli">🩺 Cek nilai anak gratis</a></div>
+<div class="lekat" id="lekat"><a class="cta isi" href="../?pembeli">🩺 Cek nilai anak gratis</a></div>
 <script src="../js/setelan.js"></script>
 <script>
 (function () {
