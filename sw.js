@@ -1,8 +1,8 @@
 /* Penyimpan offline: semua file aplikasi disimpan agar bisa dipakai tanpa internet.
    Naikkan nomor VERSI setiap kali mengunggah versi baru. */
-var VERSI = 'tkasd-12';
+var VERSI = 'tkasd-13';
 var FILE = ['./', 'index.html', 'css/style.css', 'manifest.webmanifest', 'img/ikon-192.png', 'img/ikon-512.png', 'font/nunito-latin.woff2', 'font/jakarta-latin.woff2',
-  'js/setelan.js', 'js/dasar.js', 'js/materi.js', 'js/gambar.js', 'js/soal-mat.js', 'js/soal-mat2.js', 'js/soal-bi.js', 'js/soal-bi2.js', 'js/pelajaran.js', 'js/sha256.js', 'js/kode.js', 'js/engine.js', 'js/app.js'];
+  'js/setelan.js', 'js/dasar.js', 'js/materi.js', 'js/gambar.js', 'js/soal-mat.js', 'js/soal-mat2.js', 'js/soal-bi.js', 'js/soal-bi2.js', 'js/pelajaran.js', 'js/sha256.js', 'js/kode.js', 'js/engine.js', 'js/app.js', 'cetak.html', 'css/cetak.css', 'js/cetak.js'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSI).then(function (c) { return c.addAll(FILE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSI; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));

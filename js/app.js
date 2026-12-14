@@ -285,6 +285,8 @@
       '<li>Materi pelajaran singkat dengan contoh, untuk setiap topik TKA</li>' +
       '<li>Kontrol tiap 2 minggu untuk melihat apakah nilai perkiraan naik</li>' +
       '<li>Simulasi TKA lengkap, 2 × 75 menit, seperti hari H</li>' +
+      '<li>Paket try out siap cetak (bisa jadi PDF), lengkap kunci dan pembahasan</li>' +
+      '<li>Bisa dipakai tanpa internet setelah dibuka sekali</li>' +
       '<li>Dashboard orang tua dengan PIN: kemajuan, hari bolong, dan materi yang masih merah</li></ul>' +
       '<div class="harga"><s>' + rupiah(J.HARGA_CORET) + '</s> <b>' + rupiah(J.HARGA) + '</b><span>sekali bayar, sampai hari TKA, untuk 1 anak</span></div>' +
       '<a class="utama besar tombol-wa" href="https://wa.me/' + J.WA + '?text=' + encodeURIComponent(pesanWA()) + '" target="_blank" rel="noopener" data-lacak="Contact">💬 Buka program lewat WhatsApp</a>' +
@@ -353,6 +355,7 @@
     h += '</div>';
     if (E.kontrolJatuhTempo()) h += '<div class="kartu kontrol"><h2>📋 Waktunya kontrol!</h2><p>12 soal untuk melihat kemajuanmu.</p><button class="utama" data-act="mulaiKontrol">Mulai kontrol</button></div>';
     var nSim = E.simDikerjakan();
+    if (terbuka()) h += '<div class="kartu"><h2>🖨️ Try out siap cetak</h2><p>Paket soal model TKA dengan kunci dan pembahasan. Bisa disimpan jadi PDF.</p><a class="tombol utama" href="cetak.html">Buka paket try out</a></div>';
     if (E.simTerbuka()) h += '<div class="kartu"><h2>🎯 Simulasi TKA</h2><p>Persis seperti TKA sungguhan.' + (nSim ? ' Sudah ' + nSim + ' kali.' : '') + '</p><button class="utama" data-act="mulaiSim">Mulai simulasi ' + (nSim + 1) + '</button></div>';
     h += '<div class="kartu"><h2>Nilaimu sekarang</h2>' + meteran('mat') + meteran('bi') +
       (E.kontrolBerikut() && !E.kontrolJatuhTempo() && s > 0 ? '<div class="kecil">Cek target di kontrol berikutnya: ' + E.tglIndo(E.kontrolBerikut()) + '.</div>' : '') + '</div>';
