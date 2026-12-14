@@ -101,3 +101,8 @@ Simpan foto persegi bernama `img/foto-imam.jpg`. Selama file itu belum ada, apli
 - Alamat proyek dan kunci publik ada di `js/setelan.js` (`TKA.SUPABASE`). Kunci publik memang boleh terlihat. Jangan memasang kunci `service_role` di aplikasi.
 - Selama `TANPA_KODE = true`, aplikasi memakai papan "uji" yang terpisah dan boleh diulang. Setelah diubah ke `false`, tryout hanya dibuka Sabtu 00.00 sampai Minggu 23.59 WIB, sekali per perangkat, dan papan tampil setelah 10 peserta.
 - Paket gratis Supabase menjeda proyek yang tidak dipakai sekitar seminggu. Jika papan peringkat tidak bisa dimuat, buka dasbor Supabase dan aktifkan lagi proyeknya.
+
+## Gambar pratinjau link
+
+- `img/bagikan.png` (1200 × 630) tampil saat link dibagikan di WhatsApp atau Facebook.
+- Alamatnya ditulis lengkap di `index.html` dan `landing/index.html` (bagian `og:image` dan `og:url`). Jika nanti pindah ke domain sendiri, ganti alamat itu juga.
