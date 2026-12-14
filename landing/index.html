@@ -83,6 +83,8 @@ summary { font-weight: 800; cursor: pointer; }
 .lekat { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); box-shadow: 0 -4px 16px rgba(15,23,42,.08); display: none; z-index: 9; }
 .lekat a { margin: 0; }
 .lekat.muncul { display: block; }
+html { scroll-behavior: smooth; }
+#harga { scroll-margin-top: 12px; }
 footer { padding: 24px 0 110px; text-align: center; }
 .hero h1 { font-size: 2rem; margin: 14px 0 6px; }
 .hero .sub { margin: 6px 0; }
@@ -191,7 +193,7 @@ footer { padding: 24px 0 110px; text-align: center; }
     <li><span>🩺</span>Cek gratis 15 menit, hasilnya langsung keluar</li>
     <li><span>📶</span>Bisa tanpa internet, tanpa daftar akun</li>
   </ul>
-  <a class="cta" href="../?pembeli" id="cta-atas">🩺 Cek nilai anak, gratis</a>
+  <a class="cta" href="#harga" id="cta-atas">🩺 Cek nilai anak, gratis</a>
   <div class="hitung" aria-label="Hitung mundur TKA"><div><b id="h-hari">–</b><span>hari lagi TKA</span></div><div><b id="h-minggu">–</b><span>minggu latihan tersisa</span></div></div>
 </div></header>
 
@@ -303,7 +305,7 @@ footer { padding: 24px 0 110px; text-align: center; }
   </details>
 </section>
 
-<section>
+<section id="harga">
   <div class="harga-kotak">
     <span class="promo-label" data-promo>Diskon 50% · kuota terbatas</span>
     <div class="kecil">Program latihan harian sampai hari TKA</div>
@@ -356,14 +358,14 @@ footer { padding: 24px 0 110px; text-align: center; }
   <h2>Makin cepat tahu, makin banyak waktu memperbaiki</h2>
   <div class="libur"><b>Kenapa harus sebelum libur?</b><p style="margin:6px 0 0">Program 100 hari perlu mulai paling lambat <b>26 Desember</b> supaya selesai sebelum TKA 5 April. Tanggal itu jatuh di masa libur, saat anak longgar dan bisa mengejar materi yang lemah tanpa PR sekolah.</p></div>
   <p>Dalam 15 menit Anda tahu apa yang perlu diperbaiki.</p>
-  <a class="cta" href="../?pembeli">🩺 Cek nilai anak saya, gratis</a>
+  <a class="cta" href="#harga">🩺 Cek nilai anak saya, gratis</a>
   <p class="kecil" style="text-align:center"><a class="j-wa" href="#" target="_blank" rel="noopener" style="color:inherit;font-weight:800">Sudah yakin? Langsung beli lewat WhatsApp</a></p>
 </section>
 </main>
 
 <footer class="wadah kecil">Perkiraan nilai adalah gambaran dari hasil latihan, bukan jaminan nilai TKA. Bukan produk resmi Kemendikdasmen.</footer>
 
-<div class="lekat" id="lekat"><a class="cta isi" href="../?pembeli">🩺 Cek nilai anak gratis</a></div>
+<div class="lekat" id="lekat"><a class="cta isi" href="#harga">🩺 Cek nilai anak gratis</a></div>
 <script src="../js/setelan.js"></script>
 <script>
 (function () {
@@ -405,7 +407,8 @@ footer { padding: 24px 0 110px; text-align: center; }
     a.addEventListener('click', function () { a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung()); TKA.lacak('Contact', { jalur: 'langsung' }); });
   });
   var atas = document.getElementById('cta-atas'), lekat = document.getElementById('lekat');
-  function cek() { lekat.classList.toggle('muncul', atas.getBoundingClientRect().bottom < 0); }
+  var kotak = document.getElementById('harga');
+  function cek() { var k = kotak.getBoundingClientRect(); var diHarga = k.top < innerHeight && k.bottom > 0; lekat.classList.toggle('muncul', atas.getBoundingClientRect().bottom < 0 && !diHarga); }
   window.addEventListener('scroll', cek, { passive: true });
 })();
 </script>
