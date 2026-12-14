@@ -15,9 +15,18 @@
 <meta property="og:url" content="https://imamupayanto.github.io/diagnosa-tka-sd/landing/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/ikon-192.png">
-<!-- META PIXEL: tempel kode Pixel dari Meta Events Manager di sini, tepat sebelum </head>.
-     Aplikasi mengirim kejadian CompleteRegistration (diagnosa selesai), ViewContent,
-     Contact (klik WhatsApp), dan Purchase (kode akses dimasukkan). -->
+<!-- Meta Pixel Dokter TKA SD (1849208183058615). Hanya dipasang di landing page untuk orang tua, tidak di aplikasi yang dipakai anak.
+     Kejadian: PageView, Lead (klik ke cek kilat), Contact (klik WhatsApp). -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1849208183058615');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1849208183058615&ev=PageView&noscript=1"></noscript>
 <style>
 @font-face { font-family: 'Nunito'; font-weight: 400 900; font-display: swap; src: url(../font/nunito-latin.woff2) format('woff2'); }
 :root { --utama: #2563eb; --tua: #1d4ed8; --teks: #1e293b; --pudar: #64748b; --merah: #e11d48; --hijau: #16a34a; --latar: #f2f6fc; --kuning: #eab308;
@@ -381,6 +390,10 @@ footer { padding: 24px 0 110px; text-align: center; }
   var hari = Math.max(0, Math.round((tka - kini) / 864e5));
   document.getElementById('h-hari').textContent = hari;
   document.getElementById('h-minggu').textContent = Math.floor(hari / 7);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="../?"], a[href^="../index"]');
+    if (a && window.TKA && TKA.lacak) TKA.lacak('Lead', { content_name: 'cek-kilat' });
+  });
   function rp(n) { return 'Rp' + n.toLocaleString('id-ID'); }
   function semua(k, f) { document.querySelectorAll(k).forEach(f); }
   function promo() {
