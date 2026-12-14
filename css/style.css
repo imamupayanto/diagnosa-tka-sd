@@ -487,3 +487,14 @@ input:focus, textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(
 @media print { body { background: #fff !important; } #nav, button, .tombol, .toast, .konfeti { display: none !important; } body { background: #fff; } .kartu { border-color: #999; box-shadow: none; } .vonis, .meter { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
 .promo-app { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 14px; padding: 10px 12px; font-size: .92rem; text-align: center; }
+
+/* tryout mingguan */
+.tryout-kartu h2 { margin-top: 2px; }
+table.papan { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 15px; }
+table.papan th { text-align: left; font-size: 12px; color: var(--pudar); font-weight: 600; padding: 4px 6px; }
+table.papan td { padding: 8px 6px; border-top: 1px solid var(--garis); vertical-align: middle; }
+table.papan td:first-child { width: 36px; text-align: center; font-weight: 700; }
+table.papan td:last-child { text-align: right; width: 56px; }
+table.papan tr.aku td { background: #fff7e6; }
+table.papan tr.aku td:first-child { border-radius: 10px 0 0 10px; }
+table.papan tr.aku td:last-child { border-radius: 0 10px 10px 0; }

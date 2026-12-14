@@ -32,10 +32,10 @@
     return E.S;
   };
   E.simpan = function () { try { localStorage.setItem(KUNCI, JSON.stringify(E.S)); } catch (e) { /* penyimpanan penuh */ } };
-  E.reset = function () { var akses = E.S.akses, ortu = E.S.ortu; E.S = awal(); E.S.akses = akses; E.S.ortu = ortu; E.simpan(); };
+  E.reset = function () { var lama = E.S; E.S = awal(); ['akses', 'ortu', 'perangkat', 'tryout', 'tryoutProfil'].forEach(function (k) { if (lama[k]) E.S[k] = lama[k]; }); E.simpan(); };
 
   // Kode simpan progres (untuk pindah perangkat)
-  var SUMBER = ['diag', 'kontrol', 'sim', 'latihan'];
+  var SUMBER = ['diag', 'kontrol', 'sim', 'latihan', 'tryout'];
   E.ekspor = function () {
     var data = JSON.parse(JSON.stringify(E.S)), M = TKA.URUT_MATERI, X = Object.keys(TKA.PENYAKIT), d0 = data.riwayat.length ? data.riwayat[0].d : E.hariIni();
     data.berjalan = null;
@@ -268,6 +268,45 @@
     TKA.semuaSoalBI().forEach(function (it) { if (teks.indexOf(it.bacaan) >= 0) items.push(it); });
     var mat = items.filter(function (i) { return i.mapel === 'mat'; });
     return { jenis: 'sim', nama: 'Simulasi TKA ' + ke, items: U.shuffle(r, mat).concat(rapikan(items).filter(function (i) { return i.mapel === 'bi'; })), waktu: { mat: 75 * 60, bi: 75 * 60 } };
+  };
+
+  // ---------- tryout mingguan ----------
+  // Jadwal dihitung dengan jam WIB, apa pun zona waktu HP-nya. Buka Sabtu 00.00 sampai Minggu 23.59 WIB.
+  // Mode uji (TANPA_KODE): pekan 'uji' selalu terbuka dan boleh diulang, papan peringkatnya terpisah.
+  E.wib = function (t) {
+    var d = new Date((t != null ? t : (E._now ? E._now().getTime() : Date.now())) + 7 * 36e5);
+    return { tgl: d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()), hari: d.getUTCDay() };
+  };
+  E.tryoutMinggu = function (t) {
+    if (TKA.TANPA_KODE) return { buka: true, kunci: 'uji', tampil: 'uji', uji: true, berikut: null };
+    var w = E.wib(t), buka = w.hari === 6 || w.hari === 0;
+    var sabtu = w.hari === 6 ? w.tgl : w.hari === 0 ? E.tambah(w.tgl, -1) : E.tambah(w.tgl, 6 - w.hari);
+    return buka ? { buka: true, kunci: sabtu, tampil: sabtu, berikut: E.tambah(sabtu, 7) } : { buka: false, kunci: null, tampil: E.tambah(sabtu, -7), berikut: sabtu };
+  };
+  // Soal sama untuk semua siswa dalam satu pekan: 20 Matematika (6 PG kompleks) dan 20 Bahasa Indonesia dari 4 teks.
+  E.buatTryout = function (kunci) {
+    var r = U.rng(seedDari('tryout' + kunci)), mat = [], bi = [];
+    var dist = [['pecahan', 4], ['operasi', 3], ['kpk', 3], ['geometri', 4], ['ukur', 3], ['data', 3]];
+    var KOMPLEKS = { pecahan: 'pecBs', operasi: 'opBs', kpk: 'kpkBs', geometri: 'geoPgk', ukur: 'ukBs', data: 'datBs' };
+    dist.forEach(function (x) {
+      for (var i = 0; i < x[1]; i++) {
+        var g = i === 0 ? KOMPLEKS[x[0]] : null, lv = i % 2 ? 3 : 2, it = TKA.soalMat(r, x[0], lv, g);
+        for (var c = 0; !g && it.tipe !== 'pg' && c < 20; c++) it = TKA.soalMat(r, x[0], lv);
+        mat.push(it);
+      }
+    });
+    var semua = TKA.semuaSoalBI();
+    var teks = U.shuffle(r, TKA.BACAAN.filter(function (b) { return !b.sim && b.soal.length >= 5; }).map(function (b) { return b.id; })).slice(0, 4);
+    teks.forEach(function (id) { semua.filter(function (it) { return it.bacaan === id; }).slice(0, 5).forEach(function (it) { bi.push(it); }); });
+    return { jenis: 'tryout', kunci: kunci, nama: 'Tryout Mingguan', items: U.shuffle(r, mat).concat(bi), waktu: { mat: 30 * 60, bi: 30 * 60 } };
+  };
+  E.perangkat = function () {
+    if (!E.S.perangkat) {
+      var h = '0123456789abcdef', u = '';
+      for (var i = 0; i < 32; i++) { var v = Math.floor(Math.random() * 16); if (i === 12) v = 4; if (i === 16) v = (v & 3) | 8; u += h[v] + (i === 7 || i === 11 || i === 15 || i === 19 ? '-' : ''); }
+      E.S.perangkat = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : u; E.simpan();
+    }
+    return E.S.perangkat;
   };
 
   // Dosis harian: 10 soal (5 di hari ringan), menyasar materi paling lemah.

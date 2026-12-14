@@ -37,8 +37,8 @@
   try { if (PRATINJAU) sessionStorage.setItem('tka-pembeli', '1'); else PRATINJAU = sessionStorage.getItem('tka-pembeli') === '1'; } catch (e) {}
   function terbuka() { return !!S.akses || (TKA.TANPA_KODE && !PRATINJAU); }
   APP.terbuka = function () { return terbuka(); };
-  var LAYAR_GRATIS = { analisis: 1, profil: 1, beranda: 1, tes: 1, jeda: 1, hasil: 1, bahas: 1, tentang: 1, kunci: 1, beli: 1, ortu: 1 };
-  var AKSI_BERBAYAR = { mulaiDosis: 1, mulaiKontrol: 1, mulaiSim: 1, mulaiSusulan: 1, mulaiUlang: 1, mulaiTantangan: 1, latih: 1, latihPelajaran: 1, bukaPelajaran: 1, mulaiLanjutan: 1 };
+  var LAYAR_GRATIS = { analisis: 1, profil: 1, beranda: 1, tes: 1, jeda: 1, hasil: 1, bahas: 1, tentang: 1, kunci: 1, beli: 1, ortu: 1, tryout: 1 };
+  var AKSI_BERBAYAR = { mulaiDosis: 1, mulaiKontrol: 1, mulaiSim: 1, mulaiSusulan: 1, mulaiUlang: 1, mulaiTantangan: 1, latih: 1, latihPelajaran: 1, bukaPelajaran: 1, mulaiLanjutan: 1, mulaiTryout: 1 };
   APP.ke = function (nama, arg) {
     if (timer) { clearInterval(timer); timer = null; }
     if (!terbuka() && !LAYAR_GRATIS[nama]) nama = 'beli';
@@ -333,6 +333,7 @@
     if (!terbuka()) {
       h += kartuDalamApp(true);
       h += '<div class="kartu"><h2>🩺 Hasilmu sudah keluar</h2><button class="tipis" data-go="hasil">Lihat hasil</button></div>';
+      h += kartuTryout();
       h += '<div class="kartu terkunci"><div class="m-label">Langkah 2</div><h2>🔒 Program 100 hari masih terkunci</h2><p>Tunjukkan hasilmu ke Ayah atau Bunda untuk membukanya.</p>' +
         '<button class="utama besar" data-go="beli">Tunjukkan ke Ayah/Bunda</button><p class="tengah kecil"><button class="tautan" data-go="kunci">Sudah punya kode akses?</button></p></div>';
       tampil(h); return;
@@ -358,6 +359,7 @@
     var nSim = E.simDikerjakan();
     if (terbuka()) h += '<div class="kartu"><h2>🖨️ Try out siap cetak</h2><p>Paket soal model TKA dengan kunci dan pembahasan. Bisa disimpan jadi PDF.</p><a class="tombol utama" href="cetak.html">Buka paket try out</a></div>';
     if (E.simTerbuka()) h += '<div class="kartu"><h2>🎯 Simulasi TKA</h2><p>Persis seperti TKA sungguhan.' + (nSim ? ' Sudah ' + nSim + ' kali.' : '') + '</p><button class="utama" data-act="mulaiSim">Mulai simulasi ' + (nSim + 1) + '</button></div>';
+    h += kartuTryout();
     h += '<div class="kartu"><h2>Nilaimu sekarang</h2>' + meteran('mat') + meteran('bi') +
       (E.kontrolBerikut() && !E.kontrolJatuhTempo() && s > 0 ? '<div class="kecil">Cek target di kontrol berikutnya: ' + E.tglIndo(E.kontrolBerikut()) + '.</div>' : '') + '</div>';
     h += '<div class="kartu"><div class="baris"><h2>Peta materi</h2><button class="tipis kecil" data-go="peta">Buka peta</button></div>' + petakMateri() + '</div>';
@@ -367,6 +369,74 @@
     h += '<button class="tautan-ortu" data-go="ortu">🔒 Untuk orang tua</button>';
     tampil(h);
     tampilLencanaBaru();
+  };
+  // ---------- tryout mingguan ----------
+  var HARI_TO = 'Sabtu 00.00 sampai Minggu 23.59 WIB';
+  var muatTO = 0;  // hanya jawaban server terbaru yang ditampilkan
+  function kartuTryout() {
+    var T = TKA.tryout; if (!T || !T.siap()) return '';
+    var M = E.tryoutMinggu(), punya = M.kunci && (S.tryout || {})[M.kunci], h = '<div class="kartu tryout-kartu"><div class="m-label">' + (M.uji ? 'Mode uji' : 'Setiap pekan') + '</div><h2>🏆 Tryout Mingguan</h2>';
+    if (M.buka && punya && !M.uji) h += '<p>Kamu sudah ikut pekan ini. Nilaimu <b>' + nilaiTO(punya) + '</b>.</p><button class="utama" data-go="tryout">Lihat peringkat</button>';
+    else if (M.buka) h += '<p>40 soal, 60 menit. Soalnya sama untuk semua siswa, lalu kamu bisa melihat peringkatmu.' + (M.uji ? '' : ' Dibuka ' + HARI_TO + '.') + '</p>' +
+      '<button class="utama" data-act="mulaiTryout">' + (punya ? 'Ulangi tryout uji' : 'Ikut tryout') + '</button> <button class="tipis" data-go="tryout">Lihat peringkat</button>';
+    else h += '<p>Tryout berikutnya ' + E.tglIndo(M.berikut) + ', dibuka ' + HARI_TO + '.</p><button class="tipis" data-go="tryout">Peringkat pekan lalu</button>';
+    return h + '</div>';
+  }
+  function nilaiTO(r) { return Math.round(100 * (r.mat + r.bi) / 40); }
+  function waktuTO(d) { return Math.floor(d / 60) + ' menit' + (d % 60 ? ' ' + d % 60 + ' detik' : ''); }
+  function selesaiTryout() {
+    var B = S.berjalan, tes = B.tes, b = { mat: 0, bi: 0 };
+    tes.items.forEach(function (it, i) { if (E.catat(it, B.jawab[i], 'tryout')) b[it.mapel]++; });
+    var detik = ['mat', 'bi'].reduce(function (a, m) { return a + Math.max(0, tes.waktu[m] - B.sisa[m]); }, 0);
+    S.tryout = S.tryout || {};
+    S.tryout[tes.kunci] = { mat: b.mat, bi: b.bi, detik: detik, tgl: E.hariIni(), kirim: false };
+    S.terakhir = { tes: tes, jawab: B.jawab };
+    S.berjalan = null; E.cekLencana(); E.simpan();
+    TKA.lacak('CompleteRegistration', { content_name: 'tryout-mingguan' });
+    APP.ke('tryout', { baru: tes.kunci });
+  }
+  V.tryout = function (arg) {
+    var T = TKA.tryout; if (!T || !T.siap()) return APP.ke('beranda');
+    var M = E.tryoutMinggu(), kunci = arg && arg.baru || M.tampil, punya = (S.tryout || {})[kunci];
+    var sementara = M.buka && kunci === M.kunci && !M.uji;
+    var h = '<h1>🏆 Tryout Mingguan</h1><p class="kecil">' + (M.uji ? 'Mode uji: papan ini terpisah dari tryout sungguhan.' :
+      M.buka ? 'Pekan ini dibuka ' + HARI_TO + '. Peringkat akhir diumumkan Senin.' : 'Tryout berikutnya ' + E.tglIndo(M.berikut) + ', dibuka ' + HARI_TO + '.') + '</p>';
+    if (punya) h += '<div class="vonis zona-' + (nilaiTO(punya) >= 75 ? 'hijau' : nilaiTO(punya) >= 50 ? 'kuning' : 'merah') + '"><div class="kecil">' + esc((S.tryoutProfil || {}).nama || S.profil.nama) + ' · tryout ' + (M.uji ? 'uji' : E.tglIndo(kunci)) + '</div>' +
+      '<h1>Nilai ' + nilaiTO(punya) + '</h1><p>Matematika ' + punya.mat + '/20 · Bahasa Indonesia ' + punya.bi + '/20 · ' + waktuTO(punya.detik) + '</p></div>';
+    h += '<div class="kartu"><h2>' + (sementara ? 'Peringkat sementara' : 'Papan peringkat') + '</h2><div id="papan" class="kecil">Memuat peringkat…</div></div>';
+    if (S.terakhir && S.terakhir.tes.jenis === 'tryout' && S.terakhir.tes.kunci === kunci) h += '<button class="tipis" data-act="lihatBahas">Lihat pembahasan</button> ';
+    if (M.buka && (!punya || M.uji) && terbuka() && kunci === M.kunci) h += '<button class="utama" data-act="mulaiTryout">Ikut tryout</button> ';
+    else if (M.buka && !terbuka()) h += '<div class="kartu terkunci"><p>Tryout mingguan khusus untuk pengguna program 100 hari.</p><button class="utama" data-go="beli">Lihat cara membuka</button></div>';
+    h += '<button class="tipis" data-go="beranda">Ke beranda</button>';
+    tampil(h);
+    var nomor = ++muatTO, kini = function () { return nomor === muatTO && layar === 'tryout' && el('papan'); };
+    var muat = punya && !punya.kirim ? kirimTO(kunci) : T.papan(kunci, E.perangkat());
+    muat.then(function (d) { if (kini()) el('papan').innerHTML = papanHtml(d, M.uji ? 1 : T.MIN_PESERTA); },
+      function (e) { if (kini()) el('papan').innerHTML = '<p>' + esc(e.message || 'Peringkat belum bisa dimuat.') + '</p><p>Periksa internet, lalu buka lagi halaman ini.' + (punya && !punya.kirim ? ' Nilaimu tersimpan dan akan dikirim ulang.' : '') + '</p>'; });
+  };
+  function kirimTO(kunci) {
+    var r = S.tryout[kunci], p = S.tryoutProfil || {};
+    return TKA.tryout.kirim({ minggu: kunci, perangkat: E.perangkat(), nama: p.nama, kota: p.kota, mat: r.mat, bi: r.bi, detik: r.detik })
+      .then(function (d) { r.kirim = true; E.simpan(); return d; });
+  }
+  function papanHtml(d, min) {
+    if (!d) return '<p>Belum ada data.</p>';
+    var saya = d.saya, h = '';
+    if (d.peserta < min) return '<p>Baru <b>' + d.peserta + '</b> peserta. Papan peringkat tampil setelah ' + min + ' peserta.</p>';
+    h += '<table class="papan"><tr><th>#</th><th>Nama</th><th>Nilai</th></tr>' + (d.atas || []).map(function (x) {
+      var aku = saya && x.p === saya.p && x.benar === saya.benar && x.detik === saya.detik;
+      return '<tr' + (aku ? ' class="aku"' : '') + '><td>' + (x.p <= 3 ? ['🥇', '🥈', '🥉'][x.p - 1] : x.p) + '</td><td>' + esc(x.nama) + '<div class="kecil">' + esc(x.kota) + '</div></td><td><b>' + Math.round(100 * x.benar / 40) + '</b></td></tr>';
+    }).join('') + '</table>';
+    h += '<p>' + d.peserta + ' peserta.' + (saya ? ' Peringkatmu <b>' + saya.p + '</b>.' : '') + ' Nilai sama diurutkan dari waktu tercepat.</p>';
+    return h;
+  }
+  V.tryoutDaftar = function () {
+    var p = S.tryoutProfil || {};
+    tampil('<h1>🏆 Daftar tryout</h1><p>Nama panggilan dan kotamu akan tampil di papan peringkat bersama siswa lain.</p>' +
+      '<div class="kartu"><label>Nama panggilan<input id="to-nama" maxlength="15" value="' + esc(p.nama || S.profil.nama.split(' ')[0]) + '"></label>' +
+      '<p class="kecil">Pakai nama panggilan saja, jangan nama lengkap. Hanya huruf, angka, dan spasi.</p>' +
+      '<label>Kota atau kabupaten<input id="to-kota" maxlength="25" value="' + esc(p.kota || '') + '" placeholder="contoh: Banjarnegara"></label>' +
+      '<p id="pesan" class="pesan"></p><button class="utama" data-act="simpanTryoutDaftar">Simpan dan mulai</button> <button class="tipis" data-go="beranda">Batal</button></div>');
   };
   // ---------- pelaksana tes dan latihan ----------
   function detak() { var B = S.berjalan; if (!B) return; var t = E.jam(); if (B.t) B.ms = (B.ms || 0) + Math.max(0, Math.min(t - B.t, 240000)); B.t = t; }
@@ -451,6 +521,7 @@
     if (B.bagian === 'mat' && tes.items.some(function (i) { return i.mapel === 'bi'; })) {
       B.bagian = 'bi'; B.idx = idxAwalBagian('bi'); E.simpan(); APP.ke('jeda'); return;
     }
+    if (tes.jenis === 'tryout') return selesaiTryout();
     var hasil = E.simpanHasilTes(tes, B.jawab);
     hasil.pred = { mat: E.perkiraan('mat'), bi: E.perkiraan('bi') };
     if (tes.jenis === 'diag') S.bukti = buatBukti(tes, B.jawab);
@@ -759,6 +830,20 @@
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast('Tautan tersalin. Buka Safari, lalu tempel di kolom alamat.'); }, function () { prompt('Salin tautan ini:', t); });
       else prompt('Salin tautan ini:', t);
     },
+    mulaiTryout: function () {
+      var M = E.tryoutMinggu();
+      if (!M.buka) { toast('Tryout dibuka ' + HARI_TO + '.'); return; }
+      if ((S.tryout || {})[M.kunci] && !M.uji) { APP.ke('tryout'); return; }
+      if (!S.tryoutProfil) { APP.ke('tryoutDaftar'); return; }
+      if (S.berjalan && !confirm('Ada tes yang belum selesai. Ganti dengan tryout? Kemajuan tes itu akan hilang.')) return;
+      if (confirm('Tryout berlangsung 2 × 30 menit dan hanya bisa diikuti sekali tiap pekan. Mulai sekarang?')) mulaiTes(E.buatTryout(M.kunci));
+    },
+    simpanTryoutDaftar: function () {
+      var n = el('to-nama').value.replace(/\s+/g, ' ').trim(), k = el('to-kota').value.replace(/\s+/g, ' ').trim();
+      if (!TKA.tryout.namaSah(n)) { el('pesan').textContent = 'Nama panggilan 2–15 huruf atau angka, tanpa tanda baca.'; return; }
+      if (!TKA.tryout.kotaSah(k)) { el('pesan').textContent = 'Tulis nama kota 3–25 huruf.'; return; }
+      S.tryoutProfil = { nama: n, kota: k }; E.simpan(); aksi.mulaiTryout();
+    },
     mulaiKontrol: function () { mulaiTes(E.buatKontrol()); },
     mulaiSim: function () { if (confirm('Simulasi berlangsung 2 × 75 menit. Siapkan waktu yang tenang. Mulai sekarang?')) mulaiTes(E.buatSimulasi(E.simDikerjakan() + 1)); },
     mulaiDosis: function () { if (S.berjalan && !confirm('Ada tes yang belum selesai. Ganti dengan misi hari ini? Kemajuan tes itu akan hilang.')) return; mulaiTes(E.dosisHariIni()); },
@@ -828,7 +913,7 @@
       tutupBagian();
     },
     lihatBahas: function () { APP.ke('bahas'); },
-    kembaliHasil: function () { APP.ke('hasil'); },
+    kembaliHasil: function () { var t = S.terakhir && S.terakhir.tes; if (t && t.jenis === 'tryout') APP.ke('tryout', { baru: t.kunci }); else APP.ke('hasil'); },
     cetak: function () { window.print(); },
     simpanAtur: function () {
       var n = el('a-nama').value.trim(); if (n) S.profil.nama = n;
