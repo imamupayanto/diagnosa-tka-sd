@@ -76,6 +76,9 @@ p { margin: 10px 0; }
 .harga-kotak .besar { display: block; font-size: 2.8rem; font-weight: 900; color: var(--tua); line-height: 1.1; }
 .harian { display: inline-block; background: #fef9c3; border-radius: 99px; padding: 4px 14px; font-weight: 800; margin-top: 8px; }
 .garansi { background: #f0fdf4; border: 2px solid #86efac; }
+.g-sorot { background: #16a34a; color: #fff; font-weight: 900; font-size: 1.35rem; text-align: center; border-radius: 14px; padding: 12px; margin: 10px 0; }
+.g-ttd { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #86efac; font-weight: 800; font-style: italic; }
+.g-ttd small { display: block; font-style: normal; font-weight: 600; color: #4b5563; }
 .pembuat { display: flex; gap: 14px; align-items: center; }
 .foto { flex: none; width: 68px; height: 68px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 900; font-size: 1.3rem; display: grid; place-items: center; overflow: hidden; position: relative; }
 .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -104,9 +107,6 @@ footer { padding: 24px 0 110px; text-align: center; }
 .cek-hero li::before { content: '✓'; position: absolute; left: 0; top: 5px; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--tua); display: grid; place-items: center; font-size: .8rem; font-weight: 900; }
 .hp { background: #fff; border: 8px solid #0f172a; border-radius: 30px; padding: 18px 16px 16px; box-shadow: 0 16px 40px rgba(15,23,42,.18); max-width: 380px; margin: 8px auto 6px; }
 .nama-hasil { font-size: 1.2rem; font-weight: 900; margin: 2px 0 6px; }
-.coba-nama { background: #fff; border-radius: 16px; padding: 12px 14px; margin: 12px auto 0; max-width: 380px; box-shadow: var(--bayang); }
-.coba-nama label { display: block; font-size: .9rem; font-weight: 800; margin-bottom: 6px; }
-.coba-nama input { width: 100%; font: inherit; font-size: 1rem; padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 12px; }
 .merah-materi { margin-top: 24px; font-size: .95rem; }
 .rapor-vonis { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; border-radius: 14px; padding: 10px 12px; font-weight: 900; font-size: 1.1rem; text-align: center; margin: 8px 0 12px; }
 .rapor { border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
@@ -226,7 +226,6 @@ footer { padding: 24px 0 110px; text-align: center; }
     </div>
     <div class="r-saran"><b>💊 Saran:</b> ikuti program latihan 15 menit sehari, mulai dari 3 materi tadi.</div>
   </div>
-  <div class="coba-nama"><label for="nama-anak">Coba ketik nama anak Anda</label><input id="nama-anak" maxlength="24" placeholder="Nama anak" autocomplete="off"></div>
   <p class="kecil tengah">Ini contoh. Hasil asli anak Anda keluar setelah cek kilat.</p>
 </section>
 
@@ -249,18 +248,18 @@ footer { padding: 24px 0 110px; text-align: center; }
   <div class="unggulan"><div class="u-ikon">🧠</div><h3>Teknologi diagnosa cerdas, bukan sekadar skor</h3>
     <p>Sistem mengenali <b>36 pola kesalahan</b> anak, lalu menyusun latihan khusus untuk kelemahan itu.</p></div>
   <div class="nilai-grid">
-    <div><span>🩺</span><b>Pemeriksaan lengkap</b><small>30 soal, lengkap dengan obatnya</small><em class="nilai-rp">Rp75.000</em></div>
-    <div><span>🎯</span><b>Misi harian ±15 menit</b><small>Dari materi paling lemah, sesuai kecepatan anak</small><em class="nilai-rp">Rp150.000</em></div>
-    <div><span>📚</span><b>Ribuan soal model TKA</b><small>Sesuai kisi-kisi resmi, termasuk soal benar-salah dan pilih-banyak</small><em class="nilai-rp">Rp100.000</em></div>
+    <div><span>🩺</span><b>Diagnosa lengkap</b><small>Peta kekuatan dan kelemahan tiap materi</small><em class="nilai-rp">Senilai Rp50.000</em></div>
+    <div><span>🎯</span><b>Bimbingan soal personal 15 menit sehari</b><small>Soal disusun khusus dari kelemahan anak, selama 100 hari</small><em class="nilai-rp">Senilai Rp200.000</em></div>
+    <div><span>📚</span><b>Ribuan soal model TKA</b><small>Siap cetak dan selalu diperbarui, sesuai kisi-kisi resmi</small><em class="nilai-rp">Senilai Rp100.000</em></div>
     <div><span>🔁</span><b>Soal salah diulang</b><small>Sampai anak benar-benar bisa</small><em class="nilai-rp">Termasuk</em></div>
-    <div><span>📋</span><b>Kontrol tiap 2 minggu</b><small>Plus laporan untuk orang tua</small><em class="nilai-rp">Rp50.000</em></div>
-    <div><span>⏱️</span><b>Simulasi TKA lengkap</b><small>Persis seperti hari H</small><em class="nilai-rp">Rp50.000</em></div>
-    <div><span>🖨️</span><b>Try out siap cetak</b><small>Paket baru kapan saja, bisa jadi PDF</small><em class="nilai-rp">Rp100.000</em></div>
+    <div><span>📋</span><b>Kontrol tiap 2 minggu</b><small>Plus laporan untuk orang tua</small><em class="nilai-rp">Senilai Rp50.000</em></div>
+    <div><span>⏱️</span><b>Simulasi TKA lengkap</b><small>Persis seperti hari H</small><em class="nilai-rp">Senilai Rp50.000</em></div>
+    <div><span>🖨️</span><b>Try out siap cetak</b><small>Paket baru kapan saja, bisa jadi PDF</small><em class="nilai-rp">Senilai Rp100.000</em></div>
     <div><span>📶</span><b>Bisa tanpa internet</b><small>Cukup dibuka sekali saat ada sinyal</small><em class="nilai-rp">Bonus</em></div>
-    <div class="lebar"><span>🏆</span><b>Tryout mingguan + papan peringkat</b><small>Tiap Sabtu–Minggu, 20 soal Matematika + 20 Bahasa Indonesia. Peringkat diumumkan Senin pagi.</small><em class="nilai-rp">Bonus</em></div>
+    <div class="lebar"><span>🏆</span><b>Kompetisi tryout mingguan + peringkat</b><small>Tiap Sabtu–Minggu, 20 soal Matematika + 20 Bahasa Indonesia. Peringkat diumumkan Senin pagi.</small><em class="nilai-rp">Senilai Rp100.000</em></div>
   </div>
   <div class="total-nilai">
-    <div class="tn-baris"><span>Total nilai jika dibeli terpisah</span><s>Rp525.000</s></div>
+    <div class="tn-baris"><span>Total nilai jika dibeli terpisah</span><s>Rp650.000</s></div>
     <div class="tn-baris tn-harga"><span>Harga program Dokter TKA SD</span><b>Rp197.000</b></div>
     <p class="kecil">Nilai perkiraan dari harga pasar layanan serupa, misalnya buku soal sekitar Rp100 ribu.</p>
   </div>
@@ -331,7 +330,7 @@ footer { padding: 24px 0 110px; text-align: center; }
     <a class="cta-garis j-wa" href="#" target="_blank" rel="noopener">💬 Sudah yakin? Langsung beli lewat WhatsApp</a>
     <p class="kecil">Bayar hanya jika Anda setuju setelah melihat hasil anak. Program dibuka lewat WhatsApp.</p>
   </div>
-  <div class="kartu garansi"><h2>🛡️ Garansi kemajuan</h2><p>Anak rutin misi harian minimal 30 hari, tapi nilai perkiraannya di kontrol tidak naik? <b>Uang Anda kembali penuh.</b> Cukup kirim laporan dari dashboard orang tua.</p></div>
+  <div class="kartu garansi"><h2>🛡️ Garansi uang kembali penuh</h2><p>Anak rutin berlatih minimal 30 hari, tapi nilai perkiraannya di kontrol tidak naik?</p><div class="g-sorot">Uang Anda kembali penuh.</div><p>Cukup kirim laporan dari dashboard orang tua.</p><div class="g-ttd">Imam Upayanto<small>Penanggung jawab Dokter TKA SD</small></div></div>
 </section>
 
 <!-- TESTIMONI: hapus tanda komentar di bawah setelah ada testimoni asli dengan izin orang tua.
@@ -382,12 +381,6 @@ footer { padding: 24px 0 110px; text-align: center; }
   var hari = Math.max(0, Math.round((tka - kini) / 864e5));
   document.getElementById('h-hari').textContent = hari;
   document.getElementById('h-minggu').textContent = Math.floor(hari / 7);
-  var inp = document.getElementById('nama-anak');
-  inp.addEventListener('input', function () {
-    var n = inp.value.trim().replace(/\s+/g, ' ') || 'Aditya Naufal', pgl = n.split(' ')[0];
-    document.querySelectorAll('.nm-anak').forEach(function (x) { x.textContent = n; });
-    document.querySelectorAll('.nm-pgl').forEach(function (x) { x.textContent = pgl; });
-  });
   function rp(n) { return 'Rp' + n.toLocaleString('id-ID'); }
   function semua(k, f) { document.querySelectorAll(k).forEach(f); }
   function promo() {
