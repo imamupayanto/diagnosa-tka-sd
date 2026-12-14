@@ -1,4 +1,4 @@
-/* Diagnosa TKA SD - bank soal Bahasa Indonesia (membaca teks informasi dan fiksi).
+/* Dokter TKA SD - bank soal Bahasa Indonesia (membaca teks informasi dan fiksi).
    Format soal ringkas: m = materi, l = level, q = pertanyaan, o = pilihan, k = kunci,
    s = label pola kesalahan untuk tiap pilihan salah, b = pembahasan.
    t:'pgk' = pilih semua yang benar (k berisi daftar), t:'bs' = benar/salah (p = pernyataan). */

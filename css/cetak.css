@@ -39,7 +39,7 @@ h3 { font-family: 'Jakarta', sans-serif; font-size: 16px; margin: 14px 0 6px; }
 .gbr svg { width: 100%; max-width: 280px; height: auto; overflow: visible; }
 .gbr .gi { fill: #eef4ff; stroke: #2563eb; stroke-width: 2; stroke-linejoin: round; }
 .gbr .gi.atas { fill: #dbe7ff; } .gbr .gi.samping { fill: #c7d8fb; }
-.gbr .gw { fill: #5eead4; stroke: #0f766e; stroke-width: 2; stroke-linejoin: round; }
+.gbr .gw { fill: #93c5fd; stroke: #1d4ed8; stroke-width: 2; stroke-linejoin: round; }
 .gbr .gs { stroke: #1e3a8a; stroke-width: 2; fill: none; stroke-linecap: round; }
 .gbr .putus { stroke-dasharray: 5 4; }
 .gbr .siku { stroke-width: 1.5; }
@@ -67,6 +67,9 @@ h3 { font-family: 'Jakarta', sans-serif; font-size: 16px; margin: 14px 0 6px; }
 .c-cv-data i { flex: 1; border-bottom: 1.5px solid #94a3b8; height: 18px; }
 .c-cv-kaki { margin: auto 18mm 14mm; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
 .c-cv-kaki b { font: 800 18px 'Jakarta', sans-serif; }
+.c-merek { display: flex; align-items: center; gap: 8px; }
+.c-merek img { width: 30px; height: 30px; }
+.c-merek i { font-style: normal; font-size: 11px; background: #dc2626; color: #fff; padding: 2px 7px; border-radius: 5px; letter-spacing: .5px; }
 @media (max-width: 600px) { .c-hal { padding: 18px 14px; } .c-cover { min-height: 640px; } .c-cv-judul { font-size: 46px; } .c-lj-grid { grid-template-columns: 1fr; } }
 @page { size: A4; margin: 0; }
 @media print {

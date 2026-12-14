@@ -1,4 +1,4 @@
-/* Diagnosa TKA SD - Ruang Belajar: pelajaran singkat dengan contoh langkah demi langkah.
+/* Dokter TKA SD - Ruang Belajar: pelajaran singkat dengan contoh langkah demi langkah.
    Setiap pelajaran: inti (konsep), contoh terbimbing, kebiasaan salah (awas), tips, lalu latihan. */
 (function (G) {
   var TKA = G.TKA = G.TKA || {};

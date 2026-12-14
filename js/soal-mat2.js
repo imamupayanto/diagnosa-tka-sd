@@ -1,4 +1,4 @@
-/* Diagnosa TKA SD - pembuat soal Matematika tambahan (30 pola baru: soal cerita dan penalaran).
+/* Dokter TKA SD - pembuat soal Matematika tambahan (30 pola baru: soal cerita dan penalaran).
    Ditambahkan ke TKA.GEN_MAT setelah soal-mat.js dimuat. */
 (function (G) {
   var TKA = G.TKA = G.TKA || {};

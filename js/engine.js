@@ -1,4 +1,4 @@
-/* Diagnosa TKA SD - mesin: penyimpanan, kesehatan materi, perkiraan nilai, jadwal 100 hari, dosis harian */
+/* Dokter TKA SD - mesin: penyimpanan, kesehatan materi, perkiraan nilai, jadwal 100 hari, dosis harian */
 (function (G) {
   var TKA = G.TKA = G.TKA || {};
   var U = TKA.util, KUNCI = 'tkasd_v1';

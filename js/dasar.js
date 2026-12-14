@@ -1,4 +1,4 @@
-/* Diagnosa TKA SD - fungsi dasar (angka acak, format angka, pembuat soal) */
+/* Dokter TKA SD - fungsi dasar (angka acak, format angka, pembuat soal) */
 (function (G) {
   var TKA = G.TKA = G.TKA || {};
 

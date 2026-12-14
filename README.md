@@ -1,4 +1,4 @@
-# Diagnosa TKA SD
+# Dokter TKA SD
 
 Aplikasi web persiapan TKA SD 100 hari dengan cara kerja dokter: **periksa** (tes diagnosa), temukan **pola kesalahan**, beri **resep** latihan harian, lalu **kontrol** setiap 2 minggu. Dibuat oleh Imam Upayanto.
 

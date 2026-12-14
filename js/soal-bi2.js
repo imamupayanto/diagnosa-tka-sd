@@ -1,4 +1,4 @@
-/* Diagnosa TKA SD - bank soal Bahasa Indonesia tambahan.
+/* Dokter TKA SD - bank soal Bahasa Indonesia tambahan.
    t16-t30: teks latihan. t31-t40 (sim: true): khusus simulasi, tidak muncul di latihan harian.
    Juga berisi pembuat soal tekstual (pengumuman dan jadwal) dengan isi acak. */
 (function (G) {

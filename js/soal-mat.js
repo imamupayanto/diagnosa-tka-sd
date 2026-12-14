@@ -1,4 +1,4 @@
-/* Diagnosa TKA SD - pembuat soal Matematika.
+/* Dokter TKA SD - pembuat soal Matematika.
    Setiap fungsi membuat soal baru dengan angka acak. Pengecoh dirancang mewakili pola kesalahan. */
 (function (G) {
   var TKA = G.TKA = G.TKA || {};

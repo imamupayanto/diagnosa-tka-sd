@@ -1,4 +1,4 @@
-/* Diagnosa TKA SD - tampilan aplikasi */
+/* Dokter TKA SD - tampilan aplikasi */
 (function (G) {
   var TKA = G.TKA, E = TKA.engine, U = TKA.util;
   var APP = TKA.app = {};
@@ -134,7 +134,7 @@
     return h + '</div>';
   }
   function konfeti() {
-    var w = document.createElement('div'); w.className = 'konfeti'; var warna = ['#f97316', '#14b8a6', '#6366f1', '#eab308', '#ec4899', '#22c55e'];
+    var w = document.createElement('div'); w.className = 'konfeti'; var warna = ['#f97316', '#3b82f6', '#6366f1', '#eab308', '#ec4899', '#22c55e'];
     for (var i = 0; i < 40; i++) { var s = document.createElement('i'); s.style.left = (Math.random() * 100) + '%'; s.style.background = warna[i % warna.length]; s.style.animationDelay = (Math.random() * 0.6) + 's'; s.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)'; w.appendChild(s); }
     document.body.appendChild(w); setTimeout(function () { w.remove(); }, 3200);
   }
@@ -164,7 +164,7 @@
 
   // ---------- kunci akses ----------
   V.kunci = function () {
-    tampil('<div class="tengah"><div class="logo">🩺</div><h1>Diagnosa TKA SD</h1><p>Persiapan 100 hari menuju TKA dengan cara dokter: periksa dulu, baru beri resep.</p>' +
+    tampil('<div class="tengah"><img class="logo-ikon" src="img/logo.svg" alt=""><h1>Dokter TKA <span class="lencana">SD</span></h1><p>Persiapan 100 hari menuju TKA dengan cara dokter: periksa dulu, baru beri resep.</p>' +
       '<div class="kartu"><label for="kode">Masukkan kode akses</label><input id="kode" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="12">' +
       '<button class="utama" data-act="masuk">Masuk</button><div id="pesan" class="kecil merah-t"></div></div>' +
       '<p class="kecil">Kode akses didapat setelah pembelian. Satu kode untuk satu anak.</p>' +
@@ -300,7 +300,7 @@
 
   // ---------- profil ----------
   V.profil = function () {
-    tampil('<h1>Kartu Pasien</h1><p>Isi data singkat dulu. Data hanya disimpan di perangkat ini.</p><div class="kartu">' +
+    tampil('<div class="merek"><img src="img/logo.svg" alt="">Dokter TKA <span class="lencana">SD</span></div><h1>Kartu Pasien</h1><p>Isi data singkat dulu. Data hanya disimpan di perangkat ini.</p><div class="kartu">' +
       '<label>Nama panggilan anak</label><input id="p-nama" maxlength="30">' +
       '<label>Nama sekolah (boleh dikosongkan)</label><input id="p-sekolah" maxlength="60">' +
       '<label>Tanggal TKA</label><input id="p-tka" type="date" value="' + S.tkaTgl + '"><div class="kecil">Jadwal resmi TKA SD 2027: 5–8 April 2027. Ganti jika sekolah memberi tanggal lain.</div>' +
@@ -669,7 +669,7 @@
   }
   function teksOrtu() {
     var a7 = E.hariAktif(7), kl = E.keluhan(3), R = risikoOrtu();
-    var t = 'Ringkasan belajar ' + S.profil.nama + ' (Diagnosa TKA SD), ' + E.tglIndo(E.hariIni()) + '\n';
+    var t = 'Ringkasan belajar ' + S.profil.nama + ' (Dokter TKA SD), ' + E.tglIndo(E.hariIni()) + '\n';
     t += '- TKA: ' + E.tglIndo(S.tkaTgl) + ' (H-' + Math.max(0, E.sisaHari()) + ')\n- Dosis 7 hari terakhir: ' + a7.hari + ' dari 7 hari\n- Runtutan: ' + E.runtutan() + ' hari\n';
     ['mat', 'bi'].forEach(function (m) { var st = E.statusMapel(m); if (st) t += '- Perkiraan ' + TKA.MAPEL[m].nama + ': ' + st.p.bawah + '-' + st.p.atas + ' (rata-rata nasional ' + angka(st.rata) + ', ' + (st.gap > 0 ? 'kurang ' + st.gap + ' poin' : 'lebih ' + (-st.gap) + ' poin') + ')\n'; });
     t += '- Materi perlu terapi: ' + (TKA.URUT_MATERI.filter(function (m) { return E.kesehatan(m).status === 'merah'; }).map(function (m) { return TKA.MATERI[m].nama; }).join(', ') || 'tidak ada') + '\n';
@@ -730,7 +730,7 @@
     tampil(h);
   };
   V.tentang = function () {
-    tampil('<h1>Tentang Diagnosa TKA SD</h1><div class="kartu"><p>Aplikasi persiapan Tes Kemampuan Akademik (TKA) SD dengan cara kerja seperti dokter: <b>periksa</b> dulu dengan tes diagnosa, temukan <b>pola kesalahan</b> anak, beri <b>resep</b> latihan harian yang menyasar materi paling lemah, lalu <b>kontrol</b> setiap 2 minggu.</p>' +
+    tampil('<h1>Tentang Dokter TKA <span class="lencana">SD</span></h1><div class="kartu"><p>Aplikasi persiapan Tes Kemampuan Akademik (TKA) SD dengan cara kerja seperti dokter: <b>periksa</b> dulu dengan tes diagnosa, temukan <b>pola kesalahan</b> anak, beri <b>resep</b> latihan harian yang menyasar materi paling lemah, lalu <b>kontrol</b> setiap 2 minggu.</p>' +
       '<p>Materi mengikuti kisi-kisi TKA SD: Matematika (bilangan, geometri dan pengukuran, data) dan Bahasa Indonesia (memahami teks informasi dan fiksi). Bentuk soal: pilihan ganda, pilihan ganda kompleks, dan benar/salah.</p>' +
       '<p class="kecil">Perkiraan nilai hanya gambaran dari hasil latihan, bukan jaminan nilai TKA. Bukan produk resmi Kemendikdasmen.</p></div>' + kartuPembuat() +
       (S.akses ? '<button class="tipis" data-go="lainnya">‹ Kembali</button>' : '<button class="tipis" data-act="keKunci">‹ Kembali</button>'));

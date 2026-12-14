@@ -1,4 +1,4 @@
-/* Diagnosa TKA SD - ilustrasi SVG untuk soal dan pelajaran (digambar dengan kode, tanpa file gambar). */
+/* Dokter TKA SD - ilustrasi SVG untuk soal dan pelajaran (digambar dengan kode, tanpa file gambar). */
 (function (G) {
   var TKA = G.TKA = G.TKA || {};
   var GB = TKA.gb = {};

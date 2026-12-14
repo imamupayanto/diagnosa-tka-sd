@@ -1,4 +1,4 @@
-/* Diagnosa TKA SD - daftar materi, pola kesalahan ("penyakit") dan resepnya */
+/* Dokter TKA SD - daftar materi, pola kesalahan ("penyakit") dan resepnya */
 (function (G) {
   var TKA = G.TKA = G.TKA || {};
 
