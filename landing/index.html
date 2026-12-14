@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cek Gratis Perkiraan Nilai TKA SD Anak Anda | Dokter TKA SD</title>
-<meta name="description" content="Cek kilat gratis 12 soal, sekitar 15 menit: perkiraan nilai TKA SD anak dan materi yang perlu diperbaiki. Lalu latihan harian terarah sampai hari TKA, Rp970 per hari.">
+<meta name="description" content="Cek kilat gratis 12 soal, sekitar 15 menit: perkiraan nilai TKA SD anak dan materi yang perlu diperbaiki. Lalu latihan harian terarah sampai hari TKA. Harga diskon untuk 100 orang tua pertama sebelum libur sekolah.">
 <meta name="theme-color" content="#1e3a8a">
 <meta property="og:title" content="Nilai TKA kini dipakai untuk masuk SMP. Sudah siapkah anak Anda? Cek gratis.">
 <meta property="og:description" content="12 soal, sekitar 15 menit, hasilnya langsung: perkiraan nilai dan materi yang perlu diobati.">
@@ -156,6 +156,18 @@ footer { padding: 24px 0 110px; text-align: center; }
 .merek { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 1.15rem; margin-bottom: 12px; }
 .merek img { border-radius: 9px; }
 .lencana { background: #dc2626; color: #fff; font-size: .72rem; font-weight: 900; padding: 2px 8px; border-radius: 6px; letter-spacing: .5px; }
+.promo { background: #fff; color: #0f172a; border-radius: 18px; padding: 12px 14px; margin: 0 0 14px; box-shadow: 0 6px 20px rgba(15,23,42,.18); }
+.promo-judul { font-weight: 900; color: #b91c1c; font-size: 1rem; line-height: 1.3; }
+.kuota { height: 10px; background: #fee2e2; border-radius: 99px; overflow: hidden; margin: 8px 0 6px; }
+.kuota i { display: block; height: 100%; background: #dc2626; border-radius: 99px; }
+.promo-baris { display: flex; justify-content: space-between; gap: 8px; font-size: .86rem; font-weight: 700; color: #334155; flex-wrap: wrap; }
+.promo-baris b { color: #b91c1c; }
+.mundur { font-variant-numeric: tabular-nums; }
+.harga-kotak .promo-label { display: inline-block; background: #dc2626; color: #fff; font-weight: 900; font-size: .85rem; padding: 4px 12px; border-radius: 99px; margin-bottom: 6px; }
+.harga-kotak .promo-info { text-align: left; background: #fef2f2; border-radius: 14px; padding: 10px 12px; margin: 12px 0 4px; }
+.lekat-info { display: flex; justify-content: space-between; gap: 8px; font-size: .84rem; font-weight: 800; color: #b91c1c; margin-bottom: 6px; }
+.libur { background: #eff6ff; border-radius: 16px; padding: 14px 16px; margin: 14px 0; text-align: left; }
+.akhir .libur { color: #0f172a; }
 @media (max-width: 360px) { .nilai-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 1.75rem; } }
 
 </style>
@@ -163,6 +175,11 @@ footer { padding: 24px 0 110px; text-align: center; }
 <body>
 
 <header class="hero"><div class="wadah">
+  <div class="promo" data-promo>
+    <div class="promo-judul">🔥 Diskon 50% untuk <span class="j-kuota">100</span> orang tua, sebelum libur sekolah</div>
+    <div class="kuota" aria-hidden="true"><i class="j-bar" style="width:100%"></i></div>
+    <div class="promo-baris"><span>Sisa <b class="j-sisa">100</b> kuota</span><span>Berakhir dalam <b class="mundur j-mundur">–</b></span></div>
+  </div>
   <div class="merek"><img src="../img/logo-putih.svg" alt="" width="34" height="34"><span>Dokter TKA</span><span class="lencana">SD</span></div>
   <span class="label">Untuk orang tua siswa kelas 6 · TKA SD 2027</span>
   <p class="kait">🎓 Nilai TKA kini dipakai untuk masuk SMP lewat jalur prestasi</p>
@@ -257,7 +274,7 @@ footer { padding: 24px 0 110px; text-align: center; }
     <div class="b-baris"><div class="b-atas"><span>Les privat</span><b>±Rp3,6 juta</b></div><div class="b-bar"><i style="width:100%"></i></div></div>
     <div class="b-baris"><div class="b-atas"><span>Bimbel online</span><b>±Rp1,3 juta</b></div><div class="b-bar"><i style="width:36%"></i></div></div>
     <div class="b-baris"><div class="b-atas"><span>Buku soal</span><b>±Rp100 ribu</b></div><div class="b-bar"><i style="width:3%"></i></div></div>
-    <div class="b-baris kami"><div class="b-atas"><span>Dokter TKA SD</span><b>Rp97.000</b></div><div class="b-bar"><i style="width:3%"></i></div></div>
+    <div class="b-baris kami"><div class="b-atas"><span>Dokter TKA SD</span><b class="j-harga">Rp97.000</b></div><div class="b-bar"><i style="width:3%"></i></div></div>
   </div>
   <p class="kecil">Tanpa guru yang menjelaskan langsung. Anak belajar lewat materi, pembahasan, dan petunjuk di aplikasi.</p>
   <div class="sorot-kotak"><b>Satu kali les privat sudah lebih mahal dari seluruh program ini.</b></div>
@@ -265,7 +282,7 @@ footer { padding: 24px 0 110px; text-align: center; }
   <div class="gulir"><table class="tabel">
     <thead><tr><th></th><th>Les privat</th><th>Bimbel online</th><th>Buku soal</th><th class="kami">Dokter TKA SD</th></tr></thead>
     <tbody>
-      <tr class="hrg"><td>Biaya</td><td>±Rp3,6 juta</td><td>±Rp1,3 juta</td><td>±Rp100 ribu</td><td class="kami">Rp97.000</td></tr>
+      <tr class="hrg"><td>Biaya</td><td>±Rp3,6 juta</td><td>±Rp1,3 juta</td><td>±Rp100 ribu</td><td class="kami j-harga">Rp97.000</td></tr>
       <tr><td>Tahu kelemahan anak sejak awal</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
       <tr><td>Latihan menyesuaikan kelemahan</td><td class="ya">✓</td><td>Sebagian</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
       <tr><td>Soal salah diulang terjadwal</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
@@ -282,11 +299,17 @@ footer { padding: 24px 0 110px; text-align: center; }
 
 <section>
   <div class="harga-kotak">
+    <span class="promo-label" data-promo>Diskon 50% · kuota terbatas</span>
     <div class="kecil">Program latihan harian sampai hari TKA</div>
-    <s>Rp197.000</s>
-    <span class="besar">Rp97.000</span>
+    <s data-promo>Rp197.000</s>
+    <span class="besar j-harga">Rp97.000</span>
     <span class="kecil">sekali bayar, untuk 1 anak, tanpa biaya bulanan</span><br>
-    <span class="harian">Hanya ±Rp970 per hari</span>
+    <span class="harian">Hanya ±<span class="j-harian">Rp970</span> per hari</span>
+    <div class="promo-info" data-promo>
+      <div class="kuota" aria-hidden="true"><i class="j-bar" style="width:100%"></i></div>
+      <div class="promo-baris"><span>Sisa <b class="j-sisa">100</b> dari <span class="j-kuota">100</span> kuota</span><span>Berakhir dalam <b class="mundur j-mundur">–</b></span></div>
+      <p class="kecil" style="margin:6px 0 0">Setelah kuota habis atau <span class="j-label">Sabtu, 19 Desember 2026 pukul 23.59 WIB</span> lewat, harga kembali <b class="j-normal">Rp197.000</b>.</p>
+    </div>
     <a class="cta isi" href="../?pembeli">🩺 Mulai dari pemeriksaan gratis</a>
     <p class="kecil">Bayar hanya jika Anda setuju setelah melihat hasil anak. Program dibuka lewat WhatsApp.</p>
   </div>
@@ -324,6 +347,7 @@ footer { padding: 24px 0 110px; text-align: center; }
 
 <section class="akhir">
   <h2>Makin cepat tahu, makin banyak waktu memperbaiki</h2>
+  <div class="libur"><b>Kenapa harus sebelum libur?</b><p style="margin:6px 0 0">Program 100 hari perlu mulai paling lambat <b>26 Desember</b> supaya selesai sebelum TKA 5 April. Tanggal itu jatuh di masa libur, saat anak longgar dan bisa mengejar materi yang lemah tanpa PR sekolah.</p><p data-promo style="margin:6px 0 0">Harga diskon hanya untuk <span class="j-kuota">100</span> orang tua pertama. Sisa <b class="j-sisa">100</b> kuota.</p></div>
   <p>Dalam 15 menit Anda tahu apa yang perlu diperbaiki.</p>
   <a class="cta" href="../?pembeli">🩺 Cek nilai anak saya, gratis</a>
 </section>
@@ -331,7 +355,8 @@ footer { padding: 24px 0 110px; text-align: center; }
 
 <footer class="wadah kecil">Perkiraan nilai adalah gambaran dari hasil latihan, bukan jaminan nilai TKA. Bukan produk resmi Kemendikdasmen.</footer>
 
-<div class="lekat" id="lekat"><a class="cta isi" href="../?pembeli">🩺 Cek nilai anak gratis</a></div>
+<div class="lekat" id="lekat"><div class="lekat-info" data-promo><span><span class="j-harga">Rp97.000</span> · sisa <span class="j-sisa">100</span> kuota</span><span class="mundur j-mundur">–</span></div><a class="cta isi" href="../?pembeli">🩺 Cek nilai anak gratis</a></div>
+<script src="../js/setelan.js"></script>
 <script>
 (function () {
   var tka = new Date(2027, 3, 5), kini = new Date(); kini.setHours(0, 0, 0, 0);
@@ -344,6 +369,25 @@ footer { padding: 24px 0 110px; text-align: center; }
     document.querySelectorAll('.nm-anak').forEach(function (x) { x.textContent = n; });
     document.querySelectorAll('.nm-pgl').forEach(function (x) { x.textContent = pgl; });
   });
+  function rp(n) { return 'Rp' + n.toLocaleString('id-ID'); }
+  function semua(k, f) { document.querySelectorAll(k).forEach(f); }
+  function promo() {
+    var p = window.TKA && TKA.promo ? TKA.promo() : null;
+    if (!p) return;
+    semua('[data-promo]', function (x) { x.style.display = p.aktif ? '' : 'none'; });
+    semua('.j-harga', function (x) { x.textContent = rp(p.harga); });
+    semua('.j-harian', function (x) { x.textContent = rp(Math.round(p.harga / 100)); });
+    semua('.j-normal', function (x) { x.textContent = rp(p.normal); });
+    semua('.j-sisa', function (x) { x.textContent = p.sisa; });
+    semua('.j-kuota', function (x) { x.textContent = p.kuota; });
+    semua('.j-label', function (x) { x.textContent = p.label; });
+    semua('.j-bar', function (x) { x.style.width = Math.max(4, Math.round(100 * p.sisa / p.kuota)) + '%'; });
+    var d = Math.max(0, Math.floor((p.batas - Date.now()) / 1000));
+    var t = Math.floor(d / 86400) + ' hari ' + ('0' + Math.floor(d % 86400 / 3600)).slice(-2) + ':' + ('0' + Math.floor(d % 3600 / 60)).slice(-2) + ':' + ('0' + d % 60).slice(-2);
+    semua('.j-mundur', function (x) { x.textContent = t; });
+    return p.aktif;
+  }
+  if (promo()) setInterval(promo, 1000);
   var atas = document.getElementById('cta-atas'), lekat = document.getElementById('lekat');
   function cek() { lekat.classList.toggle('muncul', atas.getBoundingClientRect().bottom < 0); }
   window.addEventListener('scroll', cek, { passive: true });

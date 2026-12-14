@@ -288,7 +288,8 @@
       '<li>Paket try out siap cetak (bisa jadi PDF), lengkap kunci dan pembahasan</li>' +
       '<li>Bisa dipakai tanpa internet setelah dibuka sekali</li>' +
       '<li>Dashboard orang tua dengan PIN: kemajuan, hari bolong, dan materi yang masih merah</li></ul>' +
-      '<div class="harga"><s>' + rupiah(J.HARGA_CORET) + '</s> <b>' + rupiah(J.HARGA) + '</b><span>sekali bayar, sampai hari TKA, untuk 1 anak</span></div>' +
+      '<div class="harga">' + (J.HARGA_CORET > J.HARGA ? '<s>' + rupiah(J.HARGA_CORET) + '</s> ' : '') + '<b>' + rupiah(J.HARGA) + '</b><span>sekali bayar, sampai hari TKA, untuk 1 anak</span></div>' +
+      (TKA.promo().aktif ? '<p class="promo-app">🔥 Harga diskon untuk ' + TKA.promo().kuota + ' orang tua pertama. Sisa <b>' + TKA.promo().sisa + ' kuota</b>, sampai ' + TKA.promo().label + '. Setelah itu ' + rupiah(TKA.promo().normal) + '.</p>' : '') +
       '<a class="utama besar tombol-wa" href="https://wa.me/' + J.WA + '?text=' + encodeURIComponent(pesanWA()) + '" target="_blank" rel="noopener" data-lacak="Contact">💬 Buka program lewat WhatsApp</a>' +
       '<p class="kecil tengah">Pesan berisi hasil pemeriksaan sudah disiapkan. Setelah transfer, Anda menerima kode akses lewat WhatsApp.</p></div>';
     h += '<div class="kartu garansi"><h2>🛡️ Garansi kemajuan</h2><p>Jika ' + nama + ' sudah menjalankan misi harian minimal ' + J.GARANSI_HARI + ' hari dan nilai perkiraan di kontrol tidak naik, uang Anda kembali penuh. Cukup kirim laporan dari dashboard orang tua.</p></div>';

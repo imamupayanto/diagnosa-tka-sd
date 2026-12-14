@@ -485,3 +485,5 @@ input:focus, textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(
 .pi-tombol { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pi-tombol button { margin: 0; }
 @media print { body { background: #fff !important; } #nav, button, .tombol, .toast, .konfeti { display: none !important; } body { background: #fff; } .kartu { border-color: #999; box-shadow: none; } .vonis, .meter { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+.promo-app { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 14px; padding: 10px 12px; font-size: .92rem; text-align: center; }
