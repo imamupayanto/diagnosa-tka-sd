@@ -301,11 +301,15 @@
 
   // ---------- profil ----------
   V.profil = function () {
-    tampil('<div class="merek"><img src="img/logo.svg" alt="">Dokter TKA <span class="lencana">SD</span></div><h1>Kartu Pasien</h1><p>Isi data singkat dulu. Data hanya disimpan di perangkat ini.</p><div class="kartu">' +
-      '<label>Nama panggilan anak</label><input id="p-nama" maxlength="30">' +
-      '<label>Nama sekolah (boleh dikosongkan)</label><input id="p-sekolah" maxlength="60">' +
-      '<label>Tanggal TKA</label><input id="p-tka" type="date" value="' + S.tkaTgl + '"><div class="kecil">Jadwal resmi TKA SD 2027: 5–8 April 2027. Ganti jika sekolah memberi tanggal lain.</div>' +
-      '<button class="utama" data-act="simpanProfil">Simpan</button></div>');
+    var buka = terbuka();
+    tampil('<div class="merek"><img src="img/logo.svg" alt="">Dokter TKA <span class="lencana">SD</span></div>' + kartuDalamApp(false) +
+      '<h1>' + (buka ? 'Mulai pemeriksaan' : 'Cek nilai TKA, gratis') + '</h1>' +
+      '<ol class="alur"><li><b>Periksa</b>' + (buka ? '30 soal, boleh dicicil' : '12 soal, ±15 menit') + '</li><li><b>Lihat hasil</b>perkiraan nilai dan materi yang kurang</li><li><b>Latihan</b>15 menit sehari</li></ol>' +
+      '<div class="kartu"><label for="p-nama">Nama panggilan anak</label><input id="p-nama" maxlength="30" autocomplete="off" enterkeyhint="go">' +
+      '<button class="utama besar" data-act="simpanProfil">' + (buka ? 'Mulai pemeriksaan' : 'Mulai cek gratis') + '</button>' +
+      '<p class="kecil">Data hanya disimpan di perangkat ini. Tanggal TKA otomatis 5 April 2027, bisa diubah nanti di Pengaturan.</p></div>' +
+      (buka ? '' : '<p class="tengah kecil"><button class="tautan" data-go="kunci">Sudah punya kode akses?</button></p>'));
+    var inp = el('p-nama'); if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') aksi.simpanProfil(); });
   };
 
   // ---------- beranda (untuk siswa) ----------
@@ -459,6 +463,8 @@
       (B.sisa ? '<span id="waktu" class="waktu">⏱ ' + jam(B.sisa[B.bagian]) + '</span>' : '<span></span>') + '</div>';
     h += '<div class="progres"><div style="width:' + Math.round(100 * (pos + 1) / daftar.length) + '%"></div></div>';
     h += '<div class="kecil">' + (B.bagian ? TKA.MAPEL[B.bagian].nama + ' · ' : '') + 'Soal ' + (pos + 1) + ' dari ' + daftar.length + (latihan ? ' · ' + TKA.MATERI[it.materi].nama : '') + (it.kembar ? ' · soal kembaran' : '') + '</div>';
+    if (pos === 0 && !latihan && !S.tes.length) h += '<div class="info">👋 <b>Cara mengerjakan:</b> pilih jawaban, lalu tekan <b>Berikutnya</b>. Ketuk nomor di bawah untuk pindah soal. Boleh tekan <b>Simpan &amp; keluar</b> dan lanjut nanti.</div>';
+    if (pos === 0 && latihan && !Object.keys(S.harian).some(function (d) { return S.harian[d].dosis; })) h += '<div class="info">👋 <b>Cara latihan:</b> pilih jawaban, lalu tekan <b>Periksa</b>. Kalau bingung, tekan <b>Petunjuk</b>. Pembahasan langsung muncul setelah diperiksa.</div>';
     if (it.bacaan) {
       var bc = TKA.bacaan(it.bacaan);
       var buka = B.idx === 0 || tes.items[B.idx - 1].bacaan !== it.bacaan;
@@ -559,6 +565,10 @@
     else h += '<div class="skor">' + ['mat', 'bi'].map(function (m) { var s = t.skor[m]; return s.n ? '<div><span>' + TKA.MAPEL[m].ikon + ' ' + TKA.MAPEL[m].nama + '</span><b>' + s.b + '/' + s.n + '</b><span>soal benar</span></div>' : ''; }).join('') + '</div>';
     if (t.jenis === 'diag') h += kartuDalamApp(true) + '<div class="info">' + (t.kilat ? 'Ini cek kilat 12 soal, jadi angkanya masih perkiraan kasar. Soalnya juga sengaja lebih sulit dari TKA.'
       : 'Soalnya sengaja lebih sulit dari TKA, jadi nilai aslimu bisa sedikit lebih tinggi.') + '</div>';
+    if (t.jenis === 'diag' && idx === 0) h += '<div class="kartu panduan"><h2>Cara membaca hasil ini</h2><ul>' +
+      (adaPred ? '<li>Angka besar di busur adalah <b>perkiraan nilai TKA</b>. Garis tipis adalah rata-rata nasional.</li>' : '') +
+      '<li>Di <b>Hasil per materi</b>: hijau sudah dikuasai, kuning cukup, merah perlu dilatih.</li>' +
+      '<li><b>Kebiasaan salah</b> menunjukkan penyebab jawaban keliru, dan <b>Resep</b> adalah latihan 15 menit sehari untuk memperbaikinya.</li></ul></div>';
     var sebelum = S.tes.slice(0, idx).filter(function (x) { return x.pred; }).pop();
     if (sebelum && t.pred) {
       var naik = ['mat', 'bi'].map(function (m) { return t.pred[m] && sebelum.pred[m] ? { m: m, d: t.pred[m].nilai - sebelum.pred[m].nilai } : null; }).filter(Boolean);
@@ -793,6 +803,7 @@
   };
   V.atur = function () {
     var h = '<h1>Pengaturan</h1><div class="kartu"><label>Nama panggilan</label><input id="a-nama" value="' + esc(S.profil.nama) + '" maxlength="30">' +
+      '<label>Nama sekolah (boleh dikosongkan)</label><input id="a-sekolah" value="' + esc(S.profil.sekolah || '') + '" maxlength="60">' +
       '<label>Tanggal TKA</label><input id="a-tka" type="date" value="' + S.tkaTgl + '"><h2>Hari ringan</h2>';
     S.ringan.forEach(function (r, i) { h += '<div class="ringan-baris"><input data-r="' + i + '" data-k="nama" value="' + esc(r.nama) + '"><input type="date" data-r="' + i + '" data-k="dari" value="' + r.dari + '"><input type="date" data-r="' + i + '" data-k="sampai" value="' + r.sampai + '"></div>'; });
     h += '<button class="utama" data-act="simpanAtur">Simpan pengaturan</button></div>';
@@ -819,8 +830,8 @@
     keKunci: function () { APP.ke('kunci'); },
     simpanProfil: function () {
       var n = el('p-nama').value.trim(); if (!n) { toast('Nama panggilan belum diisi.'); return; }
-      S.profil = { nama: n, sekolah: el('p-sekolah').value.trim() }; if (el('p-tka').value) S.tkaTgl = el('p-tka').value;
-      E.simpan(); APP.ke('beranda');
+      S.profil = { nama: n, sekolah: '' }; E.simpan();
+      if (!S.berjalan && !E.diagSelesai()) mulaiTes(E.buatDiag(terbuka() ? null : 'kilat')); else APP.ke('beranda');
     },
     mulaiDiag: function () { mulaiTes(E.buatDiag(terbuka() ? null : 'kilat')); },
     mulaiLanjutan: function () { if (S.berjalan && !confirm('Ada tes yang belum selesai. Ganti dengan pemeriksaan lengkap? Kemajuan tes itu akan hilang.')) return; mulaiTes(E.buatDiag('lanjutan')); },
@@ -916,7 +927,7 @@
     kembaliHasil: function () { var t = S.terakhir && S.terakhir.tes; if (t && t.jenis === 'tryout') APP.ke('tryout', { baru: t.kunci }); else APP.ke('hasil'); },
     cetak: function () { window.print(); },
     simpanAtur: function () {
-      var n = el('a-nama').value.trim(); if (n) S.profil.nama = n;
+      var n = el('a-nama').value.trim(); if (n) S.profil.nama = n; S.profil.sekolah = el('a-sekolah').value.trim();
       if (el('a-tka').value) S.tkaTgl = el('a-tka').value;
       document.querySelectorAll('.ringan-baris input').forEach(function (x) { if (x.value) S.ringan[+x.dataset.r][x.dataset.k] = x.value; });
       E.simpan(); toast('Pengaturan tersimpan.');
