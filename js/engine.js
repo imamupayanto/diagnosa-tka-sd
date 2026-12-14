@@ -253,7 +253,15 @@
   E.buatSimulasi = function (ke) {
     var r = U.rng(seedDari('sim' + ke + E.S.seed)), items = [];
     var dist = [['pecahan', 6], ['operasi', 5], ['kpk', 4], ['geometri', 6], ['ukur', 5], ['data', 4]];
-    dist.forEach(function (x) { for (var i = 0; i < x[1]; i++) items.push(TKA.soalMat(r, x[0], i % 3 === 2 ? 3 : 2)); });
+    // 12 dari 30 soal berformat PG kompleks, seperti contoh soal resmi (9 benar-salah, 3 pilih-banyak)
+    var KOMPLEKS = { pecahan: ['pecBs', 'pecSenilai', 'pecBs'], operasi: ['opBs', 'opBs'], kpk: ['kpkBs', 'primaPgk'], geometri: ['geoSifat', 'geoPgk'], ukur: ['ukBs', 'ukPgk'], data: ['datBs'] };
+    dist.forEach(function (x) {
+      for (var i = 0; i < x[1]; i++) {
+        var g = KOMPLEKS[x[0]][i] || null, it = TKA.soalMat(r, x[0], i % 3 === 2 ? 3 : 2, g);
+        for (var c = 0; !g && it.tipe !== 'pg' && c < 20; c++) it = TKA.soalMat(r, x[0], i % 3 === 2 ? 3 : 2);
+        items.push(it);
+      }
+    });
     // teks khusus simulasi (tidak pernah muncul di latihan harian), 5 teks per simulasi
     var simT = TKA.BACAAN.filter(function (b) { return b.sim; }).map(function (b) { return b.id; });
     var teks = ke % 2 === 1 ? simT.slice(0, 5) : simT.slice(5, 10);

@@ -705,12 +705,107 @@
 
   // Generator lama di luar kisi-kisi TKA SD (lingkaran, bilangan negatif, kuadrat, perbandingan, skala, debit,
   // luas permukaan, rata-rata/median/modus, diagram garis dan lingkaran) sengaja tidak didaftarkan.
+  // ================= PG KOMPLEKS TAMBAHAN (format resmi: benar-salah dan pilih-banyak) =================
+  function campur(r, pool) {
+    // ambil 4 pernyataan, pastikan ada yang benar dan ada yang salah
+    for (var t = 0; t < 30; t++) {
+      var pn = shuffle(r, pool).slice(0, 4);
+      if (pn.some(function (s) { return s.ok; }) && pn.some(function (s) { return !s.ok; })) return pn;
+    }
+    return pool.slice(0, 4);
+  }
+  function pecBs(r, lv) {
+    var pool = [];
+    var A = [[1, 2], [2, 3], [3, 4], [3, 5], [2, 5], [4, 5], [5, 6], [3, 8], [5, 8], [7, 10]];
+    var a = pick(r, A), b = pick(r, A);
+    while (a[0] * b[1] === b[0] * a[1]) b = pick(r, A);
+    var besar = a[0] * b[1] > b[0] * a[1];
+    pool.push({ t: fr(a[0], a[1]) + ' lebih besar daripada ' + fr(b[0], b[1]) + '.', ok: besar, lab: 'penyebut-besar' });
+    var D = [[1, 4, '0,25', '25%'], [1, 2, '0,5', '50%'], [3, 4, '0,75', '75%'], [1, 5, '0,2', '20%'], [2, 5, '0,4', '40%'], [3, 10, '0,3', '30%'], [4, 5, '0,8', '80%']];
+    var d = pick(r, D), e = pick(r, D);
+    while (e === d) e = pick(r, D);
+    pool.push({ t: fr(d[0], d[1]) + ' = ' + d[2] + ' = ' + d[3] + '.', ok: true, lab: 'persen-salah' });
+    pool.push({ t: fr(e[0], e[1]) + ' = ' + d[3] + '.', ok: false, lab: 'persen-salah' });
+    var p = pick(r, [[1, 2, 1, 3], [1, 4, 1, 2], [2, 3, 1, 6], [1, 3, 1, 6], [3, 4, 1, 8], [2, 5, 1, 10]]);
+    var n = p[0] * p[3] + p[2] * p[1], dd = p[1] * p[3], g = gcd(n, dd);
+    if (r() < 0.5) pool.push({ t: fr(p[0], p[1]) + ' + ' + fr(p[2], p[3]) + ' = ' + fr(n / g, dd / g) + '.', ok: true, lab: 'jumlah-penyebut' });
+    else pool.push({ t: fr(p[0], p[1]) + ' + ' + fr(p[2], p[3]) + ' = ' + fr(p[0] + p[2], p[1] + p[3]) + '.', ok: false, lab: 'jumlah-penyebut' });
+    var q = pick(r, [[2, 3], [3, 4], [2, 5], [3, 8], [5, 6]]), k = ri(r, 2, 4);
+    if (r() < 0.5) pool.push({ t: fr(q[0], q[1]) + ' × ' + k + ' = ' + fr(q[0] * k, q[1]) + '.', ok: true, lab: 'salah-kali-pecahan' });
+    else pool.push({ t: fr(q[0], q[1]) + ' × ' + k + ' = ' + fr(q[0] * k, q[1] * k) + '.', ok: false, lab: 'salah-kali-pecahan' });
+    if (lv >= 3) {
+      var u = shuffle(r, A).slice(0, 3), urut = u.slice().sort(function (x, y) { return x[0] / x[1] - y[0] / y[1]; });
+      var ok = r() < 0.5, tampil = ok ? urut : [urut[1], urut[0], urut[2]];
+      pool.push({ t: 'Urutan dari yang terkecil: ' + tampil.map(function (x) { return fr(x[0], x[1]); }).join(', ') + '.', ok: ok, lab: 'penyebut-besar' });
+    }
+    var pn = campur(r, pool);
+    return mkBs(r, {
+      mapel: M, materi: 'pecahan', level: lv, gen: 'pecBs',
+      teks: 'Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut.', pernyataan: pn,
+      bahas: 'Bandingkan pecahan dengan menyamakan penyebut. Menjumlah pecahan juga harus menyamakan penyebut dulu, bukan menjumlah penyebutnya. Pecahan dikali bilangan asli: yang dikali hanya pembilangnya. ' +
+        pn.filter(function (s) { return !s.ok; }).map(function (s) { return '"' + s.t + '" salah.'; }).join(' ')
+    });
+  }
+  var SAT = [['km', 'm', 1000], ['kg', 'g', 1000], ['liter', 'ml', 1000], ['m', 'cm', 100], ['g', 'mg', 1000], ['kl', 'liter', 1000], ['jam', 'menit', 60], ['menit', 'detik', 60]];
+  function ukBs(r, lv) {
+    var oks = shuffle(r, [true, false, r() < 0.5, r() < 0.5]);
+    var pool = shuffle(r, SAT).slice(0, 4).map(function (s, ix) {
+      var v = ri(r, 2, 9) + (lv >= 2 && r() < 0.5 ? 0.5 : 0), ok = oks[ix];
+      var salah = s[2] === 60 ? v * 100 : v * s[2] / 10;
+      return { t: fmt(v) + ' ' + s[0] + ' = ' + fmt(ok ? v * s[2] : salah) + ' ' + s[1] + '.', ok: ok, lab: s[2] === 60 ? 'waktu-desimal' : 'konversi-satuan' };
+    });
+    if (lv >= 2) {
+      var jam = ri(r, 2, 4), kec = pick(r, [40, 45, 50, 60, 70]), okK = oks[3];
+      pool[3] = { t: 'Mobil menempuh ' + fmt(jam * kec) + ' km dalam ' + jam + ' jam. Kecepatannya ' + (okK ? kec : jam * kec * jam) + ' km/jam.', ok: okK, lab: 'kecepatan-rumus' };
+    }
+    var pn = campur(r, pool);
+    return mkBs(r, {
+      mapel: M, materi: 'ukur', level: lv, gen: 'ukBs',
+      teks: 'Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan berikut.', pernyataan: pn,
+      bahas: 'Ingat: 1 km = 1.000 m, 1 kg = 1.000 g, 1 liter = 1.000 ml, 1 m = 100 cm, 1 jam = 60 menit. Kecepatan = jarak : waktu. ' + pn.filter(function (s) { return !s.ok; }).map(function (s) { return '"' + s.t + '" salah.'; }).join(' ')
+    });
+  }
+  var TANGGA = [['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'], ['kg', 'hg', 'dag', 'g', 'dg', 'cg', 'mg'], ['kl', 'hl', 'dal', 'liter', 'dl', 'cl', 'ml']];
+  function ukPgk(r, lv) {
+    var tg = pick(r, TANGGA), i = lv >= 3 ? ri(r, 0, 2) : 0, v = ri(r, 2, 9) + (lv >= 2 ? 0.5 : 0);
+    var js = shuffle(r, [i + 1, i + 2, i + 3, i + 4].filter(function (j) { return j < 7; })).slice(0, 3);
+    var opsi = [], dipakai = {};
+    js.slice(0, 2).forEach(function (j) { var x = v * Math.pow(10, j - i); dipakai[x + tg[j]] = 1; opsi.push({ t: fmt(x) + ' ' + tg[j], ok: true }); });
+    [[js[2], 1], [js[0], -1], [js[1], 1]].forEach(function (w) {
+      var x = v * Math.pow(10, w[0] - i + w[1]);
+      if (!dipakai[x + tg[w[0]]]) { dipakai[x + tg[w[0]]] = 1; opsi.push({ t: fmt(x) + ' ' + tg[w[0]], ok: false, lab: 'konversi-satuan' }); }
+    });
+    return mkPgk(r, {
+      mapel: M, materi: 'ukur', level: lv, gen: 'ukPgk',
+      teks: 'Pilih <b>semua</b> yang sama dengan ' + fmt(v) + ' ' + tg[i] + '. (Jawaban bisa lebih dari satu)', opsi: opsi,
+      bahas: 'Tangga satuan: ' + tg.join(' – ') + '. Turun satu anak tangga dikali 10. Jadi ' + js.slice(0, 2).map(function (j) { return fmt(v) + ' ' + tg[i] + ' = ' + fmt(v * Math.pow(10, j - i)) + ' ' + tg[j]; }).join(' dan ') + '.'
+    });
+  }
+  var BANGUN = ['Persegi', 'Persegi panjang', 'Belah ketupat', 'Jajargenjang', 'Trapesium', 'Layang-layang', 'Segitiga sama sisi'];
+  var CIRI = [
+    ['memiliki 4 sudut siku-siku', [0, 1], [1, 2]],
+    ['memiliki 4 sisi yang sama panjang', [0, 2], [1, 2]],
+    ['memiliki 2 pasang sisi sejajar', [0, 1, 2, 3], [2, 3]],
+    ['diagonalnya saling tegak lurus', [0, 2, 5], [3]],
+    ['semua sisinya sama panjang', [0, 2, 6], [2, 3]]
+  ];
+  function geoPgk(r, lv) {
+    var c = pick(r, CIRI.filter(function (x) { return x[2].indexOf(lv) >= 0; }));
+    var salah = shuffle(r, BANGUN.map(function (b, i) { return i; }).filter(function (i) { return c[1].indexOf(i) < 0; })).slice(0, 5 - c[1].length);
+    var opsi = c[1].map(function (i) { return { t: BANGUN[i], ok: true }; }).concat(salah.map(function (i) { return { t: BANGUN[i], ok: false, lab: 'sifat-bangun' }; }));
+    return mkPgk(r, {
+      mapel: M, materi: 'geometri', level: lv, gen: 'geoPgk',
+      teks: 'Pilih <b>semua</b> bangun datar yang ' + c[0] + '. (Jawaban bisa lebih dari satu)', opsi: opsi,
+      bahas: 'Bangun yang ' + c[0] + ': ' + c[1].map(function (i) { return BANGUN[i].toLowerCase(); }).join(', ') + '. Gambar bangunnya lalu periksa sisi dan sudutnya satu per satu.'
+    });
+  }
+
   var BARU = {
-    pecahan: [[pecCampuran, [1, 2, 3]], [pecSisa, [1, 2, 3]], [pecBagiCerita, [2, 3]], [pecDesimal, [1, 2, 3]], [pecPersenCerita, [1, 2, 3]]],
+    pecahan: [[pecBs, [2, 3]], [pecCampuran, [1, 2, 3]], [pecSisa, [1, 2, 3]], [pecBagiCerita, [2, 3]], [pecDesimal, [1, 2, 3]], [pecPersenCerita, [1, 2, 3]]],
     operasi: [[opPola, [1, 2, 3]], [opUang, [1, 2, 3]]],
     kpk: [[kpkTiga, [2, 3]], [fpbTiga, [2, 3]], [kpkTanggal, [2, 3]], [kpkBs, [2, 3]], [primaPgk, [1, 2]]],
-    geometri: [[geoGabungan, [2, 3]], [geoTrapesium, [1, 2, 3]], [geoKubusSatuan, [1, 2, 3]], [geoPandangan, [1, 2, 3]], [geoPandangan, [1, 2, 3]]],
-    ukur: [[ukBerat, [1, 2, 3]], [ukHari, [1, 2, 3]], [ukTiba, [1, 2, 3]]],
+    geometri: [[geoPgk, [1, 2, 3]], [geoGabungan, [2, 3]], [geoTrapesium, [1, 2, 3]], [geoKubusSatuan, [1, 2, 3]], [geoPandangan, [1, 2, 3]], [geoPandangan, [1, 2, 3]]],
+    ukur: [[ukBs, [1, 2, 3]], [ukPgk, [2, 3]], [ukBerat, [1, 2, 3]], [ukHari, [1, 2, 3]], [ukTiba, [1, 2, 3]]],
     data: [[datTabelDua, [1, 2, 3]], [datBs, [2, 3]]]
   };
   for (var m in BARU) TKA.GEN_MAT[m] = TKA.GEN_MAT[m].concat(BARU[m]);

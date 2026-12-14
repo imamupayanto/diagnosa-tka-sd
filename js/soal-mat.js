@@ -412,13 +412,14 @@
     ['Belah ketupat selalu memiliki 4 sudut siku-siku.', false], ['Jajargenjang memiliki 2 pasang sisi sejajar.', true],
     ['Trapesium selalu memiliki 2 pasang sisi sejajar.', false], ['Layang-layang memiliki 2 pasang sisi yang sama panjang.', true],
     ['Segitiga sama sisi memiliki 3 sudut yang sama besar.', true], ['Kubus memiliki 8 titik sudut.', true],
-    ['Kubus memiliki 8 rusuk.', false], ['Balok memiliki 6 sisi.', true], ['Tabung memiliki 3 sisi.', true],
-    ['Kerucut memiliki 2 titik puncak.', false], ['Prisma segitiga memiliki 5 sisi.', true], ['Limas segi empat memiliki 5 titik sudut.', true],
+    ['Kubus memiliki 8 rusuk.', false], ['Balok memiliki 6 sisi.', true], ['Kubus memiliki 12 rusuk yang sama panjang.', true],
+    ['Semua sisi balok selalu berbentuk persegi.', false], ['Balok memiliki 8 titik sudut.', true], ['Segi enam beraturan memiliki 6 sisi yang sama panjang.', true],
     ['Balok memiliki 6 rusuk.', false], ['Jumlah sudut dalam segitiga adalah 360°.', false]
   ];
   function geoSifat(r, lv) {
     var pn = shuffle(r, SIFAT).slice(0, 4);
     if (pn.every(function (s) { return s[1]; })) pn[3] = SIFAT[2];
+    if (pn.every(function (s) { return !s[1]; })) pn[3] = SIFAT[0];
     return mkBs(r, {
       mapel: M, materi: 'geometri', level: lv, gen: 'geoSifat',
       teks: 'Tentukan <b>Benar</b> atau <b>Salah</b> untuk setiap pernyataan tentang bangun berikut.',
