@@ -507,3 +507,11 @@ ol.alur li b { display: block; color: var(--teks); font-size: .9rem; }
 .kartu.panduan { background: var(--sorot); }
 .kartu.panduan ul { margin: 6px 0 0; padding-left: 18px; }
 .kartu.panduan li { margin: 4px 0; }
+/* beranda ringkas: menu ikon + panduan orang tua */
+.menu-judul { margin: 22px 0 8px; font-size: 1rem; color: var(--pudar); }
+.menu-ikon { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.menu-ikon > button, .menu-ikon > a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 92px; padding: 10px 6px; background: var(--kartu); border: 1px solid rgba(15, 23, 42, .06); border-radius: 18px; box-shadow: var(--bayang); color: inherit; font-size: .88rem; font-weight: 600; text-align: center; text-decoration: none; line-height: 1.2; }
+.menu-ikon span { font-size: 1.6rem; }
+.menu-ikon small { font-weight: 400; color: var(--pudar); font-size: .75rem; }
+.langkah-ortu { padding-left: 1.2em; margin: 10px 0 16px; }
+.langkah-ortu li { margin: 0 0 10px; line-height: 1.45; }

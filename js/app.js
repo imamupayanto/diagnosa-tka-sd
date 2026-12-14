@@ -314,6 +314,7 @@
 
   // ---------- beranda (untuk siswa) ----------
   V.beranda = function () {
+    if (S.akses && !S.akses.panduan && !S.berjalan) { S.akses.panduan = 1; E.simpan(); layar = 'panduan'; return V.panduan(); }
     var s = E.sisaHari(), f = E.fase(), rt = E.runtutan(), h = '';
     if (TKA.TANPA_KODE) h += '<div class="mode-uji">🧪 Mode uji: ' + (PRATINJAU ? 'tampilan calon pembeli' : 'tanpa kode akses') + '</div>';
     h += '<div class="hero"><div class="h-kiri"><div class="h-halo">Halo, ' + esc(S.profil.nama) + ' 👋</div><div class="h-fase">' + f.nama + '</div></div>' +
@@ -360,19 +361,41 @@
     }
     h += '</div>';
     if (E.kontrolJatuhTempo()) h += '<div class="kartu kontrol"><h2>📋 Waktunya kontrol!</h2><p>12 soal untuk melihat kemajuanmu.</p><button class="utama" data-act="mulaiKontrol">Mulai kontrol</button></div>';
+    var M = TKA.tryout && TKA.tryout.siap() ? E.tryoutMinggu() : null;
+    if (M && M.buka && !M.uji) h += kartuTryout();
     var nSim = E.simDikerjakan();
-    if (terbuka()) h += '<div class="kartu"><h2>🖨️ Try out siap cetak</h2><p>Paket soal model TKA dengan kunci dan pembahasan. Bisa disimpan jadi PDF.</p><a class="tombol utama" href="cetak.html">Buka paket try out</a></div>';
-    if (E.simTerbuka()) h += '<div class="kartu"><h2>🎯 Simulasi TKA</h2><p>Persis seperti TKA sungguhan.' + (nSim ? ' Sudah ' + nSim + ' kali.' : '') + '</p><button class="utama" data-act="mulaiSim">Mulai simulasi ' + (nSim + 1) + '</button></div>';
-    h += kartuTryout();
-    h += '<div class="kartu"><h2>Nilaimu sekarang</h2>' + meteran('mat') + meteran('bi') +
-      (E.kontrolBerikut() && !E.kontrolJatuhTempo() && s > 0 ? '<div class="kecil">Cek target di kontrol berikutnya: ' + E.tglIndo(E.kontrolBerikut()) + '.</div>' : '') + '</div>';
-    h += '<div class="kartu"><div class="baris"><h2>Peta materi</h2><button class="tipis kecil" data-go="peta">Buka peta</button></div>' + petakMateri() + '</div>';
-    var kl = E.keluhan(3);
-    if (kl.length) h += '<div class="kartu"><h2>Kebiasaan salahmu</h2>' + kl.slice(0, 2).map(function (k) { return '<div class="keluhan"><b>💊 ' + k.nama + '</b>' + tombolPelajaran(k.lab) + '</div>'; }).join('') + '</div>';
-    if (!E.simTerbuka() && s > 28) h += '<p class="kecil tengah">🎯 Simulasi TKA penuh terbuka mulai ' + E.tglIndo(E.tambah(S.tkaTgl, -28)) + '.</p>';
+    h += '<h3 class="menu-judul">Menu lain</h3><div class="menu-ikon">' +
+      '<button data-go="nilai"><span>📊</span>Nilaiku</button>' +
+      '<a href="cetak.html"><span>🖨️</span>Try out cetak</a>' +
+      (E.simTerbuka() ? '<button data-act="mulaiSim"><span>🎯</span>Simulasi TKA' + (nSim ? '<small>' + nSim + ' kali</small>' : '') + '</button>'
+        : '<button data-act="simTutup"><span>🎯</span>Simulasi TKA<small>buka ' + E.tglIndo(E.tambah(S.tkaTgl, -28)) + '</small></button>') +
+      (M && !(M.buka && !M.uji) ? '<button data-go="tryout"><span>🏆</span>Tryout mingguan</button>' : '') +
+      '</div>';
     h += '<button class="tautan-ortu" data-go="ortu">🔒 Untuk orang tua</button>';
     tampil(h);
     tampilLencanaBaru();
+  };
+  // ---------- nilaiku (dari menu beranda) ----------
+  V.nilai = function () {
+    var s = E.sisaHari(), h = '<h1>Nilaiku</h1><div class="kartu"><h2>Nilaimu sekarang</h2>' + meteran('mat') + meteran('bi') +
+      (E.kontrolBerikut() && !E.kontrolJatuhTempo() && s > 0 ? '<div class="kecil">Cek target di kontrol berikutnya: ' + E.tglIndo(E.kontrolBerikut()) + '.</div>' : '') + '</div>';
+    var kl = E.keluhan(3);
+    if (kl.length) h += '<div class="kartu"><h2>Kebiasaan salahmu</h2>' + kl.slice(0, 2).map(function (k) { return '<div class="keluhan"><b>💊 ' + k.nama + '</b>' + tombolPelajaran(k.lab) + '</div>'; }).join('') + '</div>';
+    h += '<div class="kartu"><div class="baris"><h2>Peta materi</h2><button class="tipis kecil" data-go="peta">Buka peta</button></div>' + petakMateri() + '</div>';
+    h += '<button class="tipis" data-go="beranda">‹ Ke beranda</button>';
+    tampil(h);
+  };
+  // ---------- panduan orang tua (muncul sekali setelah kode dimasukkan) ----------
+  V.panduan = function () {
+    var nama = esc(S.profil.nama || 'anak');
+    tampil('<div class="merek"><img src="img/logo.svg" alt="">Dokter TKA <span class="lencana">SD</span></div>' +
+      '<div class="kartu panduan-ortu"><div class="kecil">Untuk Ayah/Bunda</div><h1>Program ' + nama + ' sudah terbuka 🎉</h1><p>Cara memakainya cukup 4 langkah:</p><ol class="langkah-ortu">' +
+      '<li><b>15 menit setiap hari.</b> ' + nama + ' membuka aplikasi dan menekan "Mulai misi". Pilih jam yang sama setiap hari, misalnya setelah mandi sore.</li>' +
+      '<li><b>Kontrol tiap 2 minggu.</b> Aplikasi mengingatkan sendiri. Isinya 12 soal untuk melihat kemajuan.</li>' +
+      '<li><b>Pantau lewat tombol "Untuk orang tua".</b> Buat PIN saat pertama membuka, supaya halaman ini khusus untuk Ayah/Bunda.</li>' +
+      '<li><b>Garansi.</b> Kalau ' + nama + ' rutin berlatih minimal 30 hari tetapi nilai perkiraannya di kontrol tidak naik, uang kembali penuh. Cukup kirim laporan dari halaman orang tua.</li>' +
+      '</ol><button class="utama besar" data-go="beranda">Mengerti, mulai</button></div>' +
+      '<p class="tengah kecil">Panduan ini bisa dibuka lagi di menu Lainnya.</p>');
   };
   // ---------- tryout mingguan ----------
   var HARI_TO = 'Sabtu 00.00 sampai Minggu 23.59 WIB';
@@ -725,7 +748,7 @@
 
   // ---------- lainnya ----------
   V.lainnya = function () {
-    tampil('<h1>Lainnya</h1><div class="menu"><button data-go="ortu">🔒 Dashboard orang tua</button><button data-go="lencana">🏅 Lencana</button><button data-go="atur">⚙️ Pengaturan & simpan progres</button><button data-go="tentang">ℹ️ Tentang aplikasi</button></div>');
+    tampil('<h1>Lainnya</h1><div class="menu"><button data-go="ortu">🔒 Dashboard orang tua</button><button data-go="panduan">📖 Panduan untuk orang tua</button><button data-go="lencana">🏅 Lencana</button><button data-go="atur">⚙️ Pengaturan & simpan progres</button><button data-go="tentang">ℹ️ Tentang aplikasi</button></div>');
   };
 
   // ---------- dashboard orang tua (dikunci PIN) ----------
@@ -827,6 +850,7 @@
       S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.lacak('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' });
       try { sessionStorage.removeItem('tka-pembeli'); } catch (e) {} PRATINJAU = false; APP.ke('beranda');
     },
+    simTutup: function () { toast('Simulasi TKA penuh terbuka mulai ' + E.tglIndo(E.tambah(S.tkaTgl, -28)) + '.'); },
     keKunci: function () { APP.ke('kunci'); },
     simpanProfil: function () {
       var n = el('p-nama').value.trim(); if (!n) { toast('Nama panggilan belum diisi.'); return; }
