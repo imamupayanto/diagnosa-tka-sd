@@ -15,9 +15,9 @@
     {
       id: 't16', jenis: 'informasi', judul: 'Komodo, Kadal Raksasa dari Nusa Tenggara',
       isi: [
-        'Komodo adalah kadal terbesar di dunia. Panjangnya dapat mencapai tiga meter dan beratnya lebih dari 70 kilogram. Hewan ini hanya hidup di alam liar di beberapa pulau di Nusa Tenggara Timur, seperti Pulau Komodo, Pulau Rinca, dan sebagian Pulau Flores.',
-        'Komodo memiliki indra penciuman yang sangat tajam. Dengan lidahnya yang bercabang, komodo dapat mencium bau bangkai dari jarak beberapa kilometer. Air liurnya mengandung bakteri dan racun yang membuat mangsanya lemah setelah digigit.',
-        'Untuk melindungi komodo, pemerintah menetapkan kawasan Taman Nasional Komodo pada tahun 1980. Wisatawan boleh berkunjung, tetapi harus ditemani pemandu dan tidak boleh memberi makan komodo.'
+        'Komodo adalah kadal terbesar di dunia. Tubuhnya ditutupi sisik yang keras seperti baju zirah. Panjangnya dapat mencapai tiga meter dan beratnya lebih dari 70 kilogram. Komodo betina bertelur di dalam lubang tanah. Hewan ini hanya hidup di alam liar di beberapa pulau di Nusa Tenggara Timur, seperti Pulau Komodo, Pulau Rinca, dan sebagian Pulau Flores. Pulau-pulau itu panas dan kering.',
+        'Komodo memiliki indra penciuman yang sangat tajam. Komodo menjulurkan lidahnya untuk menangkap bau di udara. Dengan lidahnya yang bercabang, komodo dapat mencium bau bangkai dari jarak beberapa kilometer. Air liurnya mengandung bakteri dan racun yang membuat mangsanya lemah setelah digigit. Komodo lalu mengikuti mangsanya sampai mangsa itu tidak kuat berlari.',
+        'Untuk melindungi komodo, pemerintah menetapkan kawasan Taman Nasional Komodo pada tahun 1980. Taman nasional ini juga melindungi hewan lain dan terumbu karang di sekitarnya. Wisatawan boleh berkunjung, tetapi harus ditemani pemandu dan tidak boleh memberi makan komodo. Makanan dari manusia dapat mengubah kebiasaan komodo berburu.'
       ],
       soal: [
         { m: T, l: 1, q: 'Menurut teks, di manakah komodo hidup di alam liar?', o: ['Di beberapa pulau di Nusa Tenggara Timur', 'Di hutan Kalimantan', 'Di seluruh pulau di Indonesia', 'Di kebun binatang di Jakarta'], k: 0, s: [null, 'luar-teks', 'simpulan-lompat', 'luar-teks'], b: 'Paragraf pertama: komodo hanya hidup di alam liar di beberapa pulau di Nusa Tenggara Timur.' },
@@ -30,9 +30,9 @@
     {
       id: 't17', jenis: 'fiksi', judul: 'Payung Kuning',
       isi: [
-        'Hujan turun deras saat bel pulang berbunyi. Nisa membuka payung kuningnya di depan kelas. Ia melihat Bu Lastri, penjaga kantin, berdiri di teras sambil memeluk kardus berisi kue yang belum terjual.',
-        '"Ibu mau ke halte, ya?" tanya Nisa. Bu Lastri mengangguk. "Kuenya bisa basah kalau Ibu nekat menerobos hujan," katanya pelan.',
-        'Nisa memegangi payung di atas kardus itu, sementara bahunya sendiri basah kuyup. Mereka berjalan pelan sampai halte. Keesokan harinya, Bu Lastri memberi Nisa sebungkus kue lapis. "Untuk anak yang payungnya paling lebar," katanya sambil tertawa.'
+        'Hujan turun deras saat bel pulang berbunyi. Halaman sekolah tergenang air. Anak-anak berlarian menunggu jemputan. Nisa membuka payung kuningnya di depan kelas. Ia menunggu hujan sedikit reda. Ia melihat Bu Lastri, penjaga kantin, berdiri di teras sambil memeluk kardus berisi kue yang belum terjual. Kue-kue itu akan ia jual lagi di pasar sore.',
+        '"Ibu mau ke halte, ya?" tanya Nisa. Nisa mendekat sambil menghindari genangan. Bu Lastri mengangguk. Bus terakhir akan datang lima belas menit lagi. "Kuenya bisa basah kalau Ibu nekat menerobos hujan," katanya pelan. Halte itu berada di ujung jalan, cukup jauh dari sekolah.',
+        'Nisa memegangi payung di atas kardus itu, sementara bahunya sendiri basah kuyup. Air hujan menetes dari ujung rambutnya. Mereka berjalan pelan sampai halte. Di sana, Bu Lastri berterima kasih berkali-kali. Keesokan harinya, Bu Lastri memberi Nisa sebungkus kue lapis. Kue itu masih hangat dan harum. "Untuk anak yang payungnya paling lebar," katanya sambil tertawa. Nisa ikut tertawa sambil memeluk kue itu.'
       ],
       soal: [
         { m: T, l: 1, q: 'Apa yang dibawa Bu Lastri saat hujan turun?', o: ['Kardus berisi kue yang belum terjual', 'Tas berisi buku', 'Payung kuning', 'Sebungkus kue lapis'], k: 0, s: [null, 'luar-teks', 'detail-tertukar', 'detail-tertukar'], b: 'Paragraf pertama: Bu Lastri memeluk kardus berisi kue yang belum terjual.' },
@@ -45,9 +45,9 @@
     {
       id: 't18', jenis: 'informasi', judul: 'Jadwal Perpustakaan Keliling',
       isi: [
-        'Perpustakaan keliling Kabupaten Sukamaju mengunjungi desa-desa setiap minggu. Mobil perpustakaan membawa sekitar 800 buku cerita, buku pengetahuan, dan majalah anak. Setiap pengunjung boleh meminjam paling banyak dua buku dan mengembalikannya pada kunjungan minggu berikutnya.',
+        'Perpustakaan keliling Kabupaten Sukamaju mengunjungi desa-desa setiap minggu. Layanan ini dibuat agar anak-anak di desa mudah mendapat bahan bacaan. Mobil itu dicat biru dan dihiasi gambar tokoh cerita. Mobil perpustakaan membawa sekitar 800 buku cerita, buku pengetahuan, dan majalah anak. Buku-buku itu disusun rapi di rak yang ada di dalam mobil. Pengunjung boleh membaca di tempat tanpa meminjam. Setiap pengunjung boleh meminjam paling banyak dua buku dan mengembalikannya pada kunjungan minggu berikutnya. Buku yang terlambat dikembalikan tidak didenda, tetapi peminjam harus mengembalikannya secepatnya.',
         tabel(['Hari', 'Desa', 'Tempat', 'Jam'], [['Senin', 'Mekarsari', 'Balai desa', '08.00 - 11.00'], ['Rabu', 'Sukaraja', 'Halaman SD Sukaraja 1', '09.00 - 12.00'], ['Kamis', 'Cibeber', 'Masjid Al-Ikhlas', '13.00 - 15.00'], ['Sabtu', 'Mekarsari', 'Lapangan voli', '08.00 - 10.00']]),
-        'Pengunjung yang baru pertama kali datang cukup menunjukkan kartu pelajar atau kartu keluarga untuk didaftar sebagai anggota.'
+        'Pengunjung yang baru pertama kali datang cukup menunjukkan kartu pelajar atau kartu keluarga untuk didaftar sebagai anggota. Petugas juga sering membacakan dongeng untuk anak-anak kecil. Jika hujan deras, kunjungan dapat diundur ke hari berikutnya.'
       ],
       soal: [
         { m: T, l: 1, q: 'Pada hari apa perpustakaan keliling datang ke Desa Cibeber?', o: ['Kamis', 'Senin', 'Rabu', 'Sabtu'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Baris ketiga tabel: Kamis, Desa Cibeber.' },
@@ -60,9 +60,9 @@
     {
       id: 't19', jenis: 'fiksi', judul: 'Semut dan Butir Beras',
       isi: [
-        'Seekor semut kecil menemukan sebutir beras di dekat dapur. Ia mencoba mengangkatnya, tetapi beras itu terlalu berat. Seekor jangkrik yang lewat tertawa. "Untuk apa bersusah payah? Musim hujan masih lama," katanya.',
-        'Semut tidak menjawab. Ia memanggil teman-temannya. Bersama-sama mereka mengangkat beras itu ke dalam sarang. Hari demi hari mereka mengumpulkan remah roti dan biji-bijian.',
-        'Ketika musim hujan tiba, tanah tergenang dan makanan sulit dicari. Jangkrik yang kedinginan mengetuk pintu sarang semut. Semut membukakan pintu dan membagi sedikit makanannya. "Besok, maukah kau belajar mengumpulkan makanan bersama kami?" tanya semut. Jangkrik mengangguk malu.'
+        'Seekor semut kecil menemukan sebutir beras di dekat dapur. Semut itu senang sekali menemukannya. Ia mencoba mengangkatnya, tetapi beras itu terlalu berat. Butir beras itu lebih besar dari tubuhnya. Seekor jangkrik yang lewat tertawa. "Untuk apa bersusah payah? Musim hujan masih lama," katanya. Jangkrik lalu bernyanyi sambil bermalas-malasan di bawah daun.',
+        'Semut tidak menjawab. Ia memanggil teman-temannya. Tak lama kemudian, puluhan semut datang berbaris. Bersama-sama mereka mengangkat beras itu ke dalam sarang. Mereka berjalan beriringan tanpa berhenti. Hari demi hari mereka mengumpulkan remah roti dan biji-bijian. Mereka menyimpannya di ruang-ruang kecil di dalam tanah. Sementara itu, jangkrik terus bernyanyi setiap hari.',
+        'Ketika musim hujan tiba, tanah tergenang dan makanan sulit dicari. Angin dingin bertiup sepanjang malam. Jangkrik yang kedinginan mengetuk pintu sarang semut. Semut membukakan pintu dan membagi sedikit makanannya. "Besok, maukah kau belajar mengumpulkan makanan bersama kami?" tanya semut. Jangkrik mengangguk malu. Sejak itu, jangkrik dan semut bekerja bersama.'
       ],
       soal: [
         { m: T, l: 1, q: 'Apa yang dilakukan semut ketika beras terlalu berat untuk diangkat sendiri?', o: ['Memanggil teman-temannya', 'Meninggalkan beras itu', 'Meminta tolong kepada jangkrik', 'Memecah beras menjadi kecil'], k: 0, s: [null, 'luar-teks', 'detail-tertukar', 'luar-teks'], b: 'Paragraf kedua: semut memanggil teman-temannya.' },
@@ -75,9 +75,9 @@
     {
       id: 't20', jenis: 'informasi', judul: 'Air Bersih di Rumah Kita',
       isi: [
-        'Setiap orang membutuhkan air bersih untuk minum, memasak, dan mandi. Air bersih tidak berwarna, tidak berbau, dan tidak berasa. Air yang tampak jernih belum tentu bersih karena bisa saja mengandung kuman yang tidak terlihat.',
-        'Cara paling mudah membuat air aman diminum adalah merebusnya sampai mendidih. Setelah mendidih, biarkan air tetap di atas api sekitar satu menit agar kuman mati. Air matang sebaiknya disimpan di wadah yang tertutup.',
-        'Kita juga perlu menghemat air. Menutup keran saat menggosok gigi dapat menghemat beberapa liter air setiap hari. Menurut saya, kebiasaan kecil ini adalah cara paling mudah untuk menjaga bumi.'
+        'Setiap orang membutuhkan air bersih untuk minum, memasak, dan mandi. Tubuh kita sebagian besar terdiri atas air. Air bersih tidak berwarna, tidak berbau, dan tidak berasa. Air seperti itu aman untuk tubuh jika sudah dimasak. Air yang tampak jernih belum tentu bersih karena bisa saja mengandung kuman yang tidak terlihat. Kuman di dalam air dapat menyebabkan sakit perut dan diare.',
+        'Cara paling mudah membuat air aman diminum adalah merebusnya sampai mendidih. Air disebut mendidih jika muncul gelembung-gelembung besar. Setelah mendidih, biarkan air tetap di atas api sekitar satu menit agar kuman mati. Kuman tidak tahan terhadap panas yang tinggi. Air matang sebaiknya disimpan di wadah yang tertutup. Wadah tertutup mencegah debu dan serangga masuk.',
+        'Kita juga perlu menghemat air. Air bersih di bumi jumlahnya terbatas. Menutup keran saat menggosok gigi dapat menghemat beberapa liter air setiap hari. Air yang dihemat dapat dipakai untuk keperluan lain. Menurut saya, kebiasaan kecil ini adalah cara paling mudah untuk menjaga bumi.'
       ],
       soal: [
         { m: T, l: 1, q: 'Berikut ini ciri-ciri air bersih menurut teks, <b>kecuali</b> ...', o: ['berwarna jernih kebiruan', 'tidak berbau', 'tidak berasa', 'tidak berwarna'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Teks menyebut air bersih tidak berwarna, tidak berbau, dan tidak berasa. "Jernih kebiruan" tidak disebut.' },
@@ -90,9 +90,9 @@
     {
       id: 't21', jenis: 'fiksi', judul: 'Lomba Lari Bayu',
       isi: [
-        'Bayu adalah pelari tercepat di kelasnya. Pada lomba lari antarkelas, ia memimpin sejak awal. Di tikungan terakhir, ia melihat Doni, adik kelasnya, terjatuh dan memegangi lututnya yang berdarah.',
-        'Bayu berhenti sebentar. Dari belakang, para pelari lain mulai mendekat. Ia menoleh ke garis akhir, lalu kembali menatap Doni. Bayu berbalik, membantu Doni berdiri, dan memapahnya ke pinggir lintasan sambil memanggil petugas kesehatan.',
-        'Bayu akhirnya finis di urutan keempat. Saat upacara Senin, kepala sekolah memanggil Bayu ke depan. "Hari itu Bayu kalah dalam lomba, tetapi ia menang dalam hal yang lebih penting," kata beliau. Semua murid bertepuk tangan.'
+        'Bayu adalah pelari tercepat di kelasnya. Setiap pagi ia berlatih lari mengelilingi lapangan. Pada lomba lari antarkelas, ia memimpin sejak awal. Teman-temannya bersorak menyebut namanya. Di tikungan terakhir, ia melihat Doni, adik kelasnya, terjatuh dan memegangi lututnya yang berdarah. Doni menangis kesakitan.',
+        'Bayu berhenti sebentar. Napasnya terengah-engah. Dari belakang, para pelari lain mulai mendekat. Bayu bisa mendengar langkah mereka. Ia menoleh ke garis akhir, lalu kembali menatap Doni. Ia ragu sejenak. Bayu berbalik, membantu Doni berdiri, dan memapahnya ke pinggir lintasan sambil memanggil petugas kesehatan. Doni meringis menahan sakit.',
+        'Bayu akhirnya finis di urutan keempat. Ia tidak mendapat piala ataupun medali. Saat upacara Senin, kepala sekolah memanggil Bayu ke depan. Bayu bingung karena ia tidak menang. "Hari itu Bayu kalah dalam lomba, tetapi ia menang dalam hal yang lebih penting," kata beliau. Bayu menunduk malu, tetapi hatinya hangat. Semua murid bertepuk tangan. Doni tersenyum dari barisan belakang. Lututnya sudah diperban rapi.'
       ],
       soal: [
         { m: T, l: 1, q: 'Di urutan ke berapa Bayu finis?', o: ['Keempat', 'Pertama', 'Kedua', 'Terakhir'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Paragraf ketiga: Bayu finis di urutan keempat.' },
@@ -105,7 +105,7 @@
     {
       id: 't22', jenis: 'informasi', judul: 'Pengumuman Kerja Bakti',
       isi: [
-        '<b>PENGUMUMAN</b><br>Dalam rangka menyambut musim hujan, warga RT 05 mengadakan kerja bakti membersihkan saluran air.<br>Hari, tanggal: Minggu, 10 November<br>Waktu: pukul 07.00 - 10.00<br>Tempat berkumpul: pos ronda RT 05<br>Peralatan yang dibawa: cangkul, sapu lidi, dan karung bekas<br>Konsumsi disediakan oleh ibu-ibu PKK.<br>Atas perhatian dan kehadiran Bapak/Ibu, kami ucapkan terima kasih.<br><i>Ketua RT 05, Pak Harjo</i>'
+        '<b>PENGUMUMAN</b><br>Dalam rangka menyambut musim hujan, warga RT 05 mengadakan kerja bakti membersihkan saluran air.<br>Hari, tanggal: Minggu, 10 November<br>Waktu: pukul 07.00 - 10.00<br>Acara: senam pagi bersama, lalu membersihkan saluran air<br>Tempat berkumpul: pos ronda RT 05<br>Peralatan yang dibawa: cangkul, sapu lidi, dan karung bekas<br>Pakaian: kaus lengan panjang dan sepatu bot atau sandal yang kuat<br>Konsumsi disediakan oleh ibu-ibu PKK.<br>Anak-anak boleh ikut membantu jika didampingi orang tua.<br>Apabila hujan turun deras, kerja bakti diundur ke hari Minggu berikutnya pada jam yang sama.<br>Atas perhatian dan kehadiran Bapak/Ibu, kami ucapkan terima kasih.<br><i>Ketua RT 05, Pak Harjo</i>'
       ],
       soal: [
         { m: T, l: 1, q: 'Di mana warga berkumpul untuk kerja bakti?', o: ['Di pos ronda RT 05', 'Di balai desa', 'Di rumah Pak Harjo', 'Di saluran air'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'detail-tertukar'], b: 'Pengumuman menyebut tempat berkumpul: pos ronda RT 05.' },
@@ -118,9 +118,9 @@
     {
       id: 't23', jenis: 'fiksi', judul: 'Kebun Kakek di Lereng Bukit',
       isi: [
-        'Setiap libur sekolah, Arif menginap di rumah kakek di lereng bukit. Kakek menanam kopi, cabai, dan pisang. Pagi-pagi sekali kakek sudah membawa cangkul, sedangkan Arif masih bergelung di balik selimut.',
-        'Suatu pagi, Arif ikut kakek ke kebun. Kakek menunjukkan tanah yang ditanami rumput akar wangi di tepi teras-teras kebun. "Akar rumput ini menahan tanah supaya tidak longsor waktu hujan," kata kakek.',
-        'Sore harinya, hujan turun sangat deras. Dari jendela, Arif melihat tanah di kebun tetangga yang gundul mengalir turun bersama air. Kebun kakek tetap utuh. Arif lalu bertanya, "Kek, besok aku boleh ikut menanam akar wangi?"'
+        'Setiap libur sekolah, Arif menginap di rumah kakek di lereng bukit. Udara di sana sejuk dan segar. Kakek menanam kopi, cabai, dan pisang. Kebunnya berbentuk teras-teras seperti tangga. Pagi-pagi sekali kakek sudah membawa cangkul, sedangkan Arif masih bergelung di balik selimut. Arif baru bangun setelah matahari tinggi.',
+        'Suatu pagi, Arif ikut kakek ke kebun. Jalannya menanjak dan licin oleh embun. Kakek menunjukkan tanah yang ditanami rumput akar wangi di tepi teras-teras kebun. Daunnya panjang dan tumbuh berumpun. "Akar rumput ini menahan tanah supaya tidak longsor waktu hujan," kata kakek. Kakek sudah menanamnya sejak bertahun-tahun lalu. Akarnya panjang dan masuk jauh ke dalam tanah.',
+        'Sore harinya, hujan turun sangat deras. Petir menyambar beberapa kali. Dari jendela, Arif melihat tanah di kebun tetangga yang gundul mengalir turun bersama air. Kebun kakek tetap utuh. Tanaman kopi kakek masih berdiri tegak. Arif lalu bertanya, "Kek, besok aku boleh ikut menanam akar wangi?" Kakek tersenyum dan mengangguk.'
       ],
       soal: [
         { m: T, l: 1, q: 'Tanaman apa yang menahan tanah di kebun kakek?', o: ['Rumput akar wangi', 'Pohon kopi', 'Pohon pisang', 'Tanaman cabai'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Kakek berkata, "Akar rumput ini menahan tanah supaya tidak longsor."' },
@@ -133,9 +133,9 @@
     {
       id: 't24', jenis: 'informasi', judul: 'Mengenal Gerhana Bulan',
       isi: [
-        'Gerhana bulan terjadi ketika matahari, bumi, dan bulan berada pada satu garis lurus, dengan bumi di tengah. Bayangan bumi menutupi bulan sehingga bulan tampak gelap atau kemerahan.',
-        'Gerhana bulan hanya dapat terjadi saat bulan purnama. Namun, tidak setiap bulan purnama terjadi gerhana, karena jalur bulan sedikit miring terhadap jalur bumi. Akibatnya, ketiganya jarang tepat berada pada satu garis.',
-        'Berbeda dengan gerhana matahari, gerhana bulan aman dilihat dengan mata telanjang. Kita tidak memerlukan kacamata khusus. Gerhana bulan total bisa berlangsung lebih dari satu jam.'
+        'Gerhana bulan terjadi ketika matahari, bumi, dan bulan berada pada satu garis lurus, dengan bumi di tengah. Matahari memancarkan cahaya ke bumi dan bulan. Bulan sendiri tidak dapat bercahaya. Bulan hanya memantulkan cahaya matahari. Bayangan bumi menutupi bulan sehingga bulan tampak gelap atau kemerahan. Warna merah itu muncul karena sebagian cahaya matahari dibelokkan oleh udara bumi.',
+        'Gerhana bulan hanya dapat terjadi saat bulan purnama. Jalur peredaran bulan dan bumi disebut orbit. Namun, tidak setiap bulan purnama terjadi gerhana, karena jalur bulan sedikit miring terhadap jalur bumi. Akibatnya, ketiganya jarang tepat berada pada satu garis. Karena itu, gerhana bulan hanya terjadi beberapa kali dalam setahun.',
+        'Berbeda dengan gerhana matahari, gerhana bulan aman dilihat dengan mata telanjang. Cahaya bulan tidak menyilaukan mata. Kita tidak memerlukan kacamata khusus. Gerhana bulan dapat dilihat dari banyak tempat sekaligus, asalkan bulan sudah terbit. Gerhana bulan total bisa berlangsung lebih dari satu jam. Kita cukup menunggu di tempat terbuka sambil menatap langit.'
       ],
       soal: [
         { m: T, l: 1, q: 'Benda langit apa yang berada di tengah saat gerhana bulan?', o: ['Bumi', 'Bulan', 'Matahari', 'Bintang'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'luar-teks'], b: 'Paragraf pertama: matahari, bumi, dan bulan segaris, dengan bumi di tengah.' },
@@ -149,9 +149,9 @@
       id: 't25', jenis: 'fiksi', judul: 'Surat untuk Sahabat',
       isi: [
         'Palu, 3 Maret<br>Sahabatku Lala,',
-        'Apa kabar? Aku senang sekali menerima suratmu. Sejak pindah ke Palu, aku sering rindu bermain sepeda bersamamu di Bogor. Di sini sekolahku dekat pantai, jadi setiap sore aku bisa melihat matahari terbenam.',
-        'Minggu lalu aku ikut lomba membaca puisi dan mendapat juara harapan. Awalnya aku gugup sekali sampai tanganku dingin. Aku teringat pesanmu, "Bayangkan kamu sedang bercerita kepada teman." Ternyata cara itu berhasil!',
-        'Kapan kamu berlibur ke sini? Aku ingin mengajakmu mencicipi kaledo, makanan khas Palu.<br>Salam hangat,<br>Rini'
+        'Apa kabar? Semoga kamu dan keluargamu sehat selalu. Aku senang sekali menerima suratmu. Aku membacanya berulang kali. Sejak pindah ke Palu, aku sering rindu bermain sepeda bersamamu di Bogor. Aku juga rindu jajan cilok di depan sekolah kita. Di sini sekolahku dekat pantai, jadi setiap sore aku bisa melihat matahari terbenam. Langitnya berwarna jingga dan indah sekali.',
+        'Minggu lalu aku ikut lomba membaca puisi dan mendapat juara harapan. Puisi yang kubacakan berjudul "Laut Biruku". Awalnya aku gugup sekali sampai tanganku dingin. Suaraku hampir tidak keluar. Aku teringat pesanmu, "Bayangkan kamu sedang bercerita kepada teman." Ternyata cara itu berhasil! Aku membaca dengan lebih tenang. Terima kasih, Lala.',
+        'Kapan kamu berlibur ke sini? Ibu bilang kamu boleh menginap di rumah kami. Nanti kita bisa bersepeda di tepi pantai. Aku ingin mengajakmu mencicipi kaledo, makanan khas Palu. Kaledo adalah sup tulang sapi yang rasanya asam pedas.<br>Salam hangat,<br>Rini'
       ],
       soal: [
         { m: T, l: 1, q: 'Siapa yang menulis surat tersebut?', o: ['Rini', 'Lala', 'Guru Rini', 'Ibu Lala'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'luar-teks'], b: 'Surat ditutup dengan nama penulis: Rini.' },
@@ -164,9 +164,9 @@
     {
       id: 't26', jenis: 'informasi', judul: 'Sampah yang Dihasilkan Sekolah',
       isi: [
-        'Siswa kelas 6 SD Tunas Bangsa menimbang sampah sekolah selama satu minggu. Hasilnya tampak pada tabel berikut.',
+        'Siswa kelas 6 SD Tunas Bangsa menimbang sampah sekolah selama satu minggu. Kegiatan ini dilakukan untuk mengetahui jenis sampah yang paling banyak. Hasilnya tampak pada tabel berikut. Berat sampah ditulis dalam kilogram.',
         tabel(['Jenis sampah', 'Berat (kg)'], [['Sisa makanan', '18'], ['Plastik', '12'], ['Kertas', '9'], ['Kaleng dan logam', '3']]),
-        'Dari data itu, siswa sepakat membuat lubang kompos untuk sisa makanan dan menyediakan kotak khusus untuk kertas. Kertas bekas akan dijual ke pengepul, dan uangnya dipakai untuk membeli bibit tanaman.'
+        'Dari data itu, siswa sepakat membuat lubang kompos untuk sisa makanan dan menyediakan kotak khusus untuk kertas. Sampah plastik dikumpulkan untuk dibuat menjadi kerajinan. Kertas bekas akan dijual ke pengepul, dan uangnya dipakai untuk membeli bibit tanaman. Mereka juga mengajak semua warga sekolah membawa bekal dengan wadah sendiri. Dengan cara itu, sampah plastik dapat dikurangi.'
       ],
       soal: [
         { m: T, l: 1, q: 'Jenis sampah apa yang paling banyak dihasilkan?', o: ['Sisa makanan', 'Plastik', 'Kertas', 'Kaleng dan logam'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Sisa makanan 18 kg, paling berat di tabel.' },
@@ -179,9 +179,9 @@
     {
       id: 't27', jenis: 'fiksi', judul: 'Kancil dan Buaya Pencari Kebenaran',
       isi: [
-        'Seekor buaya terjepit batang pohon di tepi sungai. "Tolonglah aku, Kerbau!" pintanya. Kerbau yang baik hati mengangkat batang itu. Namun, begitu bebas, buaya menggigit kaki kerbau. "Aku lapar. Dibalas dengan apa pun, kebaikan tetap kebaikan," kata buaya licik.',
-        'Kancil yang lewat berpura-pura bingung. "Aku tidak mengerti ceritanya. Coba tunjukkan bagaimana tadi buaya terjepit," katanya. Buaya yang sombong ingin membuktikan ceritanya, lalu kembali masuk ke bawah batang pohon.',
-        'Kancil segera menyuruh kerbau melepaskan batang itu. Buaya kembali terjepit. "Sekarang kau mengerti rasanya dibalas dengan kejahatan," kata Kancil. Kerbau dan Kancil pun pergi meninggalkan buaya.'
+        'Seekor buaya terjepit batang pohon di tepi sungai. Batang itu tumbang tertiup angin kencang semalam. "Tolonglah aku, Kerbau!" pintanya. Kerbau yang baik hati mengangkat batang itu. Ia mengerahkan seluruh tenaganya. Namun, begitu bebas, buaya menggigit kaki kerbau. "Aku lapar. Dibalas dengan apa pun, kebaikan tetap kebaikan," kata buaya licik. Kerbau menjerit kesakitan.',
+        'Kancil yang lewat berpura-pura bingung. Ia sudah mendengar jeritan kerbau dari jauh. "Aku tidak mengerti ceritanya. Coba tunjukkan bagaimana tadi buaya terjepit," katanya. Suaranya dibuat seperti orang yang benar-benar bingung. Buaya yang sombong ingin membuktikan ceritanya, lalu kembali masuk ke bawah batang pohon. Ia merasa dirinya paling pintar. Ia tidak curiga sedikit pun.',
+        'Kancil segera menyuruh kerbau melepaskan batang itu. Batang yang berat itu pun jatuh kembali. Buaya kembali terjepit. Ia meronta-ronta, tetapi tidak bisa keluar. "Sekarang kau mengerti rasanya dibalas dengan kejahatan," kata Kancil. Kerbau dan Kancil pun pergi meninggalkan buaya. Kerbau berterima kasih kepada Kancil. Sejak itu, kerbau lebih berhati-hati.'
       ],
       soal: [
         { m: T, l: 1, q: 'Siapa yang pertama kali menolong buaya?', o: ['Kerbau', 'Kancil', 'Monyet', 'Burung'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'luar-teks'], b: 'Paragraf pertama: kerbau mengangkat batang pohon.' },
@@ -194,9 +194,9 @@
     {
       id: 't28', jenis: 'informasi', judul: 'Cara Membuat Pupuk Kompos',
       isi: [
-        'Kompos adalah pupuk yang dibuat dari sampah organik. Bahan yang dapat dipakai antara lain daun kering, sisa sayur, dan kulit buah. Plastik, kaca, dan logam tidak boleh dicampurkan karena tidak dapat membusuk.',
+        'Kompos adalah pupuk yang dibuat dari sampah organik. Sampah organik adalah sampah yang berasal dari makhluk hidup. Pupuk ini murah karena bahannya mudah didapat di rumah. Bahan yang dapat dipakai antara lain daun kering, sisa sayur, dan kulit buah. Plastik, kaca, dan logam tidak boleh dicampurkan karena tidak dapat membusuk. Bahan seperti itu tetap utuh walau disimpan bertahun-tahun.',
         'Langkah membuatnya: (1) potong kecil-kecil sampah organik agar cepat membusuk; (2) masukkan ke wadah berlubang secara berlapis dengan tanah; (3) siram sedikit air agar lembap, tetapi jangan sampai becek; (4) aduk setiap minggu agar udara masuk.',
-        'Setelah empat sampai enam minggu, kompos siap dipakai jika warnanya cokelat kehitaman, gembur, dan berbau seperti tanah.'
+        'Setelah empat sampai enam minggu, kompos siap dipakai jika warnanya cokelat kehitaman, gembur, dan berbau seperti tanah. Kompos yang belum matang biasanya masih berbau busuk dan bahannya masih terlihat jelas. Kompos dapat dicampurkan ke tanah di pot atau kebun. Tanah menjadi lebih subur dan gembur. Dengan membuat kompos, sampah rumah tangga juga berkurang. Cara ini mudah dilakukan di rumah maupun di sekolah.'
       ],
       soal: [
         { m: T, l: 1, q: 'Bahan berikut boleh dipakai untuk membuat kompos, <b>kecuali</b> ...', o: ['Botol plastik', 'Daun kering', 'Sisa sayur', 'Kulit buah'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Plastik tidak boleh dicampurkan karena tidak dapat membusuk.' },
@@ -209,9 +209,9 @@
     {
       id: 't29', jenis: 'fiksi', judul: 'Rahasia Pohon Mangga',
       isi: [
-        'Pohon mangga di halaman sekolah berbuah lebat. Pak Udin, penjaga sekolah, sudah berpesan agar tidak ada yang memanjat. Namun, Tegar dan Fikri diam-diam memanjat saat jam istirahat.',
-        'Dahan yang diinjak Tegar berderak lalu patah. Tegar jatuh ke rumput dan pergelangan tangannya terkilir. Fikri panik dan ingin lari, tetapi Tegar menahannya. "Kita harus jujur," kata Tegar sambil meringis.',
-        'Mereka menemui Pak Udin dan meminta maaf. Pak Udin membawa Tegar ke ruang UKS. Minggu berikutnya, Tegar dan Fikri membantu Pak Udin memetik mangga dengan galah, lalu membagikannya ke setiap kelas.'
+        'Pohon mangga di halaman sekolah berbuah lebat. Buahnya besar-besar dan mulai menguning. Pak Udin, penjaga sekolah, sudah berpesan agar tidak ada yang memanjat. Dahan pohon itu sudah tua dan rapuh. Namun, Tegar dan Fikri diam-diam memanjat saat jam istirahat. Mereka ingin memetik mangga paling besar di pucuk pohon. Mereka tertawa-tawa sambil berpegangan.',
+        'Dahan yang diinjak Tegar berderak lalu patah. Daun-daun berguguran ke tanah. Tegar jatuh ke rumput dan pergelangan tangannya terkilir. Ia menahan tangis. Fikri panik dan ingin lari, tetapi Tegar menahannya. "Kita harus jujur," kata Tegar sambil meringis. Fikri terdiam, lalu mengangguk pelan.',
+        'Mereka menemui Pak Udin dan meminta maaf. Mereka menceritakan semua kejadian tanpa menutupi apa pun. Pak Udin membawa Tegar ke ruang UKS. Ia membalut pergelangan tangan Tegar dengan hati-hati. Minggu berikutnya, Tegar dan Fikri membantu Pak Udin memetik mangga dengan galah, lalu membagikannya ke setiap kelas. Pak Udin berterima kasih atas kejujuran mereka. Semua murid senang menerima mangga yang manis itu.'
       ],
       soal: [
         { m: T, l: 1, q: 'Siapa yang terjatuh dari pohon mangga?', o: ['Tegar', 'Fikri', 'Pak Udin', 'Tegar dan Fikri'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Paragraf kedua: Tegar jatuh ke rumput.' },
@@ -224,9 +224,9 @@
     {
       id: 't30', jenis: 'informasi', judul: 'Rumah Panggung Suku Bajo',
       isi: [
-        'Suku Bajo dikenal sebagai pelaut ulung. Banyak di antara mereka tinggal di rumah panggung yang dibangun di atas laut dangkal, misalnya di Wakatobi, Sulawesi Tenggara. Tiang-tiang rumah ditancapkan ke dasar laut.',
-        'Rumah dibangun di atas laut agar dekat dengan tempat mencari ikan. Antarrumah dihubungkan dengan jembatan kayu. Untuk bepergian, warga memakai sampan kecil yang disebut <i>soppe</i>.',
-        'Anak-anak Suku Bajo sudah pandai berenang dan menyelam sejak kecil. Mereka belajar mengenali arah angin dan arus laut dari orang tua mereka.'
+        'Suku Bajo dikenal sebagai pelaut ulung. Mereka sudah hidup dekat laut sejak ratusan tahun lalu. Banyak di antara mereka tinggal di rumah panggung yang dibangun di atas laut dangkal, misalnya di Wakatobi, Sulawesi Tenggara. Kampung mereka tampak seperti desa terapung. Tiang-tiang rumah ditancapkan ke dasar laut. Tiang-tiang itu terbuat dari kayu yang kuat dan tahan air laut.',
+        'Rumah dibangun di atas laut agar dekat dengan tempat mencari ikan. Setiap pagi para nelayan bisa langsung berangkat melaut. Antarrumah dihubungkan dengan jembatan kayu. Warga saling berkunjung melalui jembatan itu. Untuk bepergian, warga memakai sampan kecil yang disebut <i>soppe</i>. <i>Soppe</i> didayung atau diberi mesin kecil. Anak-anak pun terbiasa mendayung sampan sendiri.',
+        'Anak-anak Suku Bajo sudah pandai berenang dan menyelam sejak kecil. Mereka bisa menahan napas cukup lama di dalam air. Mereka belajar mengenali arah angin dan arus laut dari orang tua mereka. Pengetahuan itu penting untuk keselamatan saat melaut. Kini rumah-rumah Suku Bajo juga menarik banyak wisatawan.'
       ],
       soal: [
         { m: T, l: 1, q: 'Apa nama sampan kecil yang dipakai Suku Bajo?', o: ['Soppe', 'Pinisi', 'Jukung', 'Perahu naga'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Paragraf kedua: sampan kecil yang disebut soppe.' },
@@ -241,9 +241,9 @@
     {
       id: 't31', sim: true, jenis: 'informasi', judul: 'Hutan Hujan Tropis',
       isi: [
-        'Hutan hujan tropis tumbuh di daerah yang panas dan sering hujan sepanjang tahun, termasuk di Kalimantan, Sumatra, dan Papua. Pohon-pohonnya tinggi dan rapat sehingga sinar matahari sulit mencapai tanah.',
-        'Hutan ini menjadi rumah bagi banyak sekali jenis hewan dan tumbuhan, seperti orangutan, burung rangkong, dan bunga rafflesia. Selain itu, hutan menyerap air hujan dan menyimpannya di dalam tanah sehingga mata air tetap mengalir saat kemarau.',
-        'Sayangnya, setiap tahun ribuan hektare hutan hilang karena pembakaran dan penebangan liar. Hilangnya hutan membuat hewan kehilangan rumah dan banjir lebih mudah terjadi. Menanam kembali pohon dan menggunakan kertas secukupnya adalah langkah kecil yang bisa kita lakukan.'
+        'Hutan hujan tropis tumbuh di daerah yang panas dan sering hujan sepanjang tahun, termasuk di Kalimantan, Sumatra, dan Papua. Suhu udaranya hangat dan lembap hampir setiap hari. Pohon-pohonnya tinggi dan rapat sehingga sinar matahari sulit mencapai tanah. Lantai hutan terasa gelap dan basah, bahkan pada siang hari.',
+        'Hutan ini menjadi rumah bagi banyak sekali jenis hewan dan tumbuhan, seperti orangutan, burung rangkong, dan bunga rafflesia. Bunga rafflesia termasuk bunga terbesar di dunia. Selain itu, hutan menyerap air hujan dan menyimpannya di dalam tanah sehingga mata air tetap mengalir saat kemarau. Akar pohon juga mengikat tanah agar tidak mudah longsor.',
+        'Sayangnya, setiap tahun ribuan hektare hutan hilang karena pembakaran dan penebangan liar. Lahan bekas hutan sering diubah menjadi kebun atau tambang. Hilangnya hutan membuat hewan kehilangan rumah dan banjir lebih mudah terjadi. Menanam kembali pohon dan menggunakan kertas secukupnya adalah langkah kecil yang bisa kita lakukan. Kertas dibuat dari kayu pohon, jadi menghemat kertas berarti ikut menjaga hutan.'
       ],
       soal: [
         { m: T, l: 1, q: 'Mengapa sinar matahari sulit mencapai tanah di hutan hujan tropis?', o: ['Karena pohonnya tinggi dan rapat', 'Karena selalu turun hujan', 'Karena tanahnya berwarna gelap', 'Karena banyak hewan di sana'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'luar-teks'], b: 'Paragraf pertama: pohon-pohonnya tinggi dan rapat sehingga sinar matahari sulit mencapai tanah.' },
@@ -257,45 +257,45 @@
     {
       id: 't32', sim: true, jenis: 'fiksi', judul: 'Biola Tua Ayah',
       isi: [
-        'Di sudut kamar Laras tersimpan biola tua milik almarhum ayahnya. Kayunya sudah kusam dan satu senarnya putus. Setiap kali melihatnya, Laras teringat suara biola yang dulu mengiringi tidurnya.',
-        'Laras ingin belajar bermain biola, tetapi ibu belum punya uang untuk memperbaikinya. Laras lalu menabung uang jajannya. Setiap pulang sekolah, ia juga membantu Bu Ningsih menjual kue di pasar. Empat bulan kemudian, tabungannya cukup untuk membeli senar baru.',
-        'Pak Wira, tukang reparasi alat musik, memeriksa biola itu dengan cermat. "Ini biola yang bagus. Ayahmu merawatnya dengan baik," katanya. Ia memperbaikinya tanpa meminta upah. "Upahnya cukup kau mainkan satu lagu untukku nanti," katanya sambil tersenyum.',
-        'Enam bulan kemudian, Laras berdiri di depan toko Pak Wira. Ia memainkan lagu yang dulu sering dimainkan ayahnya. Matanya berkaca-kaca, tetapi bibirnya tersenyum.'
+        'Di sudut kamar Laras tersimpan biola tua milik almarhum ayahnya. Kayunya sudah kusam dan satu senarnya putus. Debu tipis menempel di permukaannya. Setiap kali melihatnya, Laras teringat suara biola yang dulu mengiringi tidurnya.',
+        'Laras ingin belajar bermain biola, tetapi ibu belum punya uang untuk memperbaikinya. Laras lalu menabung uang jajannya. Ia memasukkan uang itu ke dalam kaleng bekas biskuit. Setiap pulang sekolah, ia juga membantu Bu Ningsih menjual kue di pasar. Empat bulan kemudian, tabungannya cukup untuk membeli senar baru. Ia membawa biola itu ke tempat reparasi di ujung pasar.',
+        'Pak Wira, tukang reparasi alat musik, memeriksa biola itu dengan cermat. Ia memutar pasak-pasaknya dan mengetuk badannya pelan-pelan. "Ini biola yang bagus. Ayahmu merawatnya dengan baik," katanya. Ia memperbaikinya tanpa meminta upah. "Upahnya cukup kau mainkan satu lagu untukku nanti," katanya sambil tersenyum.',
+        'Enam bulan kemudian, Laras berdiri di depan toko Pak Wira. Ia sudah berlatih setiap sore. Ia memainkan lagu yang dulu sering dimainkan ayahnya. Matanya berkaca-kaca, tetapi bibirnya tersenyum.'
       ],
       soal: [
-        { m: T, l: 1, q: 'Apa kerusakan biola tua milik ayah Laras?', o: ['Kayunya kusam dan satu senarnya putus', 'Badan biolanya patah', 'Biolanya hilang', 'Semua senarnya putus'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'detail-tertukar'], b: 'Paragraf pertama: kayunya sudah kusam dan satu senarnya putus.' },
+        { m: T, l: 2, t: 'bs', q: BS, p: [['Kayu biola itu sudah kusam.', true, 'detail-tertukar'], ['Semua senar biola itu putus.', false, 'detail-tertukar'], ['Debu tipis menempel di permukaan biola.', true, 'detail-tertukar'], ['Badan biola itu patah menjadi dua.', false, 'luar-teks']], b: 'Paragraf pertama: kayunya kusam, satu senarnya putus, dan debu tipis menempel. Tidak ada bagian yang patah.' },
         { m: T, l: 2, q: 'Berapa lama Laras menabung sampai uangnya cukup?', o: ['Empat bulan', 'Enam bulan', 'Satu tahun', 'Dua minggu'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'luar-teks'], b: 'Paragraf kedua: empat bulan kemudian tabungannya cukup. "Enam bulan" adalah waktu sampai Laras bermain di depan toko.' },
         { m: I, l: 2, q: 'Mengapa Laras sangat ingin memperbaiki biola itu?', o: ['Biola itu mengingatkannya pada ayahnya', 'Ia ingin menjual biola itu', 'Ia disuruh guru musiknya', 'Ia ingin ikut lomba di pasar'], k: 0, s: [null, 'simpulan-lompat', 'luar-teks', 'luar-teks'], b: 'Biola itu milik almarhum ayah dan mengingatkan Laras pada suara biola yang mengiringi tidurnya.' },
         { m: I, l: 3, q: 'Kalimat "Matanya berkaca-kaca, tetapi bibirnya tersenyum" menunjukkan perasaan Laras yang ...', o: ['haru karena rindu ayah sekaligus bahagia', 'marah kepada Pak Wira', 'sakit mata karena debu', 'takut salah memainkan lagu'], k: 0, s: [null, 'luar-teks', 'makna-harfiah', 'simpulan-lompat'], b: 'Laras sedih karena teringat ayahnya, tetapi bahagia karena berhasil memainkan lagu itu.' },
-        { m: E, l: 2, q: 'Watak Pak Wira dalam cerita adalah ...', o: ['murah hati', 'serakah', 'pemarah', 'pelupa'], k: 0, s: [null, 'watak-salah', 'watak-salah', 'watak-salah'], b: 'Pak Wira memperbaiki biola tanpa meminta upah.' },
+        { m: I, l: 2, t: 'pgk', q: 'Pilih <b>semua</b> perbuatan Pak Wira yang menunjukkan ia murah hati dan teliti.', o: ['Memeriksa biola dengan cermat', 'Memperbaiki biola tanpa meminta upah', 'Memuji cara ayah Laras merawat biola', 'Meminta bayaran yang mahal', 'Menolak memperbaiki biola tua'], k: [0, 1, 2], s: [null, null, null, 'watak-salah', 'luar-teks'], b: 'Pak Wira memeriksa dengan cermat, memuji biola, dan tidak meminta upah. Ia tidak meminta bayaran atau menolak.' },
         { m: E, l: 3, q: 'Pesan yang paling sesuai dengan cerita adalah ...', o: ['Usaha yang sungguh-sungguh dapat mewujudkan keinginan', 'Biola harus disimpan di sudut kamar', 'Tukang reparasi tidak boleh meminta upah', 'Berjualan kue di pasar itu melelahkan'], k: 0, s: [null, 'pesan-dangkal', 'simpulan-lompat', 'pesan-dangkal'], b: 'Laras menabung dan bekerja sampai ia bisa memperbaiki dan memainkan biola ayahnya.' }
       ]
     },
     {
       id: 't33', sim: true, jenis: 'informasi', judul: 'Tabel Gizi Bekal Sekolah',
       isi: [
-        'Ibu Guru meminta siswa membandingkan empat menu bekal. Data kandungan gizinya dalam satu porsi tampak pada tabel.',
+        'Ibu Guru meminta siswa membandingkan empat menu bekal. Bekal adalah makanan yang dibawa dari rumah ke sekolah. Data kandungan gizinya dalam satu porsi tampak pada tabel. Energi diukur dalam kilokalori atau kkal. Protein dan gula diukur dalam gram.',
         tabel(['Menu', 'Energi (kkal)', 'Protein (g)', 'Gula (g)'], [['Nasi, telur, dan sayur bayam', '450', '18', '3'], ['Roti isi selai cokelat', '380', '7', '22'], ['Nasi goreng dan kerupuk', '520', '11', '5'], ['Mi instan dan sosis', '490', '10', '4']]),
-        'Anak usia sekolah membutuhkan protein untuk pertumbuhan. Gula sebaiknya tidak dikonsumsi berlebihan karena dapat merusak gigi. Menu yang baik mengandung cukup protein dan sedikit gula.'
+        'Anak usia sekolah membutuhkan protein untuk pertumbuhan. Protein banyak terdapat pada telur, ikan, daging, tahu, dan tempe. Gula sebaiknya tidak dikonsumsi berlebihan karena dapat merusak gigi. Menu yang baik mengandung cukup protein dan sedikit gula. Bekal yang sehat juga dapat dilengkapi buah dan air putih.'
       ],
       soal: [
         { m: T, l: 1, q: 'Menu mana yang mengandung gula paling banyak?', o: ['Roti isi selai cokelat', 'Nasi, telur, dan sayur bayam', 'Nasi goreng dan kerupuk', 'Mi instan dan sosis'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Roti isi selai cokelat mengandung 22 gram gula, paling banyak.' },
-        { m: T, l: 2, q: 'Berapa kandungan energi nasi goreng dan kerupuk?', o: ['520 kkal', '490 kkal', '450 kkal', '11 kkal'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Baris ketiga tabel: nasi goreng dan kerupuk 520 kkal.' },
+        { m: T, l: 2, t: 'bs', q: BS, p: [['Nasi goreng dan kerupuk mengandung 520 kkal.', true, 'detail-tertukar'], ['Nasi, telur, dan sayur bayam mengandung protein paling banyak.', true, 'detail-tertukar'], ['Mi instan dan sosis mengandung 10 gram protein.', true, 'detail-tertukar'], ['Roti isi selai cokelat mengandung energi paling besar.', false, 'detail-tertukar']], b: 'Baca tabel per baris. Energi terbesar adalah nasi goreng dan kerupuk (520 kkal), bukan roti isi selai cokelat (380 kkal).' },
         { m: I, l: 2, q: 'Menu yang paling sesuai dengan saran pada paragraf terakhir adalah ...', o: ['Nasi, telur, dan sayur bayam', 'Roti isi selai cokelat', 'Nasi goreng dan kerupuk', 'Mi instan dan sosis'], k: 0, s: [null, 'simpulan-lompat', 'simpulan-lompat', 'simpulan-lompat'], b: 'Nasi, telur, dan sayur punya protein paling banyak (18 g) dan gula paling sedikit (3 g).' },
         { m: I, l: 3, q: 'Mengapa menu dengan energi paling besar belum tentu menu terbaik?', o: ['Karena yang dinilai juga kandungan protein dan gula', 'Karena energi berbahaya bagi anak', 'Karena tabel itu salah', 'Karena nasi goreng mahal'], k: 0, s: [null, 'simpulan-lompat', 'luar-teks', 'luar-teks'], b: 'Menurut teks, menu baik mengandung cukup protein dan sedikit gula. Energi bukan satu-satunya ukuran.' },
         { m: E, l: 3, t: 'bs', q: BS, p: [['Roti isi selai cokelat memiliki protein paling sedikit.', true, 'detail-tertukar'], ['Mi instan dan sosis mengandung gula lebih banyak daripada nasi goreng.', false, 'detail-tertukar'], ['Semua menu mengandung lebih dari 400 kkal.', false, 'detail-tertukar'], ['Gula berlebihan dapat merusak gigi.', true, 'detail-tertukar']], b: 'Mi instan 4 g gula, nasi goreng 5 g. Roti hanya 380 kkal, jadi tidak semua menu di atas 400 kkal.' },
-        { m: E, l: 2, q: 'Kalimat berikut yang merupakan <b>fakta</b> berdasarkan tabel adalah ...', o: ['Nasi goreng dan kerupuk mengandung 11 gram protein.', 'Roti selai cokelat adalah bekal paling lezat.', 'Semua anak pasti suka mi instan.', 'Sayur bayam rasanya kurang enak.'], k: 0, s: [null, 'fakta-opini', 'fakta-opini', 'fakta-opini'], b: 'Angka protein dapat dibuktikan dari tabel. Pilihan lain adalah pendapat.' }
+        { m: E, l: 2, t: 'bs', q: 'Tentukan apakah setiap kalimat berikut merupakan <b>fakta</b> (Benar) atau <b>bukan fakta</b> (Salah) berdasarkan tabel.', p: [['Nasi goreng dan kerupuk mengandung 11 gram protein.', true, 'fakta-opini'], ['Roti selai cokelat adalah bekal paling lezat.', false, 'fakta-opini'], ['Mi instan dan sosis mengandung 4 gram gula.', true, 'fakta-opini'], ['Semua anak pasti suka mi instan.', false, 'fakta-opini']], b: 'Fakta dapat dicek di tabel. Kata seperti paling lezat dan pasti suka adalah pendapat.' }
       ]
     },
     {
       id: 't34', sim: true, jenis: 'fiksi', judul: 'Rapat Kelas yang Ribut',
       isi: [
-        'Kelas 6A harus memilih tema pentas seni akhir tahun. Rapat dipimpin Sinta, ketua kelas. Baru lima menit, suasana sudah ribut. Galang ingin drama, Mira ingin tari, dan Yoga berteriak ingin band.',
-        'Sinta mengetuk meja tiga kali. "Kalau semua bicara bersamaan, tidak ada yang terdengar," katanya. Ia meminta setiap usulan dijelaskan paling lama satu menit, lalu dipilih dengan mengangkat tangan.',
-        'Ternyata drama menang tipis. Yoga cemberut. Sinta lalu mengusulkan drama yang diiringi musik band, dengan tarian di bagian pembuka. Yoga dan Mira saling pandang, lalu tersenyum. Galang langsung mencatat siapa saja yang akan menjadi pemain.'
+        'Kelas 6A harus memilih tema pentas seni akhir tahun. Pentas itu akan ditonton oleh semua orang tua murid. Rapat dipimpin Sinta, ketua kelas. Baru lima menit, suasana sudah ribut. Semua orang ingin usulannya dipilih. Galang ingin drama, Mira ingin tari, dan Yoga berteriak ingin band.',
+        'Sinta mengetuk meja tiga kali. Kelas pun perlahan menjadi tenang. "Kalau semua bicara bersamaan, tidak ada yang terdengar," katanya. Ia meminta setiap usulan dijelaskan paling lama satu menit, lalu dipilih dengan mengangkat tangan. Galang mendapat giliran pertama. Ia bercerita tentang drama yang lucu. Mira dan Yoga lalu menjelaskan usulan mereka dengan bergantian.',
+        'Ternyata drama menang tipis. Drama mendapat tiga belas suara, band dua belas suara, dan tari sepuluh suara. Yoga cemberut. Ia merasa usulannya tidak dihargai. Sinta lalu mengusulkan drama yang diiringi musik band, dengan tarian di bagian pembuka. Yoga dan Mira saling pandang, lalu tersenyum. Galang langsung mencatat siapa saja yang akan menjadi pemain. Rapat ditutup dengan tepuk tangan meriah.'
       ],
       soal: [
-        { m: T, l: 1, q: 'Tema apa yang diusulkan Mira?', o: ['Tari', 'Drama', 'Band', 'Paduan suara'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'luar-teks'], b: 'Paragraf pertama: Mira ingin tari.' },
+        { m: T, l: 1, t: 'bs', q: BS, p: [['Mira mengusulkan tari.', true, 'detail-tertukar'], ['Galang mengusulkan band.', false, 'detail-tertukar'], ['Drama mendapat suara terbanyak.', true, 'detail-tertukar'], ['Rapat dipimpin oleh Galang.', false, 'detail-tertukar']], b: 'Galang ingin drama, Mira ingin tari, Yoga ingin band. Rapat dipimpin Sinta, dan drama menang tipis.' },
         { m: T, l: 2, q: 'Bagaimana cara rapat memilih tema?', o: ['Dengan mengangkat tangan', 'Dengan undian', 'Dengan ditentukan oleh guru', 'Dengan lomba antarusulan'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Sinta meminta usulan dipilih dengan mengangkat tangan.' },
         { m: I, l: 2, q: 'Mengapa Sinta mengetuk meja tiga kali?', o: ['Untuk menenangkan rapat yang ribut', 'Karena ia marah kepada Yoga', 'Karena rapat sudah selesai', 'Untuk memulai lagu band'], k: 0, s: [null, 'simpulan-lompat', 'luar-teks', 'makna-harfiah'], b: 'Rapat sedang ribut. Sinta mengetuk meja agar semua tenang dan mendengar.' },
         { m: I, l: 3, q: 'Mengapa Yoga dan Mira akhirnya tersenyum?', o: ['Karena usulan mereka tetap mendapat tempat dalam pentas', 'Karena usulan mereka menang', 'Karena rapat dibatalkan', 'Karena Galang tidak ikut pentas'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'luar-teks'], b: 'Sinta menggabungkan drama dengan musik band (usulan Yoga) dan tarian (usulan Mira).' },
@@ -306,12 +306,12 @@
     {
       id: 't35', sim: true, jenis: 'informasi', judul: 'Siaga Banjir di Rumah',
       isi: [
-        'Banjir sering terjadi saat musim hujan, terutama di daerah dataran rendah dan dekat sungai. Banjir dapat merusak rumah, menyebarkan penyakit, dan membahayakan nyawa. Karena itu, setiap keluarga perlu bersiap sebelum banjir datang.',
-        'Sebelum banjir, simpan dokumen penting dalam kantong plastik kedap air dan siapkan tas siaga berisi senter, obat-obatan, makanan kering, dan air minum. Pastikan pula seluruh anggota keluarga mengetahui jalur menuju tempat pengungsian.',
-        'Saat banjir, matikan aliran listrik dari meteran dan segera pindah ke tempat yang lebih tinggi. Jangan berjalan atau bermain di arus air karena arus yang tampak tenang pun bisa menyeret tubuh. Setelah banjir surut, bersihkan rumah dengan sabun dan minum hanya air yang sudah dimasak.'
+        'Banjir sering terjadi saat musim hujan, terutama di daerah dataran rendah dan dekat sungai. Hujan deras yang turun berjam-jam membuat sungai meluap. Banjir dapat merusak rumah, menyebarkan penyakit, dan membahayakan nyawa. Karena itu, setiap keluarga perlu bersiap sebelum banjir datang. Persiapan yang baik membuat keluarga lebih tenang.',
+        'Sebelum banjir, simpan dokumen penting dalam kantong plastik kedap air dan siapkan tas siaga berisi senter, obat-obatan, makanan kering, dan air minum. Pastikan pula seluruh anggota keluarga mengetahui jalur menuju tempat pengungsian. Simpan juga nomor telepon penting, seperti nomor ketua RT dan petugas bencana.',
+        'Saat banjir, matikan aliran listrik dari meteran dan segera pindah ke tempat yang lebih tinggi. Listrik yang terkena air dapat menyetrum tubuh. Jangan berjalan atau bermain di arus air karena arus yang tampak tenang pun bisa menyeret tubuh. Setelah banjir surut, bersihkan rumah dengan sabun dan minum hanya air yang sudah dimasak. Air banjir membawa banyak kuman dari selokan dan sampah.'
       ],
       soal: [
-        { m: T, l: 1, q: 'Apa yang harus dilakukan terhadap listrik saat banjir?', o: ['Mematikan aliran listrik dari meteran', 'Menyalakan semua lampu', 'Mencabut lampu satu per satu', 'Menyiram meteran dengan air'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Paragraf ketiga: matikan aliran listrik dari meteran.' },
+        { m: T, l: 2, t: 'pgk', q: 'Pilih <b>semua</b> tindakan yang tepat saat banjir terjadi menurut teks.', o: ['Mematikan aliran listrik dari meteran', 'Pindah ke tempat yang lebih tinggi', 'Bermain di arus air yang tampak tenang', 'Tidak berjalan di arus air', 'Menyalakan semua lampu'], k: [0, 1, 3], s: [null, null, 'detail-tertukar', null, 'luar-teks'], b: 'Paragraf ketiga: matikan listrik, pindah ke tempat lebih tinggi, dan jangan berjalan atau bermain di arus air.' },
         { m: T, l: 2, t: 'pgk', q: 'Pilih <b>semua</b> isi tas siaga yang disebut dalam teks.', o: ['Senter', 'Obat-obatan', 'Makanan kering', 'Mainan', 'Bantal'], k: [0, 1, 2], s: [null, null, null, 'luar-teks', 'luar-teks'], b: 'Tas siaga berisi senter, obat-obatan, makanan kering, dan air minum.' },
         { m: I, l: 2, q: 'Ide pokok paragraf kedua adalah ...', o: ['Persiapan yang dilakukan sebelum banjir', 'Cara membersihkan rumah setelah banjir', 'Penyebab terjadinya banjir', 'Daerah yang sering banjir'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'detail-tertukar'], b: 'Paragraf kedua berisi persiapan sebelum banjir: dokumen, tas siaga, dan jalur pengungsian.' },
         { m: I, l: 3, q: 'Mengapa kita dilarang bermain di arus air banjir walaupun tampak tenang?', o: ['Arus itu tetap bisa menyeret tubuh', 'Air banjir terlalu dingin', 'Kita bisa kehilangan tas siaga', 'Air banjir berwarna cokelat'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'makna-harfiah'], b: 'Teks menyebut arus yang tampak tenang pun bisa menyeret tubuh.' },
@@ -322,13 +322,13 @@
     {
       id: 't36', sim: true, jenis: 'fiksi', judul: 'Robot Kardus Adit',
       isi: [
-        'Sekolah mengadakan lomba membuat karya dari barang bekas. Adit bertekad membuat robot yang bisa menggerakkan tangan. Ia mengumpulkan kardus, tutup botol, sedotan, dan benang.',
-        'Percobaan pertama gagal karena tangan robot terlalu berat dan jatuh. Percobaan kedua, benangnya putus. Adit hampir menyerah ketika kakaknya, Bang Raka, melihat gambarnya. "Coba pakai sedotan sebagai pipa, lalu masukkan benang ke dalamnya. Gerakannya akan lebih ringan," saran Bang Raka.',
-        'Adit mencoba lagi sampai larut malam. Kali ini, ketika benang ditarik, tangan robot terangkat pelan. Adit bersorak. Di hari lomba, robotnya tidak menjadi juara pertama, tetapi para juri memuji idenya. Adit pulang dengan sertifikat "Karya Paling Kreatif" dan tekad untuk membuat robot yang lebih baik.'
+        'Sekolah mengadakan lomba membuat karya dari barang bekas. Pemenangnya akan mendapat piala dan hadiah buku. Adit bertekad membuat robot yang bisa menggerakkan tangan. Ia mengumpulkan kardus, tutup botol, sedotan, dan benang. Ia menggambar rancangan robotnya di buku tulis.',
+        'Percobaan pertama gagal karena tangan robot terlalu berat dan jatuh. Percobaan kedua, benangnya putus. Adit duduk lesu di lantai kamarnya. Adit hampir menyerah ketika kakaknya, Bang Raka, melihat gambarnya. "Coba pakai sedotan sebagai pipa, lalu masukkan benang ke dalamnya. Gerakannya akan lebih ringan," saran Bang Raka. Adit mengangguk dan segera mencari sedotan.',
+        'Adit mencoba lagi sampai larut malam. Ia memotong sedotan dengan hati-hati. Kali ini, ketika benang ditarik, tangan robot terangkat pelan. Adit bersorak. Ibu datang dan ikut bertepuk tangan. Di hari lomba, robotnya tidak menjadi juara pertama, tetapi para juri memuji idenya. Mereka kagum karena robot itu dibuat dari barang bekas. Adit pulang dengan sertifikat "Karya Paling Kreatif" dan tekad untuk membuat robot yang lebih baik.'
       ],
       soal: [
         { m: T, l: 1, q: 'Mengapa percobaan pertama Adit gagal?', o: ['Tangan robot terlalu berat dan jatuh', 'Benangnya putus', 'Kardusnya basah', 'Ia kehabisan sedotan'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'luar-teks'], b: 'Paragraf kedua: percobaan pertama gagal karena tangan robot terlalu berat. Benang putus terjadi pada percobaan kedua.' },
-        { m: T, l: 2, q: 'Apa saran Bang Raka kepada Adit?', o: ['Memakai sedotan sebagai pipa untuk benang', 'Membeli robot mainan', 'Mengganti kardus dengan kayu', 'Berhenti ikut lomba'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Bang Raka menyarankan sedotan sebagai pipa, lalu benang dimasukkan ke dalamnya.' },
+        { m: T, l: 2, t: 'pgk', q: 'Pilih <b>semua</b> usaha Adit untuk membuat robotnya.', o: ['Mengumpulkan kardus, tutup botol, sedotan, dan benang', 'Menggambar rancangan robot di buku tulis', 'Mencoba lagi sampai larut malam', 'Membeli robot di toko mainan', 'Meminta Bang Raka membuatkan robot'], k: [0, 1, 2], s: [null, null, null, 'luar-teks', 'detail-tertukar'], b: 'Adit mengumpulkan barang bekas, menggambar rancangan, dan mencoba sampai larut malam. Bang Raka hanya memberi saran.' },
         { m: I, l: 2, q: 'Kata <b>bertekad</b> pada paragraf pertama paling dekat maknanya dengan ...', o: ['berkemauan kuat', 'bercanda', 'ragu-ragu', 'terpaksa'], k: 0, s: [null, 'makna-harfiah', 'makna-harfiah', 'makna-harfiah'], b: 'Bertekad berarti mempunyai kemauan yang kuat.' },
         { m: I, l: 3, q: 'Mengapa Adit tetap senang walaupun tidak juara pertama?', o: ['Idenya dihargai dan ia mendapat sertifikat karya paling kreatif', 'Ia tidak peduli pada lomba', 'Ia mendapat hadiah uang paling besar', 'Robotnya dibeli juri'], k: 0, s: [null, 'simpulan-lompat', 'luar-teks', 'luar-teks'], b: 'Juri memuji ide Adit dan ia mendapat sertifikat "Karya Paling Kreatif".' },
         { m: E, l: 2, q: 'Watak Adit yang paling tampak adalah ...', o: ['pantang menyerah', 'sombong', 'pemalas', 'penakut'], k: 0, s: [null, 'watak-salah', 'watak-salah', 'watak-salah'], b: 'Adit terus mencoba walaupun gagal dua kali.' },
@@ -338,13 +338,13 @@
     {
       id: 't37', sim: true, jenis: 'informasi', judul: 'Kalender Tanam Padi Desa Sukamulya',
       isi: [
-        'Kelompok tani Desa Sukamulya menanam padi dua kali setahun. Mereka mengikuti kalender tanam agar sawah mendapat cukup air dan hama tidak menyerang bersamaan.',
+        'Kelompok tani Desa Sukamulya menanam padi dua kali setahun. Sawah mereka mendapat air dari sungai di dekat desa. Mereka mengikuti kalender tanam agar sawah mendapat cukup air dan hama tidak menyerang bersamaan. Kalender itu ditempel di balai desa agar mudah dilihat.',
         tabel(['Kegiatan', 'Musim tanam I', 'Musim tanam II'], [['Menyemai benih', 'November', 'April'], ['Menanam bibit', 'Desember', 'Mei'], ['Memupuk', 'Januari', 'Juni'], ['Panen', 'Maret', 'Agustus']]),
-        'Pada bulan September dan Oktober sawah diistirahatkan. Petani menanam kacang hijau agar tanah kembali subur dan siklus hama terputus.'
+        'Pada bulan September dan Oktober sawah diistirahatkan. Air di sawah dibiarkan surut. Petani menanam kacang hijau agar tanah kembali subur dan siklus hama terputus. Kacang hijau dipanen sebelum musim tanam berikutnya dimulai. Hasilnya dapat dijual ke pasar.'
       ],
       soal: [
         { m: T, l: 1, q: 'Pada bulan apa petani memanen padi musim tanam I?', o: ['Maret', 'Agustus', 'Januari', 'Desember'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Tabel baris "Panen", kolom musim tanam I: Maret.' },
-        { m: T, l: 2, q: 'Kegiatan apa yang dilakukan pada bulan Mei?', o: ['Menanam bibit', 'Menyemai benih', 'Memupuk', 'Panen'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Bulan Mei ada di baris "Menanam bibit", musim tanam II.' },
+        { m: T, l: 2, t: 'bs', q: BS, p: [['Pada bulan Mei petani menanam bibit.', true, 'detail-tertukar'], ['Benih musim tanam II disemai pada bulan November.', false, 'detail-tertukar'], ['Panen musim tanam II dilakukan pada bulan Agustus.', true, 'detail-tertukar'], ['Petani memupuk padi pada bulan Maret.', false, 'detail-tertukar']], b: 'Baca kolom yang tepat. Benih musim tanam II disemai pada bulan April. Bulan Maret adalah waktu panen musim tanam I.' },
         { m: I, l: 2, q: 'Berapa bulan jarak antara menyemai benih dan panen pada musim tanam II?', o: ['Empat bulan', 'Dua bulan', 'Lima bulan', 'Enam bulan'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Menyemai April, panen Agustus. Dari April ke Agustus ada empat bulan.' },
         { m: I, l: 3, q: 'Mengapa petani menanam kacang hijau pada bulan September dan Oktober?', o: ['Agar tanah kembali subur dan hama tidak terus berkembang', 'Karena kacang hijau lebih mahal daripada padi', 'Karena sawah kekurangan air sepanjang tahun', 'Agar bisa panen padi tiga kali'], k: 0, s: [null, 'luar-teks', 'simpulan-lompat', 'simpulan-lompat'], b: 'Paragraf terakhir: agar tanah kembali subur dan siklus hama terputus.' },
         { m: E, l: 3, t: 'bs', q: BS, p: [['Petani Sukamulya menanam padi dua kali setahun.', true, 'detail-tertukar'], ['Pemupukan musim tanam I dilakukan pada bulan Juni.', false, 'detail-tertukar'], ['Pada bulan Oktober sawah tidak ditanami padi.', true, 'detail-tertukar'], ['Kalender tanam dibuat oleh pemerintah pusat.', false, 'luar-teks']], b: 'Pemupukan musim I pada bulan Januari. Teks tidak menyebut siapa pembuat kalender.' },
@@ -354,12 +354,12 @@
     {
       id: 't38', sim: true, jenis: 'fiksi', judul: 'Burung Gagak yang Ingin Berbulu Merak',
       isi: [
-        'Seekor gagak iri melihat burung-burung merak yang bulunya berwarna-warni. Ia mengumpulkan bulu merak yang rontok, lalu menyelipkannya di antara bulu hitamnya. "Sekarang aku secantik mereka," katanya bangga.',
-        'Gagak meninggalkan teman-temannya dan bergabung dengan kawanan merak. Namun, para merak segera tahu bahwa ia bukan merak. Mereka mencabuti bulu pinjaman itu dan mengusirnya.',
-        'Dengan malu, gagak kembali ke kawanan gagak. Ternyata teman-temannya juga menolaknya. "Kau sendiri yang merasa terlalu baik untuk kami," kata seekor gagak tua. Sejak itu, gagak belajar menerima dirinya apa adanya.'
+        'Seekor gagak iri melihat burung-burung merak yang bulunya berwarna-warni. Bulu merak berkilau hijau dan biru saat terkena cahaya. Gagak ingin sekali memiliki bulu seindah itu. Ia mengumpulkan bulu merak yang rontok, lalu menyelipkannya di antara bulu hitamnya. Ia berjalan mondar-mandir di depan genangan air untuk melihat bayangannya. "Sekarang aku secantik mereka," katanya bangga. Ia tidak mau lagi bermain dengan sesama gagak.',
+        'Gagak meninggalkan teman-temannya dan bergabung dengan kawanan merak. Ia berjalan dengan dada membusung. Ia mengangkat kepalanya tinggi-tinggi. Namun, para merak segera tahu bahwa ia bukan merak. Suaranya serak dan bulunya tidak cocok. Mereka mencabuti bulu pinjaman itu dan mengusirnya. Gagak terbang menjauh dengan sedih.',
+        'Dengan malu, gagak kembali ke kawanan gagak. Bulunya berantakan dan sebagian sudah rontok. Ternyata teman-temannya juga menolaknya. "Kau sendiri yang merasa terlalu baik untuk kami," kata seekor gagak tua. Gagak menunduk dan meminta maaf. Sejak itu, gagak belajar menerima dirinya apa adanya. Ia bertekad tidak memakai bulu pinjaman lagi.'
       ],
       soal: [
-        { m: T, l: 1, q: 'Apa yang dilakukan gagak agar terlihat seperti merak?', o: ['Menyelipkan bulu merak di antara bulunya', 'Mewarnai bulunya dengan cat', 'Mencabuti bulu hitamnya', 'Meminta bulu kepada merak'], k: 0, s: [null, 'luar-teks', 'detail-tertukar', 'luar-teks'], b: 'Gagak mengumpulkan bulu merak yang rontok lalu menyelipkannya di antara bulunya.' },
+        { m: T, l: 1, t: 'bs', q: BS, p: [['Gagak menyelipkan bulu merak di antara bulunya.', true, 'detail-tertukar'], ['Gagak mewarnai bulunya dengan cat.', false, 'luar-teks'], ['Para merak tahu bahwa ia bukan merak.', true, 'detail-tertukar'], ['Gagak tua menyambutnya dengan gembira.', false, 'detail-tertukar']], b: 'Gagak memakai bulu merak yang rontok. Para merak mengusirnya, dan kawanan gagak juga menolaknya.' },
         { m: I, l: 2, q: 'Mengapa kawanan gagak juga menolak gagak itu?', o: ['Karena gagak itu sebelumnya meninggalkan mereka dengan sombong', 'Karena bulunya masih berwarna-warni', 'Karena gagak itu tersesat', 'Karena kawanan gagak takut kepada merak'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'luar-teks'], b: 'Gagak tua berkata, "Kau sendiri yang merasa terlalu baik untuk kami."' },
         { m: I, l: 3, q: 'Kata <b>bulu pinjaman</b> pada paragraf kedua bermakna ...', o: ['bulu merak yang bukan milik gagak', 'bulu yang dibeli di pasar', 'bulu yang akan dikembalikan besok', 'bulu gagak yang dicat'], k: 0, s: [null, 'makna-harfiah', 'makna-harfiah', 'luar-teks'], b: 'Bulu itu bukan milik gagak, melainkan bulu merak yang ia pakai.' },
         { m: E, l: 2, q: 'Watak gagak di awal cerita adalah ...', o: ['iri dan sombong', 'rendah hati', 'penolong', 'pemberani'], k: 0, s: [null, 'watak-salah', 'watak-salah', 'watak-salah'], b: 'Gagak iri pada merak lalu meninggalkan temannya karena merasa lebih cantik.' },
@@ -370,12 +370,12 @@
     {
       id: 't39', sim: true, jenis: 'informasi', judul: 'Mengapa Kita Perlu Tidur Cukup?',
       isi: [
-        'Tidur bukan sekadar beristirahat. Saat tidur, otak menyimpan hal-hal yang kita pelajari pada siang hari menjadi ingatan. Tubuh juga memperbaiki sel-sel yang rusak dan menghasilkan hormon pertumbuhan.',
-        'Anak usia 6 sampai 12 tahun membutuhkan tidur sekitar 9 sampai 12 jam setiap malam. Anak yang kurang tidur biasanya sulit berkonsentrasi, mudah marah, dan lebih sering sakit.',
-        'Salah satu penyebab anak kurang tidur adalah bermain gawai sebelum tidur. Cahaya dari layar membuat otak mengira hari masih siang sehingga rasa kantuk datang terlambat. Karena itu, sebaiknya gawai dimatikan satu jam sebelum tidur.'
+        'Tidur bukan sekadar beristirahat. Saat tidur, tubuh dan otak tetap bekerja dengan cara yang berbeda. Saat tidur, otak menyimpan hal-hal yang kita pelajari pada siang hari menjadi ingatan. Tubuh juga memperbaiki sel-sel yang rusak dan menghasilkan hormon pertumbuhan. Hormon itu membantu anak tumbuh dengan baik.',
+        'Anak usia 6 sampai 12 tahun membutuhkan tidur sekitar 9 sampai 12 jam setiap malam. Orang dewasa membutuhkan waktu tidur yang lebih sedikit. Bayi membutuhkan waktu tidur paling lama. Anak yang kurang tidur biasanya sulit berkonsentrasi, mudah marah, dan lebih sering sakit. Hal itu dapat mengganggu kegiatan belajar di sekolah.',
+        'Salah satu penyebab anak kurang tidur adalah bermain gawai sebelum tidur. Gawai adalah alat seperti telepon genggam dan tablet. Cahaya dari layar membuat otak mengira hari masih siang sehingga rasa kantuk datang terlambat. Akibatnya, anak tidur lebih larut malam. Karena itu, sebaiknya gawai dimatikan satu jam sebelum tidur. Kamar yang gelap dan tenang juga membantu kita cepat terlelap.'
       ],
       soal: [
-        { m: T, l: 1, q: 'Berapa lama anak usia 6 sampai 12 tahun sebaiknya tidur setiap malam?', o: ['Sekitar 9 sampai 12 jam', 'Sekitar 6 jam', 'Sekitar 4 sampai 5 jam', 'Lebih dari 15 jam'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Paragraf kedua: sekitar 9 sampai 12 jam setiap malam.' },
+        { m: T, l: 2, t: 'bs', q: BS, p: [['Anak usia 6 sampai 12 tahun membutuhkan tidur sekitar 9 sampai 12 jam.', true, 'detail-tertukar'], ['Saat tidur, otak berhenti bekerja.', false, 'detail-tertukar'], ['Cahaya layar membuat rasa kantuk datang lebih cepat.', false, 'detail-tertukar'], ['Kamar yang gelap dan tenang membantu kita cepat terlelap.', true, 'detail-tertukar']], b: 'Saat tidur, otak tetap bekerja dan menyimpan ingatan. Cahaya layar justru membuat kantuk datang terlambat.' },
         { m: T, l: 2, t: 'pgk', q: 'Pilih <b>semua</b> akibat kurang tidur yang disebut dalam teks.', o: ['Sulit berkonsentrasi', 'Mudah marah', 'Lebih sering sakit', 'Tubuh menjadi lebih tinggi', 'Nafsu makan hilang'], k: [0, 1, 2], s: [null, null, null, 'luar-teks', 'luar-teks'], b: 'Teks menyebut sulit berkonsentrasi, mudah marah, dan lebih sering sakit.' },
         { m: I, l: 2, q: 'Mengapa tidur cukup membantu kita belajar?', o: ['Karena saat tidur otak menyimpan pelajaran menjadi ingatan', 'Karena saat tidur kita bermimpi tentang pelajaran', 'Karena tidur membuat kita tidak perlu belajar', 'Karena tidur membuat mata lebih terang'], k: 0, s: [null, 'luar-teks', 'simpulan-lompat', 'luar-teks'], b: 'Paragraf pertama: saat tidur, otak menyimpan hal yang dipelajari menjadi ingatan.' },
         { m: I, l: 3, q: 'Fira bermain gawai sampai pukul 22.00, lalu sulit tidur. Penyebabnya menurut teks adalah ...', o: ['Cahaya layar membuat rasa kantuk datang terlambat', 'Fira terlalu banyak makan', 'Kamar Fira terlalu dingin', 'Fira sudah tidur siang 9 jam'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Paragraf ketiga: cahaya layar membuat otak mengira masih siang sehingga kantuk datang terlambat.' },
@@ -386,17 +386,65 @@
     {
       id: 't40', sim: true, jenis: 'fiksi', judul: 'Jembatan Bambu',
       isi: [
-        'Jembatan bambu di Desa Air Jernih hanyut terbawa banjir. Anak-anak dari seberang sungai terpaksa memutar sejauh tujuh kilometer untuk sampai ke sekolah. Banyak yang datang terlambat dan kelelahan.',
-        'Pak Kades mengumpulkan warga. Ada yang mengusulkan menunggu bantuan dari kota, tetapi itu bisa memakan waktu berbulan-bulan. Mbah Darmo, sesepuh desa, berdiri. "Dulu jembatan itu kita bangun bersama. Kita pun bisa membangunnya lagi," katanya.',
-        'Keesokan harinya, para bapak menebang bambu di kebun desa, para ibu menyiapkan makanan, dan anak-anak membawakan tali ijuk. Dalam lima hari, jembatan baru berdiri lebih kokoh. Pada pagi pertama, anak-anak menyeberang sambil bernyanyi.'
+        'Jembatan bambu di Desa Air Jernih hanyut terbawa banjir. Sungai meluap setelah hujan turun tiga hari tiga malam. Anak-anak dari seberang sungai terpaksa memutar sejauh tujuh kilometer untuk sampai ke sekolah. Jalan memutar itu melewati hutan dan kebun karet. Banyak yang datang terlambat dan kelelahan. Sebagian anak bahkan tidak masuk sekolah.',
+        'Pak Kades mengumpulkan warga. Mereka berkumpul di balai desa setelah salat Isya. Ada yang mengusulkan menunggu bantuan dari kota, tetapi itu bisa memakan waktu berbulan-bulan. Anak-anak tidak bisa menunggu selama itu. Mbah Darmo, sesepuh desa, berdiri. "Dulu jembatan itu kita bangun bersama. Kita pun bisa membangunnya lagi," katanya. Warga mengangguk setuju. Semangat mereka bangkit kembali.',
+        'Keesokan harinya, para bapak menebang bambu di kebun desa, para ibu menyiapkan makanan, dan anak-anak membawakan tali ijuk. Mereka bekerja dari pagi sampai sore. Dalam lima hari, jembatan baru berdiri lebih kokoh. Tiang-tiangnya dibuat dari bambu tua yang kuat. Pada pagi pertama, anak-anak menyeberang sambil bernyanyi. Mbah Darmo tersenyum melihat mereka.'
       ],
       soal: [
         { m: T, l: 1, q: 'Berapa jauh anak-anak harus memutar setelah jembatan hanyut?', o: ['Tujuh kilometer', 'Lima kilometer', 'Satu kilometer', 'Tujuh meter'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'detail-tertukar'], b: 'Paragraf pertama: memutar sejauh tujuh kilometer.' },
-        { m: T, l: 2, q: 'Apa yang dibawa anak-anak untuk membantu membangun jembatan?', o: ['Tali ijuk', 'Bambu', 'Makanan', 'Paku besi'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'luar-teks'], b: 'Paragraf ketiga: anak-anak membawakan tali ijuk.' },
+        { m: T, l: 2, t: 'pgk', q: 'Pilih <b>semua</b> kegiatan warga saat membangun jembatan baru.', o: ['Para bapak menebang bambu', 'Para ibu menyiapkan makanan', 'Anak-anak membawakan tali ijuk', 'Warga membeli besi di kota', 'Warga menunggu bantuan dari kota'], k: [0, 1, 2], s: [null, null, null, 'luar-teks', 'detail-tertukar'], b: 'Paragraf ketiga: bapak menebang bambu, ibu menyiapkan makanan, dan anak-anak membawa tali ijuk.' },
         { m: I, l: 2, q: 'Mengapa warga tidak menunggu bantuan dari kota?', o: ['Karena bantuan bisa datang berbulan-bulan kemudian', 'Karena kota menolak membantu', 'Karena warga tidak suka orang kota', 'Karena jembatan tidak penting'], k: 0, s: [null, 'simpulan-lompat', 'luar-teks', 'luar-teks'], b: 'Menunggu bantuan dari kota bisa memakan waktu berbulan-bulan, sementara anak-anak terus kesulitan.' },
         { m: I, l: 3, q: 'Kalimat "anak-anak menyeberang sambil bernyanyi" menunjukkan perasaan ...', o: ['gembira karena perjalanan ke sekolah kembali mudah', 'takut karena jembatan bergoyang', 'lelah setelah memutar jauh', 'sedih karena jembatan lama hanyut'], k: 0, s: [null, 'simpulan-lompat', 'detail-tertukar', 'detail-tertukar'], b: 'Bernyanyi menunjukkan rasa gembira. Mereka tidak perlu memutar jauh lagi.' },
         { m: E, l: 2, q: 'Nilai yang paling menonjol dalam cerita adalah ...', o: ['gotong royong', 'persaingan', 'kemewahan', 'kesendirian'], k: 0, s: [null, 'pesan-dangkal', 'luar-teks', 'luar-teks'], b: 'Seluruh warga bekerja bersama sesuai tugasnya untuk membangun jembatan.' },
         { m: E, l: 3, t: 'bs', q: BS, p: [['Jembatan baru selesai dalam lima hari.', true, 'detail-tertukar'], ['Mbah Darmo mengusulkan menunggu bantuan dari kota.', false, 'detail-tertukar'], ['Para ibu ikut membantu dengan menyiapkan makanan.', true, 'detail-tertukar'], ['Jembatan baru dibuat dari besi.', false, 'luar-teks']], b: 'Mbah Darmo justru mengajak warga membangun sendiri, dan jembatan baru dibuat dari bambu.' }
+      ]
+    },
+    {
+      id: 't41', jenis: 'puisi', judul: 'Pagi di Desaku',
+      isi: [
+        'Matahari mengintip di balik bukit,<br>embun berkilau di ujung daun,<br>ayam berkokok membangunkan pagi,<br>petani melangkah ke sawah hijau.',
+        'Angin berbisik di pucuk padi,<br>burung pipit bernyanyi riang,<br>sungai kecil mengalir jernih,<br>membawa sejuk ke seluruh kampung.',
+        'Oh, desaku yang permai,<br>damai hatiku di pangkuanmu,<br>walau kelak aku merantau jauh,<br>engkau selalu kurindu.'
+      ],
+      soal: [
+        { m: T, l: 1, q: 'Siapa yang melangkah ke sawah pada bait pertama?', o: ['Petani', 'Burung pipit', 'Ayam', 'Anak-anak'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'luar-teks'], b: 'Bait pertama baris keempat: petani melangkah ke sawah hijau.' },
+        { m: I, l: 2, q: 'Ungkapan <b>angin berbisik</b> pada bait kedua bermakna ...', o: ['angin bertiup pelan dan lembut', 'angin bertiup sangat kencang', 'angin dapat berbicara seperti manusia', 'angin membawa hujan deras'], k: 0, s: [null, 'makna-harfiah', 'makna-harfiah', 'luar-teks'], b: 'Berbisik artinya bersuara pelan. Jadi angin bertiup pelan dan lembut.' },
+        { m: I, l: 2, q: 'Tema puisi tersebut adalah ...', o: ['keindahan desa', 'kehidupan di kota', 'persahabatan', 'lomba di sekolah'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Setiap bait menggambarkan suasana desa yang indah dan damai.' },
+        { m: E, l: 2, q: 'Perasaan penyair terhadap desanya adalah ...', o: ['cinta dan rindu', 'marah dan kesal', 'takut', 'bosan'], k: 0, s: [null, 'simpulan-lompat', 'simpulan-lompat', 'simpulan-lompat'], b: 'Bait ketiga: damai hatiku di pangkuanmu ... engkau selalu kurindu.' },
+        { m: T, l: 2, t: 'pgk', q: 'Pilih <b>semua</b> hewan yang disebut dalam puisi.', o: ['Ayam', 'Burung pipit', 'Kerbau', 'Bebek', 'Kambing'], k: [0, 1], s: [null, null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Hewan yang disebut hanya ayam (bait 1) dan burung pipit (bait 2).' },
+        { m: E, l: 3, t: 'bs', q: 'Tentukan apakah setiap pernyataan berikut <b>sesuai</b> dengan isi puisi.', p: [['Embun berkilau di ujung daun.', true, 'detail-tertukar'], ['Sungai di desa itu airnya keruh.', false, 'detail-tertukar'], ['Burung pipit bernyanyi riang.', true, 'detail-tertukar'], ['Penyair ingin segera meninggalkan desanya.', false, 'simpulan-lompat']], b: 'Sungainya mengalir jernih. Penyair justru akan selalu merindukan desanya walau merantau.' }
+      ]
+    },
+    {
+      id: 't42', jenis: 'puisi', judul: 'Guruku',
+      isi: [
+        'Setiap pagi engkau menyapa,<br>senyummu hangat seperti mentari,<br>dengan sabar engkau mengajar,<br>huruf dan angka kau perkenalkan.',
+        'Saat aku salah menjawab,<br>engkau tidak pernah marah,<br>kau tuntun aku perlahan,<br>sampai aku paham sendiri.',
+        'Terima kasih, guruku,<br>jasamu tak terhitung banyaknya,<br>akan kujaga ilmu darimu,<br>untuk meraih cita-cita.'
+      ],
+      soal: [
+        { m: T, l: 1, q: 'Kata <b>mentari</b> pada bait pertama bermakna ...', o: ['matahari', 'bulan', 'bintang', 'lampu'], k: 0, s: [null, 'makna-harfiah', 'makna-harfiah', 'makna-harfiah'], b: 'Mentari adalah kata lain untuk matahari.' },
+        { m: I, l: 2, q: 'Ungkapan <b>senyummu hangat seperti mentari</b> menggambarkan guru yang ...', o: ['ramah dan menyenangkan', 'sedang kepanasan', 'jarang tersenyum', 'suka berjemur'], k: 0, s: [null, 'makna-harfiah', 'watak-salah', 'makna-harfiah'], b: 'Senyum yang hangat membuat orang merasa nyaman. Artinya guru itu ramah.' },
+        { m: I, l: 2, q: 'Apa yang dilakukan guru ketika murid salah menjawab?', o: ['Menuntun murid perlahan sampai paham', 'Memarahi murid', 'Menyuruh murid keluar kelas', 'Membiarkan murid saja'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'luar-teks'], b: 'Bait kedua: engkau tidak pernah marah, kau tuntun aku perlahan.' },
+        { m: I, l: 2, t: 'pgk', q: 'Pilih <b>semua</b> sifat guru yang digambarkan dalam puisi.', o: ['Sabar', 'Ramah', 'Tidak mudah marah', 'Galak', 'Pelupa'], k: [0, 1, 2], s: [null, null, null, 'watak-salah', 'luar-teks'], b: 'Guru mengajar dengan sabar, tersenyum hangat, dan tidak pernah marah.' },
+        { m: E, l: 2, q: 'Amanat puisi tersebut adalah ...', o: ['Hargai jasa guru dengan menjaga ilmu yang diberikan', 'Guru tidak boleh marah kepada murid', 'Belajar cukup pada pagi hari', 'Cita-cita tidak perlu diraih'], k: 0, s: [null, 'pesan-dangkal', 'luar-teks', 'luar-teks'], b: 'Bait ketiga berterima kasih dan berjanji menjaga ilmu dari guru untuk meraih cita-cita.' },
+        { m: E, l: 3, q: 'Dimas akhirnya paham soal pecahan karena gurunya menjelaskan pelan-pelan. Larik puisi yang paling sesuai dengan pengalaman Dimas adalah ...', o: ['kau tuntun aku perlahan, sampai aku paham sendiri', 'Setiap pagi engkau menyapa', 'huruf dan angka kau perkenalkan', 'untuk meraih cita-cita'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Pengalaman Dimas sama dengan larik tentang guru yang menuntun perlahan sampai paham.' }
+      ]
+    },
+    {
+      id: 't43', jenis: 'puisi', judul: 'Hujan Sore',
+      isi: [
+        'Rintik hujan turun perlahan,<br>mengetuk genting rumahku,<br>tanah kering kini basah,<br>bunga-bunga tersenyum kembali.',
+        'Katak bernyanyi di kolam,<br>cacing keluar dari tanah,<br>anak-anak berlari pulang,<br>payung warna-warni bermekaran.',
+        'Terima kasih, hujan,<br>kau beri minum bumi yang haus,<br>tapi jangan datang terlalu deras,<br>agar sungai tidak meluap.'
+      ],
+      soal: [
+        { m: T, l: 1, q: 'Menurut puisi, apa yang dilakukan katak saat hujan turun?', o: ['Bernyanyi di kolam', 'Keluar dari tanah', 'Berlari pulang', 'Mengetuk genting'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Bait kedua baris pertama: katak bernyanyi di kolam.' },
+        { m: I, l: 2, q: 'Ungkapan <b>bunga-bunga tersenyum kembali</b> bermakna ...', o: ['bunga menjadi segar setelah tersiram hujan', 'bunga dapat tertawa', 'bunga layu karena hujan', 'bunga dipetik anak-anak'], k: 0, s: [null, 'makna-harfiah', 'simpulan-lompat', 'luar-teks'], b: 'Bunga tidak bisa tersenyum. Ungkapan ini berarti bunga kembali segar.' },
+        { m: I, l: 2, q: 'Makna <b>bumi yang haus</b> pada bait ketiga adalah ...', o: ['tanah yang kering dan memerlukan air', 'bumi yang ingin minum teh', 'tanah yang tergenang banjir', 'sungai yang meluap'], k: 0, s: [null, 'makna-harfiah', 'simpulan-lompat', 'detail-tertukar'], b: 'Haus berarti butuh air. Bumi yang haus adalah tanah yang kering.' },
+        { m: E, l: 2, q: 'Harapan penyair pada bait ketiga adalah ...', o: ['hujan tidak turun terlalu deras agar sungai tidak meluap', 'hujan tidak pernah turun lagi', 'sungai meluap ke rumah warga', 'hujan turun deras setiap hari'], k: 0, s: [null, 'simpulan-lompat', 'detail-tertukar', 'detail-tertukar'], b: 'Bait ketiga: tapi jangan datang terlalu deras, agar sungai tidak meluap.' },
+        { m: I, l: 2, t: 'pgk', q: 'Pilih <b>semua</b> hal yang terjadi saat hujan turun menurut puisi.', o: ['Tanah yang kering menjadi basah', 'Katak bernyanyi', 'Cacing keluar dari tanah', 'Sungai meluap', 'Matahari bersinar terik'], k: [0, 1, 2], s: [null, null, null, 'detail-tertukar', 'luar-teks'], b: 'Sungai meluap hanyalah hal yang dikhawatirkan penyair, bukan yang terjadi.' },
+        { m: E, l: 3, t: 'bs', q: 'Tentukan apakah setiap pernyataan berikut <b>sesuai</b> dengan isi puisi.', p: [['Hujan turun deras sejak awal.', false, 'detail-tertukar'], ['Anak-anak berlari pulang saat hujan.', true, 'detail-tertukar'], ['Penyair berterima kasih kepada hujan.', true, 'detail-tertukar'], ['Penyair membenci hujan.', false, 'simpulan-lompat']], b: 'Hujan turun perlahan. Penyair berterima kasih, hanya berharap hujan tidak terlalu deras.' }
       ]
     }
   ];

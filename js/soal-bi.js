@@ -10,9 +10,9 @@
     {
       id: 't01', jenis: 'informasi', judul: 'Mangrove, Benteng Hijau di Tepi Pantai',
       isi: [
-        'Mangrove adalah kelompok tumbuhan yang hidup di daerah pasang surut, yaitu tepi pantai yang kadang tergenang air laut dan kadang kering. Akarnya mencuat ke atas dan ke samping sehingga terlihat seperti kaki-kaki yang menopang batang.',
-        'Akar yang rapat itu menahan lumpur agar tidak terbawa ombak. Karena itu, pantai yang ditumbuhi mangrove tidak mudah terkikis. Saat gelombang besar datang, barisan mangrove juga dapat meredam kekuatannya sebelum sampai ke permukiman.',
-        'Selain melindungi pantai, hutan mangrove menjadi rumah bagi ikan kecil, kepiting, dan udang. Banyak nelayan mencari kepiting di sela-sela akarnya. Sayangnya, sebagian hutan mangrove ditebang untuk dijadikan tambak. Kini banyak sekolah dan kelompok warga menanam kembali bibit mangrove agar pantai tetap terlindungi.'
+        'Mangrove adalah kelompok tumbuhan yang hidup di daerah pasang surut, yaitu tepi pantai yang kadang tergenang air laut dan kadang kering. Air di tempat itu payau. Air payau adalah campuran air tawar dari sungai dan air asin dari laut. Tidak semua tumbuhan tahan hidup di air seperti itu. Akarnya mencuat ke atas dan ke samping sehingga terlihat seperti kaki-kaki yang menopang batang. Akar ini juga membantu mangrove bernapas saat air surut.',
+        'Akar yang rapat itu menahan lumpur agar tidak terbawa ombak. Karena itu, pantai yang ditumbuhi mangrove tidak mudah terkikis. Garis pantai pun tetap terjaga dari tahun ke tahun. Saat gelombang besar datang, barisan mangrove juga dapat meredam kekuatannya sebelum sampai ke permukiman.',
+        'Selain melindungi pantai, hutan mangrove menjadi rumah bagi ikan kecil, kepiting, dan udang. Banyak nelayan mencari kepiting di sela-sela akarnya. Burung bangau juga datang untuk mencari makan. Sayangnya, sebagian hutan mangrove ditebang untuk dijadikan tambak. Akibatnya, pantai di beberapa tempat mulai terkikis ombak. Kini banyak sekolah dan kelompok warga menanam kembali bibit mangrove agar pantai tetap terlindungi.'
       ],
       soal: [
         { m: T, l: 1, q: 'Menurut teks, di manakah mangrove tumbuh?', o: ['Di daerah pasang surut di tepi pantai', 'Di hutan pegunungan yang sejuk', 'Di tengah laut yang dalam', 'Di sawah dekat permukiman'], k: 0, s: [null, 'luar-teks', 'detail-tertukar', 'detail-tertukar'], b: 'Kalimat pertama menyebut mangrove hidup di daerah pasang surut, yaitu tepi pantai.' },
@@ -25,9 +25,9 @@
     {
       id: 't02', jenis: 'fiksi', judul: 'Layang-Layang Raka',
       isi: [
-        'Raka membuat layang-layang dari bambu dan kertas minyak. Ia mengerjakannya sendiri selama tiga sore. Ketika diterbangkan di lapangan, layang-layangnya justru berputar-putar lalu jatuh.',
-        '"Ekornya terlalu pendek," kata Pak Harun, tetangganya, sambil tersenyum. Raka cemberut. Ia ingin membuang layang-layang itu. Namun, ia teringat tiga sore yang sudah ia habiskan.',
-        'Malam itu Raka menyambung ekor layang-layang dengan tali rafia. Ia juga memperbaiki ikatan benang yang miring. Esok harinya, layang-layang itu terbang tinggi dan tenang. Raka berlari ke rumah Pak Harun. "Terima kasih, Pak. Besok saya mau belajar membuat yang lebih besar," katanya.'
+        'Raka membuat layang-layang dari bambu dan kertas minyak. Ia ingin menerbangkannya saat musim angin tiba. Ia mengerjakannya sendiri selama tiga sore. Bambunya ia raut pelan-pelan dengan pisau kecil. Kertasnya ia potong mengikuti pola. Ia menempelkan semuanya dengan lem kanji buatan Ibu. Ketika diterbangkan di lapangan, layang-layangnya justru berputar-putar lalu jatuh. Teman-temannya tertawa melihatnya. Raka menunduk malu.',
+        '"Ekornya terlalu pendek," kata Pak Harun, tetangganya, sambil tersenyum. Ia sudah sering membuat layang-layang sejak muda. Raka cemberut. Ia ingin membuang layang-layang itu. Namun, ia teringat tiga sore yang sudah ia habiskan. Sayang sekali kalau usahanya dibuang begitu saja. Ia pun membawa layang-layang itu pulang.',
+        'Malam itu Raka menyambung ekor layang-layang dengan tali rafia. Ia juga memperbaiki ikatan benang yang miring. Ia menimbang kedua sisinya sampai seimbang. Esok harinya, layang-layang itu terbang tinggi dan tenang. Raka berlari ke rumah Pak Harun. "Terima kasih, Pak. Besok saya mau belajar membuat yang lebih besar," katanya. Pak Harun mengangguk senang.'
       ],
       soal: [
         { m: T, l: 1, q: 'Apa penyebab layang-layang Raka jatuh saat pertama diterbangkan?', o: ['Ekornya terlalu pendek', 'Kertasnya robek', 'Anginnya terlalu kencang', 'Benangnya putus'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Pak Harun berkata, "Ekornya terlalu pendek."' },
@@ -40,9 +40,9 @@
     {
       id: 't03', jenis: 'informasi', judul: 'Sarapan Sebelum Berangkat Sekolah',
       isi: [
-        'Setelah tidur semalaman, tubuh kita tidak mendapat makanan selama berjam-jam. Sarapan memberi tubuh tenaga untuk memulai kegiatan pagi, termasuk belajar di kelas.',
-        'Anak yang tidak sarapan sering merasa lemas dan mudah mengantuk menjelang siang. Akibatnya, mereka sulit memusatkan perhatian pada pelajaran. Sebaliknya, sarapan yang cukup membantu anak tetap bersemangat sampai jam istirahat.',
-        'Sarapan tidak harus mewah. Nasi dengan telur dan sayur, roti dengan selai kacang, atau bubur kacang hijau sudah cukup baik. Yang penting, sarapan dimakan setiap hari dan tidak terlalu banyak gula. Menurut saya, sarapan adalah kebiasaan paling penting bagi pelajar.'
+        'Setelah tidur semalaman, tubuh kita tidak mendapat makanan selama berjam-jam. Saat bangun, perut kita kosong. Tubuh perlu bahan bakar baru. Sarapan memberi tubuh tenaga untuk memulai kegiatan pagi, termasuk belajar di kelas. Otak juga butuh tenaga untuk berpikir. Tanpa sarapan, tenaga cepat habis.',
+        'Anak yang tidak sarapan sering merasa lemas dan mudah mengantuk menjelang siang. Perut yang lapar juga bisa terasa perih. Akibatnya, mereka sulit memusatkan perhatian pada pelajaran. Nilai ulangan pun bisa ikut menurun. Sebaliknya, sarapan yang cukup membantu anak tetap bersemangat sampai jam istirahat. Mereka lebih mudah mengikuti pelajaran dan bermain bersama teman.',
+        'Sarapan tidak harus mewah. Nasi dengan telur dan sayur, roti dengan selai kacang, atau bubur kacang hijau sudah cukup baik. Bahan-bahan itu mudah didapat di pasar. Segelas air putih juga membantu tubuh segar kembali. Yang penting, sarapan dimakan setiap hari dan tidak terlalu banyak gula. Terlalu banyak gula membuat tubuh cepat lemas lagi. Menurut saya, sarapan adalah kebiasaan paling penting bagi pelajar.'
       ],
       soal: [
         { m: T, l: 1, q: 'Menurut teks, apa akibat jika anak tidak sarapan?', o: ['Mudah lemas dan mengantuk menjelang siang', 'Badannya menjadi lebih tinggi', 'Nilai ulangannya pasti nol', 'Tidak boleh masuk kelas'], k: 0, s: [null, 'luar-teks', 'simpulan-lompat', 'luar-teks'], b: 'Paragraf kedua: anak yang tidak sarapan sering merasa lemas dan mudah mengantuk.' },
@@ -55,9 +55,9 @@
     {
       id: 't04', jenis: 'fiksi', judul: 'Pipit yang Tergesa-gesa',
       isi: [
-        'Di sebuah pohon jambu, tinggal seekor pipit bernama Piko. Piko selalu ingin menjadi yang pertama. Ia makan paling cepat, terbang paling cepat, dan menjawab paling cepat, meskipun sering keliru.',
-        'Suatu hari, Bu Gelatik mengumumkan bahwa ada kebun padi yang mulai menguning di seberang sungai. "Tunggu aba-aba dariku. Ada orang-orangan sawah di sana," pesannya. Piko tidak mendengarkan sampai selesai. Ia langsung terbang mendahului yang lain.',
-        'Begitu mendarat, Piko kaget melihat orang-orangan sawah bergerak tertiup angin. Kaleng-kaleng yang digantung berbunyi nyaring. Piko terbang panik dan sayapnya tersangkut ranting. Teman-temannya yang datang belakangan membantunya lepas. Sejak hari itu, Piko belajar mendengarkan sampai selesai.'
+        'Di sebuah pohon jambu, tinggal seekor pipit bernama Piko. Piko selalu ingin menjadi yang pertama. Ia makan paling cepat, terbang paling cepat, dan menjawab paling cepat, meskipun sering keliru. Ia merasa paling hebat di antara teman-temannya. Teman-temannya sering menasihatinya agar lebih sabar.',
+        'Suatu hari, Bu Gelatik mengumumkan bahwa ada kebun padi yang mulai menguning di seberang sungai. Para burung bersorak gembira. Sudah lama mereka menunggu musim panen. "Tunggu aba-aba dariku. Ada orang-orangan sawah di sana," pesannya. Piko tidak mendengarkan sampai selesai. Ia langsung terbang mendahului yang lain. Teman-temannya berteriak memanggilnya. Piko tidak menoleh sedikit pun.',
+        'Begitu mendarat, Piko kaget melihat orang-orangan sawah bergerak tertiup angin. Kaleng-kaleng yang digantung berbunyi nyaring. Suaranya membuat Piko makin takut. Piko terbang panik dan sayapnya tersangkut ranting. Teman-temannya yang datang belakangan membantunya lepas. Bu Gelatik mengobati sayapnya dengan lembut. Piko menunduk dan meminta maaf. Sejak hari itu, Piko belajar mendengarkan sampai selesai. Ia tidak lagi terbang mendahului aba-aba.'
       ],
       soal: [
         { m: T, l: 1, q: 'Di manakah Piko tinggal?', o: ['Di pohon jambu', 'Di kebun padi', 'Di seberang sungai', 'Di atap rumah'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'luar-teks'], b: 'Kalimat pertama: di sebuah pohon jambu, tinggal seekor pipit bernama Piko.' },
@@ -70,9 +70,9 @@
     {
       id: 't05', jenis: 'informasi', judul: 'Candi Borobudur',
       isi: [
-        'Candi Borobudur terletak di Kabupaten Magelang, Jawa Tengah. Candi Buddha ini dibangun sekitar abad ke-9 pada masa Wangsa Syailendra. Bangunannya tersusun dari batu andesit yang ditumpuk tanpa semen.',
-        'Dinding Borobudur dihiasi 2.672 panel relief. Relief-relief itu bercerita tentang kehidupan sehari-hari dan ajaran Buddha. Selain itu, terdapat 504 arca Buddha. Sebagian arca berada di dalam stupa berlubang di bagian atas candi.',
-        'Pada tahun 1991, UNESCO menetapkan Borobudur sebagai Warisan Dunia. Kini Borobudur menjadi tempat wisata dan tempat ibadah. Pengunjung diminta tidak memanjat stupa dan tidak menyentuh relief agar batu-batunya tidak cepat rusak.'
+        'Candi Borobudur terletak di Kabupaten Magelang, Jawa Tengah. Candi Buddha ini dibangun sekitar abad ke-9 pada masa Wangsa Syailendra. Pembangunannya diperkirakan memakan waktu puluhan tahun. Bangunannya tersusun dari batu andesit yang ditumpuk tanpa semen. Batu-batu itu saling dikunci dengan pahatan khusus. Bentuk candi seperti punden berundak. Ada sepuluh tingkat dari bawah sampai puncak.',
+        'Dinding Borobudur dihiasi 2.672 panel relief. Relief-relief itu bercerita tentang kehidupan sehari-hari dan ajaran Buddha. Pengunjung biasanya berjalan searah jarum jam untuk membaca relief secara berurutan. Selain itu, terdapat 504 arca Buddha. Arca-arca itu duduk menghadap ke berbagai arah. Sebagian arca berada di dalam stupa berlubang di bagian atas candi. Stupa paling besar berada di puncak candi.',
+        'Pada tahun 1991, UNESCO menetapkan Borobudur sebagai Warisan Dunia. Artinya, Borobudur diakui sebagai milik bersama umat manusia. Kini Borobudur menjadi tempat wisata dan tempat ibadah. Pengunjung diminta tidak memanjat stupa dan tidak menyentuh relief agar batu-batunya tidak cepat rusak. Petugas juga menyediakan sandal khusus bagi pengunjung yang naik ke candi.'
       ],
       soal: [
         { m: T, l: 1, q: 'Candi Borobudur dibangun pada masa ...', o: ['Wangsa Syailendra', 'Kerajaan Majapahit', 'Kerajaan Sriwijaya', 'penjajahan Belanda'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Paragraf pertama: dibangun sekitar abad ke-9 pada masa Wangsa Syailendra.' },
@@ -85,9 +85,9 @@
     {
       id: 't06', jenis: 'fiksi', judul: 'Hadiah untuk Nenek',
       isi: [
-        'Minggu depan Nenek berulang tahun. Sari ingin memberi hadiah, tetapi uang tabungannya tinggal sedikit. Ia melihat kakaknya membeli bros cantik untuk Nenek. Sari merasa hadiahnya tidak akan sebagus itu.',
-        'Sari lalu teringat cerita Nenek tentang masa kecilnya di desa. Nenek suka bercerita tentang sungai, sawah, dan kerbau. Sari mengambil buku gambar dan pensil warna. Setiap sore ia menggambar desa seperti yang diceritakan Nenek, lengkap dengan rumah panggung dan pohon kelapa.',
-        'Di hari ulang tahun, Sari menyerahkan gambarnya dengan malu-malu. Nenek memandanginya lama sekali. Matanya berkaca-kaca. "Ini desa Nenek dulu," katanya pelan, lalu memeluk Sari. Gambar itu dipasang Nenek di dinding ruang tamu.'
+        'Minggu depan Nenek berulang tahun. Usianya genap tujuh puluh tahun. Sari ingin memberi hadiah, tetapi uang tabungannya tinggal sedikit. Ia melihat kakaknya membeli bros cantik untuk Nenek. Sari merasa hadiahnya tidak akan sebagus itu. Ia duduk termenung di teras rumah. Ia bingung harus memberi apa.',
+        'Sari lalu teringat cerita Nenek tentang masa kecilnya di desa. Nenek suka bercerita tentang sungai, sawah, dan kerbau. Kata Nenek, ia sering bermain di pematang sawah bersama teman-temannya. Sari mengambil buku gambar dan pensil warna. Ia ingin membuat hadiah dengan tangannya sendiri. Setiap sore ia menggambar desa seperti yang diceritakan Nenek, lengkap dengan rumah panggung dan pohon kelapa. Ia menghapus dan mengulang bagian yang kurang rapi. Butuh lima sore sampai gambarnya selesai.',
+        'Di hari ulang tahun, Sari menyerahkan gambarnya dengan malu-malu. Jantungnya berdebar kencang. Nenek memandanginya lama sekali. Matanya berkaca-kaca. "Ini desa Nenek dulu," katanya pelan, lalu memeluk Sari. Gambar itu dipasang Nenek di dinding ruang tamu. Setiap tamu yang datang selalu Nenek ajak melihatnya.'
       ],
       soal: [
         { m: T, l: 1, q: 'Apa yang dibeli kakak Sari untuk Nenek?', o: ['Bros cantik', 'Buku gambar', 'Pensil warna', 'Kue ulang tahun'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'luar-teks'], b: 'Paragraf pertama: kakaknya membeli bros cantik.' },
@@ -100,9 +100,9 @@
     {
       id: 't07', jenis: 'informasi', judul: 'Menanam Sayur Tanpa Tanah',
       isi: [
-        'Hidroponik adalah cara menanam tumbuhan tanpa tanah. Akar tanaman diletakkan di air yang sudah dicampur nutrisi, yaitu zat makanan yang dibutuhkan tanaman. Sebagai penyangga, petani sering memakai rockwool atau sabut kelapa.',
-        'Cara ini cocok untuk rumah di kota yang tidak memiliki halaman luas. Rak hidroponik bisa diletakkan di teras atau di atap rumah. Sayuran seperti selada, kangkung, dan sawi dapat dipanen sekitar satu bulan setelah ditanam.',
-        'Meskipun begitu, hidroponik memerlukan perawatan teratur. Air harus diperiksa agar nutrisinya cukup, dan tanaman tetap perlu sinar matahari. Jika air dibiarkan tergenang tanpa diganti, bisa muncul jentik nyamuk.'
+        'Hidroponik adalah cara menanam tumbuhan tanpa tanah. Akar tanaman diletakkan di air yang sudah dicampur nutrisi, yaitu zat makanan yang dibutuhkan tanaman. Nutrisi ini biasanya dijual dalam bentuk cairan pekat. Sebagai penyangga, petani sering memakai rockwool atau sabut kelapa. Penyangga itu menjaga tanaman tetap tegak.',
+        'Cara ini cocok untuk rumah di kota yang tidak memiliki halaman luas. Tanaman tidak perlu ditanam di kebun yang besar. Rak hidroponik bisa diletakkan di teras atau di atap rumah. Ada juga yang memakai pipa paralon yang disusun bertingkat. Sayuran seperti selada, kangkung, dan sawi dapat dipanen sekitar satu bulan setelah ditanam. Hasilnya bisa dimakan sendiri atau dijual ke tetangga.',
+        'Meskipun begitu, hidroponik memerlukan perawatan teratur. Pemilik rak perlu memeriksanya setiap hari. Air harus diperiksa agar nutrisinya cukup, dan tanaman tetap perlu sinar matahari. Rak sebaiknya diletakkan di tempat yang terkena cahaya pagi. Jika air dibiarkan tergenang tanpa diganti, bisa muncul jentik nyamuk. Karena itu, air perlu diganti secara rutin.'
       ],
       soal: [
         { m: T, l: 1, q: 'Apa yang dimaksud dengan nutrisi dalam teks?', o: ['Zat makanan yang dibutuhkan tanaman', 'Air hujan yang ditampung', 'Sabut kelapa untuk penyangga', 'Sinar matahari untuk tanaman'], k: 0, s: [null, 'luar-teks', 'detail-tertukar', 'detail-tertukar'], b: 'Teks menjelaskan nutrisi sebagai zat makanan yang dibutuhkan tanaman.' },
@@ -115,9 +115,9 @@
     {
       id: 't08', jenis: 'fiksi', judul: 'Rapat di Tepi Telaga',
       isi: [
-        'Musim kemarau membuat telaga di tengah hutan mulai surut. Para hewan berkumpul untuk rapat. Gajah yang besar mengusulkan agar setiap hewan minum sepuasnya sebelum air habis. Beberapa hewan setuju sambil bersorak.',
-        'Kura-kura tua mengangkat tangannya. "Jika semua minum sepuasnya, telaga akan kering dalam tiga hari. Bagaimana kalau kita minum bergiliran dan secukupnya?" Rusa menambahkan bahwa mereka juga bisa menggali parit kecil dari sungai di kaki bukit.',
-        'Gajah berpikir sejenak, lalu mengangguk. "Usul kura-kura lebih bijak," katanya. Para hewan pun bekerja sama menggali parit. Beberapa minggu kemudian, ketika hujan belum juga turun, telaga itu masih menyimpan air.'
+        'Musim kemarau membuat telaga di tengah hutan mulai surut. Rumput di sekitarnya menguning. Lumpur di tepi telaga mulai retak-retak. Para hewan berkumpul untuk rapat. Rapat diadakan di bawah pohon beringin besar. Gajah yang besar mengusulkan agar setiap hewan minum sepuasnya sebelum air habis. Beberapa hewan setuju sambil bersorak. Mereka sudah haus sejak pagi.',
+        'Kura-kura tua mengangkat tangannya. Semua hewan terdiam dan menoleh kepadanya. "Jika semua minum sepuasnya, telaga akan kering dalam tiga hari. Bagaimana kalau kita minum bergiliran dan secukupnya?" Rusa menambahkan bahwa mereka juga bisa menggali parit kecil dari sungai di kaki bukit. Jarak sungai itu tidak terlalu jauh. Airnya masih mengalir walau sedikit.',
+        'Gajah berpikir sejenak, lalu mengangguk. "Usul kura-kura lebih bijak," katanya. Para hewan pun setuju. Para hewan pun bekerja sama menggali parit. Gajah mengeruk tanah dengan belalainya. Rusa dan kelinci menyingkirkan batu-batu kecil. Burung-burung bernyanyi menyemangati mereka. Beberapa minggu kemudian, ketika hujan belum juga turun, telaga itu masih menyimpan air. Semua hewan bisa minum setiap hari.'
       ],
       soal: [
         { m: T, l: 1, q: 'Apa usul gajah dalam rapat?', o: ['Setiap hewan minum sepuasnya sebelum air habis', 'Para hewan minum bergiliran', 'Menggali parit dari sungai', 'Pindah ke hutan lain'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'luar-teks'], b: 'Paragraf pertama: gajah mengusulkan setiap hewan minum sepuasnya.' },
@@ -130,9 +130,9 @@
     {
       id: 't09', jenis: 'informasi', judul: 'Plastik yang Sampai ke Laut',
       isi: [
-        'Sampah plastik yang dibuang sembarangan dapat terbawa air hujan ke selokan, lalu ke sungai, dan akhirnya ke laut. Plastik sangat sulit terurai. Sebuah kantong plastik bisa bertahan puluhan tahun.',
-        'Di laut, plastik dapat termakan oleh penyu dan ikan karena dikira makanan. Penyu, misalnya, sering mengira kantong plastik yang melayang adalah ubur-ubur. Hewan yang menelan plastik bisa sakit atau mati.',
-        'Kita dapat membantu mengurangi sampah plastik. Bawalah botol minum sendiri ke sekolah. Gunakan tas kain saat berbelanja. Buanglah sampah pada tempatnya dan pisahkan sampah plastik agar bisa didaur ulang.'
+        'Sampah plastik yang dibuang sembarangan dapat terbawa air hujan ke selokan, lalu ke sungai, dan akhirnya ke laut. Laut menjadi tempat berkumpulnya sampah dari banyak sungai. Plastik sangat sulit terurai. Plastik tidak membusuk seperti daun atau sisa makanan. Sebuah kantong plastik bisa bertahan puluhan tahun. Lama-lama plastik hanya pecah menjadi potongan yang sangat kecil.',
+        'Di laut, plastik dapat termakan oleh penyu dan ikan karena dikira makanan. Hewan-hewan itu tidak dapat membedakan plastik dan makanan. Penyu, misalnya, sering mengira kantong plastik yang melayang adalah ubur-ubur. Burung laut juga bisa memakan potongan plastik yang mengapung. Hewan yang menelan plastik bisa sakit atau mati. Plastik juga dapat menjerat leher dan sirip hewan laut.',
+        'Kita dapat membantu mengurangi sampah plastik. Caranya cukup mudah dan bisa dimulai dari rumah. Bawalah botol minum sendiri ke sekolah. Gunakan tas kain saat berbelanja. Tas kain bisa dipakai berkali-kali. Buanglah sampah pada tempatnya dan pisahkan sampah plastik agar bisa didaur ulang. Sampah yang dipilah lebih mudah diolah kembali menjadi barang baru.'
       ],
       soal: [
         { m: T, l: 1, q: 'Menurut teks, penyu sering mengira kantong plastik sebagai ...', o: ['ubur-ubur', 'rumput laut', 'ikan kecil', 'batu karang'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Paragraf kedua: penyu mengira kantong plastik yang melayang adalah ubur-ubur.' },
@@ -145,9 +145,9 @@
     {
       id: 't10', jenis: 'fiksi', judul: 'Sepatu Dimas',
       isi: [
-        'Sepatu Dimas sudah robek di bagian ujung. Setiap kali hujan, kaus kakinya basah. Ayah berjanji membelikan sepatu baru setelah panen kopi. Dimas menunggu dengan sabar.',
-        'Saat panen tiba, harga kopi ternyata turun. Dimas mendengar Ayah dan Ibu berbicara pelan di dapur tentang biaya sekolah adiknya. Malam itu, Dimas mengambil jarum dan benang milik Ibu. Dengan hati-hati, ia menjahit bagian sepatunya yang robek.',
-        'Keesokan paginya Ayah melihat sepatu yang sudah dijahit itu. "Sepatumu nanti tetap Ayah belikan," kata Ayah. Dimas tersenyum. "Tidak apa-apa, Yah. Sepatu ini masih kuat sampai kenaikan kelas."'
+        'Sepatu Dimas sudah robek di bagian ujung. Sepatu itu sudah ia pakai sejak kelas empat. Setiap kali hujan, kaus kakinya basah. Jari-jari kakinya menjadi dingin. Ayah berjanji membelikan sepatu baru setelah panen kopi. Kebun kopi itu satu-satunya sumber penghasilan keluarga mereka. Dimas menunggu dengan sabar. Ia tidak pernah merengek kepada Ayah.',
+        'Saat panen tiba, harga kopi ternyata turun. Uang hasil panen tidak sebanyak tahun lalu. Dimas mendengar Ayah dan Ibu berbicara pelan di dapur tentang biaya sekolah adiknya. Malam itu, Dimas mengambil jarum dan benang milik Ibu. Ia pernah melihat Ibu menjahit baju yang sobek. Dengan hati-hati, ia menjahit bagian sepatunya yang robek. Jahitannya memang tidak rapi. Namun, lubang di ujung sepatu itu sudah tertutup.',
+        'Keesokan paginya Ayah melihat sepatu yang sudah dijahit itu. Ayah memandanginya cukup lama. "Sepatumu nanti tetap Ayah belikan," kata Ayah. Dimas tersenyum. Ia menggoyangkan kakinya dengan riang. "Tidak apa-apa, Yah. Sepatu ini masih kuat sampai kenaikan kelas." Ayah mengusap kepala Dimas dengan bangga.'
       ],
       soal: [
         { m: T, l: 1, q: 'Kapan Ayah berjanji membelikan sepatu baru?', o: ['Setelah panen kopi', 'Saat kenaikan kelas', 'Ketika musim hujan tiba', 'Saat adiknya masuk sekolah'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'detail-tertukar'], b: 'Paragraf pertama: Ayah berjanji membelikan sepatu baru setelah panen kopi.' },
@@ -160,9 +160,9 @@
     {
       id: 't11', jenis: 'informasi', judul: 'Lebah, Si Kecil yang Penting',
       isi: [
-        'Lebah terbang dari satu bunga ke bunga lain untuk mengambil nektar, yaitu cairan manis di dalam bunga. Saat hinggap, serbuk sari menempel di tubuh lebah yang berbulu.',
-        'Ketika lebah hinggap di bunga berikutnya, sebagian serbuk sari itu jatuh ke kepala putik. Peristiwa ini disebut penyerbukan. Setelah penyerbukan, bunga dapat berkembang menjadi buah. Banyak tanaman, seperti mentimun, semangka, dan apel, sangat terbantu oleh lebah.',
-        'Lebah juga menghasilkan madu dari nektar yang dikumpulkannya. Namun, jumlah lebah di beberapa tempat berkurang karena pemakaian pestisida yang berlebihan dan hilangnya tanaman berbunga. Menanam bunga di pekarangan dapat membantu lebah mendapatkan makanan.'
+        'Lebah terbang dari satu bunga ke bunga lain untuk mengambil nektar, yaitu cairan manis di dalam bunga. Nektar adalah makanan utama bagi lebah. Saat hinggap, serbuk sari menempel di tubuh lebah yang berbulu. Bulu-bulu halus itu membuat serbuk sari mudah menempel.',
+        'Ketika lebah hinggap di bunga berikutnya, sebagian serbuk sari itu jatuh ke kepala putik. Peristiwa ini disebut penyerbukan. Tanpa penyerbukan, banyak bunga tidak dapat menghasilkan buah. Setelah penyerbukan, bunga dapat berkembang menjadi buah. Banyak tanaman, seperti mentimun, semangka, dan apel, sangat terbantu oleh lebah. Petani buah pun ikut merasakan manfaatnya.',
+        'Lebah juga menghasilkan madu dari nektar yang dikumpulkannya. Madu disimpan di dalam sarang yang berbentuk segi enam. Satu sarang dapat dihuni ribuan lebah. Namun, jumlah lebah di beberapa tempat berkurang karena pemakaian pestisida yang berlebihan dan hilangnya tanaman berbunga. Pestisida adalah obat pembasmi hama tanaman. Zat ini dapat ikut meracuni lebah. Menanam bunga di pekarangan dapat membantu lebah mendapatkan makanan. Bunga matahari dan bunga kertas disukai lebah.'
       ],
       soal: [
         { m: T, l: 1, q: 'Apa yang dimaksud dengan nektar?', o: ['Cairan manis di dalam bunga', 'Serbuk berwarna kuning', 'Bagian kepala putik', 'Obat pembasmi hama'], k: 0, s: [null, 'detail-tertukar', 'detail-tertukar', 'luar-teks'], b: 'Paragraf pertama: nektar adalah cairan manis di dalam bunga.' },
@@ -175,9 +175,9 @@
     {
       id: 't12', jenis: 'fiksi', judul: 'Lomba Kebersihan Kelas',
       isi: [
-        'Kelas 6B ingin memenangkan lomba kebersihan. Nisa, sang ketua kelas, membagi tugas: ada yang menyapu, mengepel, merapikan rak buku, dan menyiram tanaman. Semua mendapat tugas, kecuali Tono yang izin karena sakit.',
-        'Pada hari penilaian, Fajar lupa menyiram tanaman. Daun-daun di pot terlihat layu. Fajar panik dan menyalahkan temannya yang memegang kunci kelas. "Kamu datang terlalu siang!" katanya. Nisa menenangkan mereka. "Sudah, kita siram sekarang saja. Masih ada sepuluh menit."',
-        'Kelas 6B akhirnya hanya meraih juara kedua. Fajar meminta maaf kepada temannya. Sore itu mereka membuat jadwal piket baru yang ditempel di pintu, lengkap dengan daftar centang setiap hari.'
+        'Kelas 6B ingin memenangkan lomba kebersihan. Nisa, sang ketua kelas, membagi tugas: ada yang menyapu, mengepel, merapikan rak buku, dan menyiram tanaman. Fajar mendapat tugas menyiram tanaman di pojok kelas. Semua mendapat tugas, kecuali Tono yang izin karena sakit. Mereka berlatih bersih-bersih selama seminggu.',
+        'Pada hari penilaian, Fajar lupa menyiram tanaman. Daun-daun di pot terlihat layu. Tim penilai sudah terlihat di ujung lorong. Fajar panik dan menyalahkan temannya yang memegang kunci kelas. Wajahnya merah karena cemas. "Kamu datang terlalu siang!" katanya. Nisa menenangkan mereka. "Sudah, kita siram sekarang saja. Masih ada sepuluh menit." Mereka bergegas mengambil ember berisi air.',
+        'Kelas 6B akhirnya hanya meraih juara kedua. Juri mencatat ada tanaman yang kurang segar. Fajar meminta maaf kepada temannya. Temannya memaafkan dan menepuk bahunya. Sore itu mereka membuat jadwal piket baru yang ditempel di pintu, lengkap dengan daftar centang setiap hari. Setiap anak mencentang tugasnya setelah selesai. Sejak itu, tidak ada tugas yang terlupa lagi.'
       ],
       soal: [
         { m: T, l: 1, q: 'Mengapa Tono tidak mendapat tugas?', o: ['Ia izin karena sakit', 'Ia tidak mau bekerja', 'Ia sudah juara', 'Ia memegang kunci kelas'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'detail-tertukar'], b: 'Paragraf pertama: Tono izin karena sakit.' },
@@ -190,9 +190,9 @@
     {
       id: 't13', jenis: 'informasi', judul: 'Saat Gempa Terjadi',
       isi: [
-        'Indonesia berada di wilayah pertemuan lempeng bumi sehingga sering terjadi gempa. Gempa tidak dapat dicegah, tetapi kita dapat belajar mengurangi bahayanya.',
-        'Jika gempa terjadi saat berada di dalam kelas, segera berlindung di bawah meja yang kuat. Lindungi kepala dan tengkuk dengan tangan, lalu pegang kaki meja sampai guncangan berhenti. Jauhi jendela kaca dan lemari tinggi yang bisa roboh.',
-        'Setelah guncangan berhenti, keluarlah dengan tertib menuju lapangan terbuka. Jangan berlari dan jangan saling dorong. Ikuti arahan guru dan tunggu di titik kumpul sampai keadaan dinyatakan aman.'
+        'Indonesia berada di wilayah pertemuan lempeng bumi sehingga sering terjadi gempa. Lempeng bumi adalah lapisan besar di bawah permukaan tanah. Lempeng ini bergerak sangat pelan. Saat lempeng bergeser tiba-tiba, tanah di atasnya berguncang. Gempa tidak dapat dicegah, tetapi kita dapat belajar mengurangi bahayanya. Karena itu, sekolah sering mengadakan latihan siaga gempa.',
+        'Jika gempa terjadi saat berada di dalam kelas, segera berlindung di bawah meja yang kuat. Meja dapat melindungi tubuh dari benda yang jatuh. Lindungi kepala dan tengkuk dengan tangan, lalu pegang kaki meja sampai guncangan berhenti. Biasanya guncangan berlangsung beberapa detik saja. Jauhi jendela kaca dan lemari tinggi yang bisa roboh. Pecahan kaca dapat melukai tubuh.',
+        'Setelah guncangan berhenti, keluarlah dengan tertib menuju lapangan terbuka. Lapangan terbuka jauh dari bangunan dan tiang listrik. Jangan berlari dan jangan saling dorong. Tangga dan pintu bisa menjadi sesak. Ikuti arahan guru dan tunggu di titik kumpul sampai keadaan dinyatakan aman. Guru akan menghitung jumlah murid untuk memastikan semua selamat.'
       ],
       soal: [
         { m: T, l: 1, q: 'Menurut teks, mengapa di Indonesia sering terjadi gempa?', o: ['Karena berada di wilayah pertemuan lempeng bumi', 'Karena banyak gedung tinggi', 'Karena sering turun hujan', 'Karena banyak gunung yang tinggi'], k: 0, s: [null, 'luar-teks', 'luar-teks', 'luar-teks'], b: 'Paragraf pertama: Indonesia berada di wilayah pertemuan lempeng bumi.' },
@@ -205,9 +205,9 @@
     {
       id: 't14', jenis: 'fiksi', judul: 'Ikan Kecil dan Arus Sungai',
       isi: [
-        'Di sebuah sungai jernih, tinggal seekor ikan kecil bernama Mina. Mina iri melihat ikan-ikan besar yang berenang di tengah sungai, tempat arusnya deras. "Aku juga ingin berenang di sana," katanya.',
-        'Ibu Mina mengingatkan, "Siripmu belum cukup kuat, Nak. Berlatihlah dulu di tepi." Mina menurut, meskipun kadang bosan. Setiap hari ia berenang melawan arus kecil di dekat bebatuan. Lama-lama, siripnya bertambah kuat.',
-        'Suatu hari, banjir kecil membuat arus di tepi sungai menjadi deras. Ikan-ikan kecil lain terseret, tetapi Mina mampu bertahan di balik batu. Ia bahkan menolong seekor ikan kecil masuk ke celah batu yang aman.'
+        'Di sebuah sungai jernih, tinggal seekor ikan kecil bernama Mina. Tubuhnya kecil dan sisiknya berwarna perak. Mina iri melihat ikan-ikan besar yang berenang di tengah sungai, tempat arusnya deras. "Aku juga ingin berenang di sana," katanya. Ia merasa ikan besar terlihat lebih hebat.',
+        'Ibu Mina mengingatkan, "Siripmu belum cukup kuat, Nak. Berlatihlah dulu di tepi." Mina menurut, meskipun kadang bosan. Teman-temannya sering mengajaknya bermain di tempat lain. Setiap hari ia berenang melawan arus kecil di dekat bebatuan. Kadang ia terdorong mundur, tetapi ia terus mencoba. Lama-lama, siripnya bertambah kuat. Ia bisa berenang lebih jauh tanpa cepat lelah.',
+        'Suatu hari, banjir kecil membuat arus di tepi sungai menjadi deras. Air sungai berubah keruh dan berwarna cokelat. Ikan-ikan kecil lain terseret, tetapi Mina mampu bertahan di balik batu. Ia bahkan menolong seekor ikan kecil masuk ke celah batu yang aman. Setelah air tenang, Ibu Mina memeluknya dengan bangga. Mina kini mengerti mengapa ibunya memintanya berlatih.'
       ],
       soal: [
         { m: T, l: 1, q: 'Di manakah Mina berlatih setiap hari?', o: ['Di tepi sungai dekat bebatuan', 'Di tengah sungai yang deras', 'Di danau yang tenang', 'Di laut yang luas'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'luar-teks'], b: 'Paragraf kedua: Mina berenang melawan arus kecil di dekat bebatuan, di tepi.' },
@@ -220,9 +220,9 @@
     {
       id: 't15', jenis: 'informasi', judul: 'Batik, Warisan Budaya Indonesia',
       isi: [
-        'Batik adalah kain bergambar yang dibuat dengan cara menorehkan malam, yaitu lilin panas, pada kain. Bagian kain yang tertutup malam tidak terkena pewarna. Setelah diwarnai, malam dilunturkan sehingga muncul motif.',
-        'Alat untuk menorehkan malam disebut canting. Batik yang dibuat dengan canting disebut batik tulis. Ada juga batik cap yang dibuat dengan cetakan tembaga. Batik tulis biasanya memerlukan waktu lebih lama, bahkan bisa berminggu-minggu untuk satu kain.',
-        'Setiap daerah memiliki motif khas, seperti mega mendung dari Cirebon dan parang dari Yogyakarta serta Surakarta. Pada 2 Oktober 2009, UNESCO menetapkan batik Indonesia sebagai Warisan Budaya Takbenda. Sejak itu, tanggal 2 Oktober diperingati sebagai Hari Batik Nasional.'
+        'Batik adalah kain bergambar yang dibuat dengan cara menorehkan malam, yaitu lilin panas, pada kain. Malam dipanaskan sampai cair agar mudah dioleskan. Bagian kain yang tertutup malam tidak terkena pewarna. Setelah diwarnai, malam dilunturkan sehingga muncul motif. Proses ini bisa diulang beberapa kali untuk mendapatkan banyak warna.',
+        'Alat untuk menorehkan malam disebut canting. Batik yang dibuat dengan canting disebut batik tulis. Setiap garisnya digambar dengan tangan. Ada juga batik cap yang dibuat dengan cetakan tembaga. Cetakan itu dicelupkan ke malam cair, lalu ditekan ke kain. Batik tulis biasanya memerlukan waktu lebih lama, bahkan bisa berminggu-minggu untuk satu kain.',
+        'Setiap daerah memiliki motif khas, seperti mega mendung dari Cirebon dan parang dari Yogyakarta serta Surakarta. Motif mega mendung berbentuk awan yang bergulung-gulung. Pada 2 Oktober 2009, UNESCO menetapkan batik Indonesia sebagai Warisan Budaya Takbenda. Sejak itu, tanggal 2 Oktober diperingati sebagai Hari Batik Nasional. Pada hari itu, banyak orang memakai baju batik ke sekolah dan kantor.'
       ],
       soal: [
         { m: T, l: 1, q: 'Apa nama alat untuk menorehkan malam pada kain?', o: ['Canting', 'Cap tembaga', 'Kuas', 'Pewarna'], k: 0, s: [null, 'detail-tertukar', 'luar-teks', 'detail-tertukar'], b: 'Paragraf kedua: alat untuk menorehkan malam disebut canting.' },

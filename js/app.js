@@ -155,7 +155,7 @@
 
   var V = {};
   V.analisis = function (a) {
-    var langkah = ['Memeriksa ' + a.n + ' jawaban', 'Mencocokkan dengan 37 pola kesalahan', 'Membandingkan dengan rata-rata nasional ' + E.RATA_NASIONAL.tahun, 'Menyusun resep latihan'];
+    var langkah = ['Memeriksa ' + a.n + ' jawaban', 'Mencocokkan dengan 36 pola kesalahan', 'Membandingkan dengan rata-rata nasional ' + E.RATA_NASIONAL.tahun, 'Menyusun resep latihan'];
     tampil('<div class="analisis"><div class="a-pindai"><span></span><span></span>' + ikon('stetoskop') + '</div><h1>Menganalisis hasil ' + esc(S.profil.nama) + '</h1>' +
       '<ul class="a-langkah">' + langkah.map(function (t, i) { return '<li style="animation-delay:' + (0.25 + i * 0.7) + 's">' + t + '</li>'; }).join('') + '</ul></div>', false);
     setTimeout(function () { if (layar === 'analisis') APP.ke('hasil', a.idx); }, 3400);

@@ -150,15 +150,6 @@
     awas: 'Lupa membagi 2 adalah kesalahan paling sering. Ingat gambar: segitiga itu setengah persegi panjang.',
     tip: 'Bagi dulu bilangan yang genap supaya hitungan lebih mudah: 14 : 2 = 7, lalu 7 × 9 = 63.' });
 
-  P({ id: 'geo-lingkaran', m: 'geometri', judul: 'Lingkaran', gen: ['geoLingkaran', 'geoRoda'], x: ['lingkaran-rumus'],
-    inti: '<ul><li><b>Jari-jari (r)</b>: dari titik pusat ke tepi. <b>Diameter (d)</b> = 2 × r.</li><li>π (pi) ≈ ' + f(22, 7) + ' (pakai jika angkanya kelipatan 7) atau 3,14.</li><li><b>Keliling</b> = π × d = 2 × π × r</li><li><b>Luas</b> = π × r × r</li></ul>',
-    contoh: [
-      { s: 'Lingkaran berjari-jari 14 cm. Hitung luasnya.', l: ['Jari-jari 14, kelipatan 7 → pakai ' + f(22, 7) + '.', f(22, 7) + ' × 14 × 14 = 22 × 2 × 14 = 616.'], j: '616 cm²' },
-      { s: 'Roda berdiameter 70 cm. Berapa kelilingnya?', l: ['Keliling = π × d.', f(22, 7) + ' × 70 = 22 × 10 = 220.'], j: '220 cm' }
-    ],
-    awas: 'Luas memakai r × r (dua kali jari-jari). Keliling hanya satu kali (dengan d). Jika soal memberi diameter, bagi 2 dulu untuk menghitung luas.',
-    tip: 'Ingat: Luas → "pi r r" (ada kuadrat, satuan cm²). Keliling → "pi d" (satuan cm).' });
-
   P({ id: 'geo-ruang', m: 'geometri', judul: 'Bangun ruang: volume dan kerangka', gen: ['geoVolume', 'geoKawat', 'geoKubusSatuan'], x: ['volume-salah'],
     inti: '<ul><li><b>Volume kubus</b> = s × s × s</li><li><b>Volume balok</b> = p × l × t</li><li>Satuan volume: cm³, m³. Ingat 1 liter = 1 dm³ = 1.000 cm³.</li></ul>' +
       '<p><b>Kerangka</b> kubus dan balok punya <b>12 rusuk</b>. Panjang kerangka kubus = 12 × s. Balok = 4 × (p + l + t).</p>',
@@ -168,6 +159,15 @@
     ],
     awas: 'Volume adalah tiga ukuran dikali, bukan dijumlahkan. Dan kerangka (panjang kawat) bukan volume.',
     tip: 'Volume kubus 64 cm³? Cari bilangan yang dikali tiga kali hasilnya 64 → 4. Jadi rusuknya 4 cm.' });
+
+  P({ id: 'geo-pandang', m: 'geometri', judul: 'Tampak depan, atas, dan samping', gen: ['geoPandangan'], x: ['pandangan-tertukar'],
+    inti: '<p>Susunan kubus bisa dilihat dari tiga arah. Setiap arah menghasilkan gambar persegi-persegi yang berbeda.</p><ul><li><b>Tampak depan</b>: mata sejajar dengan sisi depan. Setiap lajur terlihat setinggi kolom <b>tertinggi</b> di lajur itu.</li><li><b>Tampak samping kanan</b>: mata di sebelah kanan. Lajur depan ada di kiri gambar, lajur belakang di kanan.</li><li><b>Tampak atas</b>: mata dari atas. Setiap petak yang ada kubusnya terlihat sebagai <b>satu</b> persegi, berapa pun tingginya.</li></ul>',
+    contoh: [
+      { s: 'Tiga kolom kubus berjajar dari kiri ke kanan, tingginya 2, 3, dan 1. Seperti apa tampak depannya?', l: ['Dari depan, setiap kolom terlihat setinggi kubusnya.', 'Gambar 3 lajur: 2 persegi, 3 persegi, 1 persegi.'], j: 'Tiga lajur bertinggi 2, 3, 1' },
+      { s: 'Ada 4 petak berisi kubus (2 di depan, 2 di belakang), tingginya berbeda-beda. Berapa persegi pada tampak atas?', l: ['Dari atas, tinggi tidak terlihat.', 'Setiap petak berisi kubus = 1 persegi.'], j: '4 persegi' }
+    ],
+    awas: 'Tampak atas tidak menunjukkan tinggi. Jangan menggambar lebih dari satu persegi untuk satu tumpukan.',
+    tip: 'Tutup sebelah mata dan bayangkan kamu berdiri tepat di depan, di atas, atau di samping susunan itu.' });
 
   P({ id: 'geo-sifat', m: 'geometri', judul: 'Sifat-sifat bangun', gen: ['geoSifat'], x: ['sifat-bangun'],
     inti: '<table class="tb"><tr><th>Bangun</th><th>Sifat penting</th></tr><tr><td>Persegi</td><td>4 sisi sama, 4 sudut siku-siku</td></tr><tr><td>Persegi panjang</td><td>sisi berhadapan sama, 4 sudut siku-siku</td></tr><tr><td>Belah ketupat</td><td>4 sisi sama, diagonal tegak lurus</td></tr><tr><td>Layang-layang</td><td>2 pasang sisi berdekatan sama</td></tr><tr><td>Jajargenjang</td><td>sisi berhadapan sejajar dan sama</td></tr><tr><td>Trapesium</td><td>tepat sepasang sisi sejajar</td></tr></table>' +
@@ -222,7 +222,7 @@
     tip: 'Sudut 90° mirip pojok buku. Bandingkan sudut lain dengan pojok buku untuk menebak jenisnya.' });
 
   // ================= DATA =================
-  P({ id: 'dat-baca', m: 'data', judul: 'Membaca diagram, tabel, dan piktogram', gen: ['datBatang', 'datTabel', 'datPikto', 'datGaris', 'datTabelDua'], x: ['skala-data', 'baca-data'],
+  P({ id: 'dat-baca', m: 'data', judul: 'Membaca diagram, tabel, dan piktogram', gen: ['datBatang', 'datTabel', 'datPikto', 'datTabelDua'], x: ['skala-data', 'baca-data'],
     inti: '<ol><li>Baca <b>judul</b> dan <b>keterangan</b> dulu: data tentang apa?</li><li>Perhatikan <b>skala</b> sumbu diagram batang (naik 2, 5, atau 10?).</li><li>Pada piktogram, cek nilai <b>satu gambar</b>. Setengah gambar = setengah nilainya.</li><li>Cari baris atau batang yang ditanya dengan teliti.</li></ol>',
     contoh: [
       { s: 'Pada piktogram, 1 gambar buku = 10 buku. Kelas 6A punya 3½ gambar. Berapa buku?', l: ['3 gambar = 3 × 10 = 30.', '½ gambar = 5.', '30 + 5 = 35.'], j: '35 buku' },
@@ -230,15 +230,6 @@
     ],
     awas: 'Jangan menghitung jumlah gambar saja tanpa mengalikan dengan nilai satu gambar.',
     tip: 'Tandai dengan jari atau pensil batang yang sedang kamu baca supaya tidak tertukar.' });
-
-  P({ id: 'dat-rata', m: 'data', judul: 'Rata-rata, modus, dan median', gen: ['datRata', 'datMedian'], x: ['rata-rata'],
-    inti: '<ul><li><b>Rata-rata</b> = jumlah semua data : banyak data.</li><li><b>Modus</b> = data yang paling sering muncul.</li><li><b>Median</b> = nilai tengah setelah data <b>diurutkan</b>.</li></ul>',
-    contoh: [
-      { s: 'Nilai 5 siswa: 70, 80, 75, 90, 85. Rata-ratanya?', l: ['Jumlah: 70 + 80 + 75 + 90 + 85 = 400.', 'Banyak data: 5.', '400 : 5 = 80.'], j: '80' },
-      { s: 'Rata-rata 4 ulangan Dimas 75. Berapa nilai ulangan ke-5 agar rata-ratanya 78?', l: ['Jumlah 4 nilai: 4 × 75 = 300.', 'Jumlah 5 nilai yang dibutuhkan: 5 × 78 = 390.', '390 − 300 = 90.'], j: '90' }
-    ],
-    awas: 'Hitung banyak data dengan teliti, termasuk data yang nilainya sama.',
-    tip: 'Rata-rata pasti berada di antara data terkecil dan terbesar. Jika tidak, hitunganmu salah.' });
 
   // ================= BAHASA INDONESIA =================
   P({ id: 'bi-info', m: 'tekstual', judul: 'Menemukan informasi di teks', gen: null, x: ['luar-teks', 'detail-tertukar'],

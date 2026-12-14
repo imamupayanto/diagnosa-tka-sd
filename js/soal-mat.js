@@ -624,9 +624,9 @@
     var tot = fq.reduce(function (a, b) { return a + b; }, 0), mi = fq.indexOf(Math.max.apply(null, fq));
     if (lv === 1) {
       return mk(r, {
-        mapel: M, materi: 'data', level: 1, gen: 'datTabel', teks: 'Tabel nilai ulangan Matematika kelas 6:' + tbl + 'Modus (nilai yang paling sering muncul) adalah ...',
+        mapel: M, materi: 'data', level: 1, gen: 'datTabel', teks: 'Tabel nilai ulangan Matematika kelas 6:' + tbl + 'Nilai yang diperoleh paling banyak murid adalah ...',
         benar: String(nil[mi]), salah: [[String(fq[mi]), 'baca-data'], ['100', 'baca-data'], [String(nil[(mi + 2) % 5]), 'baca-data'], ['80', 'baca-data']],
-        bahas: 'Banyak murid terbesar adalah ' + fq[mi] + ', yaitu pada nilai ' + nil[mi] + '. Jadi modusnya ' + nil[mi] + '.'
+        bahas: 'Cari banyak murid yang terbesar: ' + fq[mi] + ' murid, yaitu pada nilai ' + nil[mi] + '. Jawabannya nilainya (' + nil[mi] + '), bukan banyak muridnya.'
       });
     }
     if (lv === 2) {
@@ -637,11 +637,13 @@
         bahas: '"Paling sedikit 80" berarti nilai 80, 90, dan 100. Jumlahnya ' + fq[2] + ' + ' + fq[3] + ' + ' + fq[4] + ' = ' + ge + ' murid.'
       });
     }
-    var jml = nil.reduce(function (a, n, i) { return a + n * fq[i]; }, 0), rata = Math.round(jml / tot * 10) / 10;
+    var atas = fq[3] + fq[4], bawah = fq[0] + fq[1];
+    if (atas === bawah) { fq[4]++; atas++; tot++; tbl = '<table class="tb"><tr><th>Nilai</th>' + nil.map(function (n) { return '<td>' + n + '</td>'; }).join('') + '</tr><tr><th>Banyak murid</th>' + fq.map(function (f) { return '<td>' + f + '</td>'; }).join('') + '</tr></table>'; }
+    var lebih = atas > bawah;
     return mk(r, {
-      mapel: M, materi: 'data', level: 3, gen: 'datTabel', teks: 'Tabel nilai ulangan Matematika kelas 6:' + tbl + 'Rata-rata nilai ulangan kelas itu adalah ... (dibulatkan satu angka di belakang koma)',
-      benar: fmt(rata), salah: [['80', 'rata-rata'], [fmt(Math.round(tot / 5 * 10) / 10), 'rata-rata'], [fmt(Math.round(jml / 5 * 10) / 10), 'rata-rata'], [fmt(rata + 2.5), 'salah-hitung']],
-      bahas: 'Jumlah semua nilai = ' + nil.map(function (n, i) { return n + '×' + fq[i]; }).join(' + ') + ' = ' + fmt(jml) + '. Banyak murid = ' + tot + '. Rata-rata = ' + fmt(jml) + ' : ' + tot + ' ≈ ' + fmt(rata) + '.'
+      mapel: M, materi: 'data', level: 3, gen: 'datTabel', teks: 'Tabel nilai ulangan Matematika kelas 6:' + tbl + 'Murid yang nilainya <b>lebih dari 80</b> ' + (lebih ? 'lebih banyak' : 'lebih sedikit') + ' daripada murid yang nilainya <b>kurang dari 80</b>. Selisihnya adalah ...',
+      benar: Math.abs(atas - bawah) + ' murid', salah: [[Math.abs(atas + fq[2] - bawah) + ' murid', 'baca-data'], [(atas + bawah) + ' murid', 'baca-data'], [Math.abs(fq[4] - fq[0]) + ' murid', 'baca-data'], [(Math.abs(atas - bawah) + 2) + ' murid', 'salah-hitung']],
+      bahas: 'Lebih dari 80: nilai 90 dan 100 = ' + fq[3] + ' + ' + fq[4] + ' = ' + atas + '. Kurang dari 80: nilai 60 dan 70 = ' + fq[0] + ' + ' + fq[1] + ' = ' + bawah + '. Nilai 80 tidak dihitung. Selisih = ' + Math.abs(atas - bawah) + ' murid.'
     });
   }
   function datPikto(r, lv) {
@@ -693,13 +695,14 @@
     pecahan: [[pecJumlah, [1, 2, 3]], [pecPersen, [1, 2, 3]], [pecBanding, [1, 2]], [pecDari, [1, 2, 3]], [pecSenilai, [1, 2]], [pecKali, [2, 3]]],
     operasi: [[opUrutan, [1, 2, 3]], [opCerita, [1, 2, 3]], [opBs, [2, 3]], [opTaksir, [2]]],
     kpk: [[kpkCerita, [1, 2, 3]], [fpbCerita, [1, 2, 3]], [faktorPgk, [1, 2]], [faktorPrima, [2, 3]]],
-    geometri: [[geoPersegiPanjang, [1, 2, 3]], [geoSegitiga, [1, 2]], [geoVolume, [1, 2, 3]], [geoLingkaran, [2, 3]], [geoSifat, [1, 2]], [geoKawat, [2, 3]]],
+    geometri: [[geoPersegiPanjang, [1, 2, 3]], [geoSegitiga, [1, 2]], [geoVolume, [1, 2, 3]], [geoSifat, [1, 2]], [geoKawat, [2, 3]]],
     ukur: [[ukSatuan, [1, 2, 3]], [ukWaktu, [1, 2, 3]], [ukKecepatan, [1, 2, 3]], [ukVolume, [2]], [ukSudut, [1, 2, 3]], [ukTaksir, [1]]],
-    data: [[datBatang, [1, 2, 3]], [datTabel, [1, 2, 3]], [datPikto, [1, 2, 3]], [datRata, [2, 3]]]
+    data: [[datBatang, [1, 2, 3]], [datTabel, [1, 2, 3]], [datPikto, [1, 2, 3]]]
   };
   // Membuat satu soal: materi, level, dan (opsional) nama pembuat tertentu
   TKA.soalMat = function (r, materi, level, genName) {
     var list = TKA.GEN_MAT[materi];
+    if (genName && !list.some(function (g) { return g[0].name === genName; })) genName = null;
     var cocok = list.filter(function (g) { return (!genName || g[0].name === genName) && g[1].indexOf(level) >= 0; });
     if (!cocok.length) cocok = list.filter(function (g) { return !genName || g[0].name === genName; });
     var g = pick(r, cocok);

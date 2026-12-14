@@ -645,13 +645,73 @@
       bahas: 'Terbanyak: ' + hewan[mx] + ' (' + val[mx] + '). Jumlah seluruhnya ' + val.join(' + ') + ' = ' + tot + '. Selisih ' + hewan[a] + ' dan ' + hewan[b] + ' = ' + sel + '.' });
   }
 
+  // ---------- VISUALISASI SPASIAL: tampak depan, atas, dan samping ----------
+  function pandOk(h) {
+    var W = h.length, tot = 0, x, y;
+    for (x = 0; x < W; x++) { if (Math.max.apply(null, h[x]) === 0) return false; if (h[x][1] > 0 && h[x][1] < h[x][0]) return false; tot += h[x][0] + h[x][1]; }
+    for (y = 0; y < 2; y++) if (!h.some(function (c) { return c[y] > 0; })) return false;
+    var v = pandView(h);
+    if (tot < 4 || tot > 12) return false;
+    var s = [sig(v.depan), sig(v.atas), sig(v.samping), sig(cermin(v.depan))];
+    return new Set(s).size === 4;
+  }
+  function pandView(h) {
+    var W = h.length, x, y, k;
+    var tD = h.map(function (c) { return Math.max(c[0], c[1]); }), mD = Math.max.apply(null, tD), depan = [];
+    for (k = mD; k >= 1; k--) depan.push(tD.map(function (t) { return t >= k; }));
+    var tS = [0, 1].map(function (yy) { return Math.max.apply(null, h.map(function (c) { return c[yy]; })); }), mS = Math.max.apply(null, tS), samping = [];
+    for (k = mS; k >= 1; k--) samping.push(tS.map(function (t) { return t >= k; }));
+    var atas = [1, 0].map(function (yy) { return h.map(function (c) { return c[yy] > 0; }); });
+    return { depan: depan, samping: samping, atas: atas, tD: tD, tS: tS };
+  }
+  function cermin(g) { return g.map(function (row) { return row.slice().reverse(); }); }
+  function balikAtas(g) { return g.slice().reverse(); }
+  function sig(g) { return g.map(function (row) { return row.map(function (b) { return b ? 1 : 0; }).join(''); }).join('/'); }
+  function kisi(g) {
+    var s = 18, w = g[0].length * s + 4, hh = g.length * s + 4, o = '<svg viewBox="0 0 ' + w + ' ' + hh + '" width="' + w * 2 + '" height="' + hh * 2 + '" class="grafik pandang" role="img" aria-label="gambar persegi">';
+    g.forEach(function (row, i) { row.forEach(function (b, j) { if (b) o += '<rect x="' + (2 + j * s) + '" y="' + (2 + i * s) + '" width="' + s + '" height="' + s + '" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.5"/>'; }); });
+    return o + '</svg><i hidden>' + sig(g) + '</i>';
+  }
+  function tumpukan(h) {
+    var s = 26, W = h.length, D = 2, mx = 0, x, y, z;
+    h.forEach(function (c) { mx = Math.max(mx, c[0], c[1]); });
+    var lebar = W * s + D * s / 2 + 8, tinggi = mx * s + D * s / 2 + 8, alas = tinggi - 4;
+    var o = '<svg viewBox="0 0 ' + lebar + ' ' + tinggi + '" class="grafik" style="max-width:' + Math.round(lebar * 2.2) + 'px" role="img" aria-label="Susunan kubus">';
+    function p(a) { return a.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); }
+    for (y = D - 1; y >= 0; y--) for (x = 0; x < W; x++) for (z = 0; z < h[x][y]; z++) {
+      var X = 4 + x * s + y * s / 2, Y = alas - z * s - y * s / 2;
+      o += '<rect x="' + X + '" y="' + (Y - s) + '" width="' + s + '" height="' + s + '" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.2"/>';
+      o += '<polygon points="' + p([[X, Y - s], [X + s, Y - s], [X + 1.5 * s, Y - 1.5 * s], [X + 0.5 * s, Y - 1.5 * s]]) + '" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.2"/>';
+      o += '<polygon points="' + p([[X + s, Y], [X + 1.5 * s, Y - 0.5 * s], [X + 1.5 * s, Y - 1.5 * s], [X + s, Y - s]]) + '" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.2"/>';
+    }
+    return o + '</svg><div class="ket">Depan = sisi yang menghadap kita. Kanan = sisi kanan gambar.</div>';
+  }
+  function geoPandangan(r, lv) {
+    var h, g = 0;
+    do { var W = ri(r, 2, 3); h = []; for (var x = 0; x < W; x++) h.push([ri(r, 0, 3), ri(r, 0, 3)]); g++; } while (g < 400 && !pandOk(h));
+    if (!pandOk(h)) h = [[1, 2], [0, 3], [2, 2]];
+    var v = pandView(h), arah = lv === 1 ? 'depan' : lv === 2 ? 'atas' : 'samping', benar = v[arah], salah = [];
+    var lab = 'pandangan-tertukar';
+    if (arah === 'depan') salah = [[kisi(v.samping), lab], [kisi(v.atas), lab], [kisi(cermin(v.depan)), lab]];
+    if (arah === 'atas') salah = [[kisi(v.depan), lab], [kisi(balikAtas(v.atas)), lab], [kisi(v.samping), lab], [kisi(cermin(v.atas)), lab]];
+    if (arah === 'samping') salah = [[kisi(cermin(v.samping)), lab], [kisi(v.depan), lab], [kisi(v.atas), lab]];
+    var nama = { depan: 'tampak depan', atas: 'tampak atas', samping: 'tampak samping kanan' }[arah];
+    var bahas = arah === 'depan' ? 'Dari depan, yang terlihat adalah kolom tertinggi di setiap lajur. Tinggi dari kiri ke kanan: ' + v.tD.join(', ') + ' kubus.'
+      : arah === 'atas' ? 'Dari atas, setiap petak yang berisi kubus terlihat sebagai satu persegi, tidak peduli tingginya. Baris belakang digambar di atas, baris depan di bawah.'
+      : 'Dari kanan, kita melihat dua lajur: depan (di kiri gambar) dan belakang (di kanan gambar). Tingginya ' + v.tS.join(' dan ') + ' kubus.';
+    return mk(r, { mapel: M, materi: 'geometri', level: lv, gen: 'geoPandangan', teks: 'Perhatikan susunan kubus berikut.' + tumpukan(h) + 'Gambar <b>' + nama + '</b> susunan kubus tersebut adalah ...',
+      benar: kisi(benar), salah: salah, bahas: bahas });
+  }
+
+  // Generator lama di luar kisi-kisi TKA SD (lingkaran, bilangan negatif, kuadrat, perbandingan, skala, debit,
+  // luas permukaan, rata-rata/median/modus, diagram garis dan lingkaran) sengaja tidak didaftarkan.
   var BARU = {
     pecahan: [[pecCampuran, [1, 2, 3]], [pecSisa, [1, 2, 3]], [pecBagiCerita, [2, 3]], [pecDesimal, [1, 2, 3]], [pecPersenCerita, [1, 2, 3]]],
-    operasi: [[opNegatif, [1, 2, 3]], [opPola, [1, 2, 3]], [opUang, [1, 2, 3]], [opKuadrat, [1, 2, 3]], [opPerbandingan, [1, 2, 3]]],
+    operasi: [[opPola, [1, 2, 3]], [opUang, [1, 2, 3]]],
     kpk: [[kpkTiga, [2, 3]], [fpbTiga, [2, 3]], [kpkTanggal, [2, 3]], [kpkBs, [2, 3]], [primaPgk, [1, 2]]],
-    geometri: [[geoGabungan, [2, 3]], [geoTrapesium, [1, 2, 3]], [geoRoda, [1, 2, 3]], [geoKubusSatuan, [1, 2, 3]], [geoPermukaan, [1, 2, 3]]],
-    ukur: [[ukDebit, [1, 2, 3]], [ukBerat, [1, 2, 3]], [ukHari, [1, 2, 3]], [ukSkala, [1, 2, 3]], [ukTiba, [1, 2, 3]]],
-    data: [[datMedian, [1, 2, 3]], [datLingkaran, [1, 2, 3]], [datGaris, [1, 2, 3]], [datTabelDua, [1, 2, 3]], [datBs, [2, 3]]]
+    geometri: [[geoGabungan, [2, 3]], [geoTrapesium, [1, 2, 3]], [geoKubusSatuan, [1, 2, 3]], [geoPandangan, [1, 2, 3]], [geoPandangan, [1, 2, 3]]],
+    ukur: [[ukBerat, [1, 2, 3]], [ukHari, [1, 2, 3]], [ukTiba, [1, 2, 3]]],
+    data: [[datTabelDua, [1, 2, 3]], [datBs, [2, 3]]]
   };
   for (var m in BARU) TKA.GEN_MAT[m] = TKA.GEN_MAT[m].concat(BARU[m]);
 })(typeof window !== 'undefined' ? window : globalThis);
