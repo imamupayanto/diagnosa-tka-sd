@@ -484,6 +484,20 @@ input:focus, textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(
 .pi-status { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: .9rem; color: var(--pudar); margin: 4px 0 10px; }
 .pi-tombol { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pi-tombol button { margin: 0; }
+/* kenyamanan: jawaban salah jelas merah, rayakan jawaban benar, kotak tanya */
+.pilih.benar, .pilih.dipilih.benar { border-color: var(--hijau); background: #dcfce7; box-shadow: 0 0 0 4px rgba(22, 163, 74, .14); }
+.pilih.salah, .pilih.dipilih.salah { border-color: var(--merah); background: #fee2e2; box-shadow: 0 0 0 4px rgba(225, 29, 72, .12); }
+.pilih.benar .huruf { background: var(--hijau); color: #fff; }
+.pilih.salah .huruf { background: var(--merah); color: #fff; }
+.umpan.rayakan { animation: rayakan .5s ease; }
+@keyframes rayakan { 0% { transform: scale(.94); } 55% { transform: scale(1.03); } 100% { transform: none; } }
+.tes-bawah button { white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+.vonis.zona-merah.lembut { background: linear-gradient(145deg, #7c2d12 0%, #c2410c 55%, #fb923c 100%); }
+.modal { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); display: grid; place-items: center; z-index: 20; padding: 20px; animation: muncul .15s ease; }
+.m-kotak { background: #fff; border-radius: 20px; padding: 20px; max-width: 360px; width: 100%; box-shadow: var(--bayang-tinggi); }
+.m-kotak p { margin: 0 0 14px; font-weight: 600; }
+.m-tombol { display: flex; gap: 10px; }
+.m-tombol button { flex: 1; margin: 0; }
 @media print { body { background: #fff !important; } #nav, button, .tombol, .toast, .konfeti { display: none !important; } body { background: #fff; } .kartu { border-color: #999; box-shadow: none; } .vonis, .meter { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
 .promo-app { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 14px; padding: 10px 12px; font-size: .92rem; text-align: center; }

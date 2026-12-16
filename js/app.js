@@ -26,6 +26,33 @@
     var d = document.createElement('div'); d.className = 'toast'; d.innerHTML = t; document.body.appendChild(d);
     setTimeout(function () { d.classList.add('hilang'); }, 2600); setTimeout(function () { d.remove(); }, 3200);
   }
+  // Suara dibuat langsung (tanpa file), getar halus kalau perangkat mendukung.
+  var AC = null, NADA = { benar: [[660, 0, .12], [880, .1, .2]], salah: [[330, 0, .16], [262, .13, .24]], selesai: [[523, 0, .13], [659, .12, .13], [784, .24, .13], [1047, .36, .32]] };
+  function bunyi(j) {
+    if (!S || S.bisu) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+      NADA[j].forEach(function (n) {
+        var o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + n[1];
+        o.type = j === 'salah' ? 'triangle' : 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + n[2]);
+        o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + n[2] + 0.05);
+      });
+    } catch (e) { /* tanpa suara */ }
+    try { if (navigator.vibrate) navigator.vibrate(j === 'benar' ? 25 : j === 'salah' ? [40, 60, 40] : [30, 50, 30, 50, 60]); } catch (e) {}
+  }
+  // Pengganti confirm(): kotak tanya di dalam aplikasi.
+  function tanya(pesan, ya, lblYa, bahaya) {
+    var w = document.createElement('div'); w.className = 'modal';
+    w.innerHTML = '<div class="m-kotak" role="dialog" aria-modal="true"><p>' + pesan + '</p><div class="m-tombol"><button class="tipis" data-m="0">Tidak</button><button class="' + (bahaya ? 'bahaya' : 'utama') + '" data-m="1">' + (lblYa || 'Ya, lanjut') + '</button></div></div>';
+    document.body.appendChild(w);
+    w.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-m]'); if (!b && e.target !== w) return;
+      e.stopPropagation(); w.remove(); if (b && b.dataset.m === '1') ya();
+    });
+  }
+  function nDijawab(B) { return B.tes.items.filter(function (it, i) { return B.tes.latihan ? B.cek[i] : lengkap(it, B.jawab[i]); }).length; }
+  var gulirUmpan = false;
   function tampilLencanaBaru() {
     E.ambilLencanaBaru().forEach(function (k, i) {
       var L = E.LENCANA.filter(function (x) { return x[0] === k; })[0];
@@ -165,9 +192,9 @@
 
   // ---------- kunci akses ----------
   V.kunci = function () {
-    tampil('<div class="tengah"><img class="logo-ikon" src="img/logo.svg" alt=""><h1>Dokter TKA <span class="lencana">SD</span></h1><p>Persiapan 100 hari menuju TKA Periksa dulu, lalu latihan tepat di bagian yang lemah.</p>' +
+    tampil('<div class="tengah"><img class="logo-ikon" src="img/logo.svg" alt=""><h1>Dokter TKA <span class="lencana">SD</span></h1><p>Persiapan 100 hari menuju TKA. Periksa dulu, lalu latihan tepat di bagian yang lemah.</p>' +
       '<div class="kartu"><label for="kode">Masukkan kode akses</label><input id="kode" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="12">' +
-      '<button class="utama" data-act="masuk">Masuk</button><div id="pesan" class="kecil merah-t"></div></div>' +
+      '<button class="utama besar" data-act="masuk">Masuk</button><div id="pesan" class="kecil merah-t"></div></div>' +
       '<p class="kecil">Kode akses didapat setelah pembelian. Satu kode untuk satu anak.</p>' +
       '<p><button class="tipis" data-go="beli">Belum punya kode? Lihat cara membeli</button> <button class="tipis" data-go="beranda">‹ Kembali</button></p>' +
       '<details class="kecil"><summary>Pindah dari perangkat lain?</summary><p>Masukkan kode akses dulu, lalu buka Pengaturan dan tempel kode simpan progres.</p></details>' +
@@ -320,9 +347,10 @@
     if (TKA.TANPA_KODE) h += '<div class="mode-uji">🧪 Mode uji: ' + (PRATINJAU ? 'tampilan calon pembeli' : 'tanpa kode akses') + '</div>';
     h += '<div class="hero"><div class="h-kiri"><div class="h-halo">Halo, ' + esc(S.profil.nama) + ' 👋</div><div class="h-fase">' + f.nama + '</div></div>' +
       '<div class="h-hitung"><b>' + (s > 0 ? s : '0') + '</b><span>' + (s > 0 ? 'hari lagi TKA' : 'Hari TKA!') + '</span></div>' +
-      (E.diagSelesai() ? '<div class="h-streak">' + (rt > 0 ? '🔥 ' + rt + ' hari beruntun' : '📅 ' + Object.keys(S.harian).filter(function (d) { return S.harian[d].dosis; }).length + ' hari sudah belajar') + '</div>' : '') + '</div>';
-    if (S.berjalan) {
-      h += '<div class="kartu sorot"><b>Ada yang belum selesai</b><p>' + esc(S.berjalan.tes.nama) + ', soal ' + (S.berjalan.idx + 1) + ' dari ' + S.berjalan.tes.items.length + '.</p><button class="utama" data-act="lanjut">Lanjutkan</button> <button class="tipis" data-act="batalTes">Batalkan</button></div>';
+      (E.diagSelesai() ? '<div class="h-streak">' + (rt > 0 ? '🔥 ' + rt + ' hari beruntun' : (function (nh) { return nh ? '📅 ' + nh + ' hari sudah belajar' : '🚀 Hari pertamamu, ayo mulai!'; })(Object.keys(S.harian).filter(function (d) { return S.harian[d].dosis; }).length)) + '</div>' : '') + '</div>';
+    var misiJalan = S.berjalan && S.berjalan.tes.jenis === 'dosis' && E.diagSelesai() && terbuka();
+    if (S.berjalan && !misiJalan) {
+      h += '<div class="kartu sorot"><b>Ada yang belum selesai</b><p>' + esc(S.berjalan.tes.nama) + ': ' + nDijawab(S.berjalan) + ' dari ' + S.berjalan.tes.items.length + ' soal sudah dijawab.</p><button class="utama" data-act="lanjut">Lanjutkan</button> <button class="tipis" data-act="batalTes">Batalkan</button></div>';
     }
     if (!E.diagSelesai()) {
       if (!S.berjalan) h += kartuDalamApp(false);
@@ -356,7 +384,7 @@
         (nU ? ', plus ' + nU + ' soal yang dulu salah' : '') + '.</p></div></div>') +
         (tg.jenis === 'kembali' ? '<p class="kecil">Selamat datang lagi! Hari ini cukup 5 soal yang mudah dulu.</p>' : '') +
         (ringan ? '<p class="kecil">' + esc(ringan.nama) + ': cukup 5 soal.</p>' : '') +
-        '<button class="utama besar" data-act="mulaiDosis">Mulai misi</button>';
+        (misiJalan ? '<button class="utama besar" data-act="lanjut">Lanjutkan misi (' + nDijawab(S.berjalan) + '/' + S.berjalan.tes.items.length + ')</button>' : '<button class="utama besar" data-act="mulaiDosis">Mulai misi</button>');
       var sb = E.saranBelajar(rk[0].m);
       if (sb) h += '<div class="saran-belajar"><span class="sb-ikon">📘</span><div><b>Baca caranya dulu, 3 menit</b><div class="kecil">' + esc(sb.judul) + '</div></div><button class="tipis" data-act="bukaPelajaran" data-id="' + sb.id + '">Baca</button></div>';
     }
@@ -514,13 +542,15 @@
     if (latihan && !sudahCek && dibantu) h += '<div class="petunjuk-kotak">💡 <b>Petunjuk:</b> ' + petunjukUntuk(it) + '</div>';
     if (latihan && sudahCek) {
       var ok = E.nilai(it, jw), pola = ok ? null : E.polaSalah(it, jw);
-      h += '<div class="umpan ' + (ok ? 'ok' : 'tidak') + '"><b>' + (ok ? (dibantu ? '✅ Benar dengan petunjuk' : '✅ Benar!') : '❌ Belum tepat') + '</b>' +
+      var run = B.beruntun || 0, puji = ['Benar!', 'Hebat!', 'Mantap!', 'Tepat sekali!'][B.idx % 4];
+      h += '<div id="umpan" class="umpan ' + (ok ? 'ok' : 'tidak') + (ok && gulirUmpan ? ' rayakan' : '') + '"><b>' + (ok ? (dibantu ? '✅ Benar dengan petunjuk' : '✅ ' + puji + (run >= 2 ? ' ' + run + ' kali berturut-turut 🔥' : '')) : '🤔 Belum tepat, tidak apa-apa') + '</b>' +
+        (!ok ? '<div class="kecil">Lihat caranya di bawah, lalu coba soal kembarannya.</div>' : '') +
         (ok && dibantu ? '<div class="kecil">Soal seperti ini akan muncul lagi supaya kamu bisa mengerjakannya tanpa petunjuk.</div>' : '') +
         (pola && TKA.PENYAKIT[pola] ? '<div class="kecil">Kemungkinan penyebab: ' + TKA.PENYAKIT[pola][0] + '</div>' : '') +
         '<div class="bahas">' + it.bahas + '</div>' + (!ok && !it.kembar ? '<button class="tipis" data-act="kembar">Coba soal kembaran</button>' : '') + tombolPelajaran(pola) + '</div>';
     }
     h += '<div class="tes-bawah">';
-    h += '<button class="tipis" data-act="mundur"' + (pos === 0 || latihan ? ' disabled' : '') + '>‹ Sebelumnya</button>';
+    if (!latihan) h += '<button class="tipis" data-act="mundur"' + (pos === 0 ? ' disabled' : '') + '>‹ Sebelumnya</button>';
     if (latihan && !sudahCek && !dibantu) h += '<button class="tipis" data-act="petunjuk">💡 Petunjuk</button>';
     if (latihan && !sudahCek) h += '<button class="utama" data-act="periksa"' + (lengkap(it, jw) ? '' : ' disabled') + '>Periksa</button>';
     else if (pos < daftar.length - 1) h += '<button class="utama" data-act="maju">Berikutnya ›</button>';
@@ -531,6 +561,7 @@
       if (pos < daftar.length - 1) h += '<div class="tengah"><button class="tipis kecil" data-act="selesaiBagian">Kumpulkan bagian ini sekarang</button></div>';
     }
     tampil(h, false);
+    if (gulirUmpan) { gulirUmpan = false; var u = el('umpan'); if (u && u.scrollIntoView) setTimeout(function () { u.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
     if (B.sisa) {
       timer = setInterval(function () {
         B.sisa[B.bagian]--; var w = el('waktu'); if (w) { w.textContent = '⏱ ' + jam(B.sisa[B.bagian]); w.classList.toggle('mepet', B.sisa[B.bagian] < 300); }
@@ -570,18 +601,18 @@
     APP.ke('hasilLatihan', { b: b, n: n, jenis: jenis, rekor: rekorBaru });
   }
   V.jeda = function () {
-    tampil('<div class="tengah"><div class="logo">☕</div><h1>Bagian Matematika selesai</h1><p>Istirahat sebentar, minum air, lalu lanjut ke Bahasa Indonesia. Waktu belum berjalan sampai kamu menekan tombol.</p><button class="utama" data-act="lanjut">Mulai Bahasa Indonesia</button></div>', false);
+    tampil('<div class="tengah"><div class="logo">💧</div><h1>Bagian Matematika selesai</h1><p>Istirahat sebentar, minum air, lalu lanjut ke Bahasa Indonesia. Waktu belum berjalan sampai kamu menekan tombol.</p><button class="utama" data-act="lanjut">Mulai Bahasa Indonesia</button></div>', false);
   };
 
   // ---------- hasil ----------
   V.hasil = function (i) {
     var idx = i == null ? S.tes.length - 1 : i, t = S.tes[idx]; if (!t) return APP.ke('beranda');
     var z = zonaTerburuk(), merahM = ['mat', 'bi'].filter(function (m) { var s = E.statusMapel(m); return s && s.zona === 'merah'; }).map(function (m) { return TKA.MAPEL[m].nama; });
-    var JUDUL = { merah: [ikon('awas'), 'Perlu latihan segera', '<b>' + merahM.join(' dan ') + '</b> masih di bawah rata-rata. Tenang, penyebabnya sudah ketemu.'],
+    var JUDUL = { merah: [ikon('stetoskop'), 'Ini titik awalmu, ayo mulai!', '<b>' + merahM.join(' dan ') + '</b> masih perlu dilatih (di bawah rata-rata). Penyebabnya sudah ketemu, jadi latihannya bisa tepat sasaran.'],
       kuning: [ikon('perisai'), 'Cukup, tapi belum aman', 'Sudah di atas rata-rata, tapi masih bisa turun. Ayo naikkan lagi!'],
       hijau: [ikon('bintang'), 'Hasil yang bagus!', 'Jauh di atas rata-rata. Pertahankan!'] }[z] || [ikon('stetoskop'), 'Hasil pemeriksaan', ''];
     var noLap = 'TKA-' + String(t.tgl || '').replace(/-/g, '').slice(2) + '-' + ('0' + (idx + 1)).slice(-2);
-    var h = '<div class="vonis zona-' + z + '"><div class="v-kop"><span>Laporan ' + esc(t.nama).toLowerCase() + '</span><span>No. ' + noLap + '</span></div>' +
+    var h = '<div class="vonis zona-' + z + (z === 'merah' ? ' lembut' : '') + '"><div class="v-kop"><span>Laporan ' + esc(t.nama).toLowerCase() + '</span><span>No. ' + noLap + '</span></div>' +
       '<div class="v-ikon">' + JUDUL[0] + '</div><div class="kecil">' + esc(S.profil.nama) + ' · ' + E.tglIndo(t.tgl) + '</div><h1>' + JUDUL[1] + '</h1><p>' + JUDUL[2] + '</p></div>';
     var adaPred = t.pred && (t.pred.mat || t.pred.bi);
     if (adaPred) h += '<div class="kartu gauge-kartu"><div class="m-label">Perkiraan nilai TKA</div><div class="gauge-baris">' + ['mat', 'bi'].map(function (m) {
@@ -638,7 +669,7 @@
     if (E.dosisSelesai()) h += '<h3>Masih semangat? Kejar ketinggalan:</h3>' + blokKejar();
     h += '<div class="tengah"><button class="utama" data-go="beranda">Ke beranda</button></div>';
     tampil(h);
-    if (r.jenis === 'dosis' || r.jenis === 'susulan') konfeti();
+    if (r.jenis === 'dosis' || r.jenis === 'susulan') { konfeti(); bunyi('selesai'); }
     tampilLencanaBaru();
   };
 
@@ -829,6 +860,7 @@
       '<label>Tanggal TKA</label><input id="a-tka" type="date" value="' + S.tkaTgl + '"><h2>Hari ringan</h2>';
     S.ringan.forEach(function (r, i) { h += '<div class="ringan-baris"><input data-r="' + i + '" data-k="nama" value="' + esc(r.nama) + '"><input type="date" data-r="' + i + '" data-k="dari" value="' + r.dari + '"><input type="date" data-r="' + i + '" data-k="sampai" value="' + r.sampai + '"></div>'; });
     h += '<button class="utama" data-act="simpanAtur">Simpan pengaturan</button></div>';
+    h += '<div class="kartu"><h2>Suara dan getar</h2><p class="kecil">Bunyi pendek saat jawaban diperiksa dan saat misi selesai.</p><button class="tipis" id="t-suara" data-act="suara">' + (S.bisu ? '🔇 Suara mati, ketuk untuk menyalakan' : '🔊 Suara nyala, ketuk untuk mematikan') + '</button></div>';
     h += '<div class="kartu"><h2>Kode simpan progres</h2><p class="kecil">Semua data ada di perangkat ini saja. Salin kode ini dan simpan (misalnya kirim ke WhatsApp sendiri) untuk cadangan atau pindah perangkat.</p><textarea id="ekspor" readonly>' + E.ekspor() + '</textarea><button class="tipis" data-act="salin">Salin kode</button>' +
       '<p class="kecil">Pulihkan dari kode:</p><textarea id="impor" placeholder="Tempel kode TKASD1:..."></textarea><button class="tipis" data-act="impor">Pulihkan</button></div>';
     h += '<div class="kartu"><h2>Mulai dari awal</h2><p class="kecil">Menghapus semua hasil tes dan latihan di perangkat ini.</p><button class="bahaya" data-act="reset">Hapus semua progres</button></div>';
@@ -848,7 +880,9 @@
       if (!h) { el('pesan').textContent = 'Kode belum cocok. Periksa lagi huruf dan angkanya (contoh: AB3K-7QXZ).'; return; }
       S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.lacak('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' });
       try { sessionStorage.removeItem('tka-pembeli'); } catch (e) {} PRATINJAU = false; APP.ke('beranda');
+      konfeti(); bunyi('selesai'); toast('🎉 Program 100 hari terbuka! Selamat belajar, ' + esc(S.profil.nama) + '.');
     },
+    suara: function () { S.bisu = !S.bisu; E.simpan(); var b = el('t-suara'); if (b) b.textContent = S.bisu ? '🔇 Suara mati, ketuk untuk menyalakan' : '🔊 Suara nyala, ketuk untuk mematikan'; if (!S.bisu) bunyi('benar'); },
     simTutup: function () { toast('Simulasi TKA penuh terbuka mulai ' + E.tglIndo(E.tambah(S.tkaTgl, -28)) + '.'); },
     keKunci: function () { APP.ke('kunci'); },
     simpanProfil: function () {
@@ -857,7 +891,7 @@
       if (!S.berjalan && !E.diagSelesai()) mulaiTes(E.buatDiag(terbuka() ? null : 'kilat')); else APP.ke('beranda');
     },
     mulaiDiag: function () { mulaiTes(E.buatDiag(terbuka() ? null : 'kilat')); },
-    mulaiLanjutan: function () { if (S.berjalan && !confirm('Ada tes yang belum selesai. Ganti dengan pemeriksaan lengkap? Kemajuan tes itu akan hilang.')) return; mulaiTes(E.buatDiag('lanjutan')); },
+    mulaiLanjutan: function () { var go = function () { mulaiTes(E.buatDiag('lanjutan')); }; if (S.berjalan) tanya('Ada tes yang belum selesai. Ganti dengan pemeriksaan lengkap? Kemajuan tes itu akan hilang.', go, 'Ya, ganti'); else go(); },
     petunjuk: function () { var B = S.berjalan; (B.petunjuk = B.petunjuk || [])[B.idx] = 1; E.simpan(); V.tes(); },
     salinPindah: function () {
       var t = alamatDasar() + '#pindah=' + encodeURIComponent(kodePindah());
@@ -869,8 +903,8 @@
       if (!M.buka) { toast('Tryout dibuka ' + HARI_TO + '.'); return; }
       if ((S.tryout || {})[M.kunci] && !M.uji) { APP.ke('tryout'); return; }
       if (!S.tryoutProfil) { APP.ke('tryoutDaftar'); return; }
-      if (S.berjalan && !confirm('Ada tes yang belum selesai. Ganti dengan tryout? Kemajuan tes itu akan hilang.')) return;
-      if (confirm('Tryout berlangsung 2 × 30 menit dan hanya bisa diikuti sekali tiap pekan. Mulai sekarang?')) mulaiTes(E.buatTryout(M.kunci));
+      var go = function () { tanya('Tryout berlangsung 2 × 30 menit dan hanya bisa diikuti sekali tiap pekan. Mulai sekarang?', function () { mulaiTes(E.buatTryout(M.kunci)); }, 'Mulai'); };
+      if (S.berjalan) tanya('Ada tes yang belum selesai. Ganti dengan tryout? Kemajuan tes itu akan hilang.', go, 'Ya, ganti'); else go();
     },
     simpanTryoutDaftar: function () {
       var n = el('to-nama').value.replace(/\s+/g, ' ').trim(), k = el('to-kota').value.replace(/\s+/g, ' ').trim();
@@ -879,8 +913,8 @@
       S.tryoutProfil = { nama: n, kota: k }; E.simpan(); aksi.mulaiTryout();
     },
     mulaiKontrol: function () { mulaiTes(E.buatKontrol()); },
-    mulaiSim: function () { if (confirm('Simulasi berlangsung 2 × 75 menit. Siapkan waktu yang tenang. Mulai sekarang?')) mulaiTes(E.buatSimulasi(E.simDikerjakan() + 1)); },
-    mulaiDosis: function () { if (S.berjalan && !confirm('Ada tes yang belum selesai. Ganti dengan misi hari ini? Kemajuan tes itu akan hilang.')) return; mulaiTes(E.dosisHariIni()); },
+    mulaiSim: function () { tanya('Simulasi berlangsung 2 × 75 menit. Siapkan waktu yang tenang. Mulai sekarang?', function () { mulaiTes(E.buatSimulasi(E.simDikerjakan() + 1)); }, 'Mulai'); },
+    mulaiDosis: function () { var go = function () { mulaiTes(E.dosisHariIni()); }; if (S.berjalan) tanya('Ada tes yang belum selesai. Ganti dengan misi hari ini? Kemajuan tes itu akan hilang.', go, 'Ya, ganti'); else go(); },
     mulaiSusulan: function () { if (!E.susulanBoleh()) { toast('Misi susulan hanya 1 kali sehari.'); return; } mulaiTes(E.dosisSusulan()); },
     mulaiUlang: function () { var t = E.latihanUlang(); if (!t.items.length) { toast('Belum ada soal yang waktunya diulang.'); return; } mulaiTes(t); },
     mulaiTantangan: function () { mulaiTes(E.tantangan()); },
@@ -908,12 +942,12 @@
       if (t) { t.classList.remove('tutup'); if (k.querySelector('.langkah .tutup')) return; }
       k.querySelector('.jawab-contoh').classList.remove('tutup'); b.remove();
     },
-    latihPelajaran: function (b) { if (S.berjalan && !confirm('Ada soal yang belum selesai. Ganti dengan latihan ini? Kemajuan soal itu akan hilang.')) return; mulaiTes(E.latihanPelajaran(b.dataset.id)); },
+    latihPelajaran: function (b) { var go = function () { mulaiTes(E.latihanPelajaran(b.dataset.id)); }; if (S.berjalan) tanya('Ada soal yang belum selesai. Ganti dengan latihan ini? Kemajuan soal itu akan hilang.', go, 'Ya, ganti'); else go(); },
     pilihPos: function (b) { var L = el('pos-lembar'); if (!L) return; L.innerHTML = kartuPos(b.dataset.m); L.classList.add('buka'); [].forEach.call(document.querySelectorAll('.pp-simpul'), function (x) { x.classList.toggle('dipilih', x === b); }); },
     tutupPos: function () { var L = el('pos-lembar'); if (L) { L.classList.remove('buka'); L.innerHTML = ''; } [].forEach.call(document.querySelectorAll('.pp-simpul.dipilih'), function (x) { x.classList.remove('dipilih'); }); },
-    latih: function (b) { if (S.berjalan && !confirm('Ada tes yang belum selesai. Ganti dengan latihan ini? Kemajuan tes itu akan hilang.')) return; mulaiTes(E.latihanMateri(b.dataset.m, 5)); },
+    latih: function (b) { var go = function () { mulaiTes(E.latihanMateri(b.dataset.m, 5)); }; if (S.berjalan) tanya('Ada tes yang belum selesai. Ganti dengan latihan ini? Kemajuan tes itu akan hilang.', go, 'Ya, ganti'); else go(); },
     lanjut: function () { APP.ke('tes'); },
-    batalTes: function () { if (confirm('Batalkan dan hapus kemajuan ' + S.berjalan.tes.nama + '?')) { S.berjalan = null; E.simpan(); APP.ke('beranda'); } },
+    batalTes: function () { tanya('Batalkan dan hapus kemajuan ' + esc(S.berjalan.tes.nama) + '?', function () { S.berjalan = null; E.simpan(); APP.ke('beranda'); }, 'Ya, batalkan', true); },
     keluarTes: function () { E.simpan(); APP.ke('beranda'); },
     pilih: function (b) {
       detak(); var B = S.berjalan, it = B.tes.items[B.idx], i = +b.dataset.i;
@@ -926,8 +960,9 @@
       a[+b.dataset.i] = b.dataset.v === 'true'; B.jawab[B.idx] = a; E.simpan(); V.tes();
     },
     periksa: function () {
-      detak(); var B = S.berjalan, it = B.tes.items[B.idx]; B.cek[B.idx] = true;
-      E.catat(it, B.jawab[B.idx], 'latihan', !!(B.petunjuk && B.petunjuk[B.idx])); E.simpan(); V.tes();
+      detak(); var B = S.berjalan, it = B.tes.items[B.idx], ok = E.nilai(it, B.jawab[B.idx]); B.cek[B.idx] = true;
+      B.beruntun = ok ? (B.beruntun || 0) + 1 : 0;
+      E.catat(it, B.jawab[B.idx], 'latihan', !!(B.petunjuk && B.petunjuk[B.idx])); E.simpan(); bunyi(ok ? 'benar' : 'salah'); gulirUmpan = true; V.tes();
     },
     kembar: function () {
       var B = S.berjalan, tw = E.kembaran(B.tes.items[B.idx]); if (!tw) { toast('Belum ada soal kembaran untuk soal ini.'); return; }
@@ -941,7 +976,8 @@
       var B = S.berjalan;
       if (!B.tes.latihan) {
         var kosong = idxBagian().filter(function (i) { return !lengkap(B.tes.items[i], B.jawab[i]); }).length;
-        if (!confirm(kosong ? 'Masih ada ' + kosong + ' soal belum dijawab. Tetap kumpulkan?' : 'Kumpulkan jawaban bagian ini?')) return;
+        tanya(kosong ? 'Masih ada ' + kosong + ' soal belum dijawab. Tetap kumpulkan?' : 'Kumpulkan jawaban bagian ini?', function () { if (timer) { clearInterval(timer); timer = null; } tutupBagian(); }, 'Kumpulkan');
+        return;
       }
       if (timer) { clearInterval(timer); timer = null; }
       tutupBagian();
@@ -961,11 +997,10 @@
       else { document.execCommand('copy'); toast('Kode tersalin.'); }
     },
     impor: function () {
-      if (!confirm('Progres di perangkat ini akan diganti dengan isi kode. Lanjutkan?')) return;
-      try { var akses = S.akses; E.impor(el('impor').value); S = E.S; if (!S.akses) S.akses = akses; E.simpan(); toast('Progres berhasil dipulihkan.'); APP.ke('beranda'); }
-      catch (e) { toast('Gagal: ' + e.message); }
+      tanya('Progres di perangkat ini akan diganti dengan isi kode. Lanjutkan?', function () { try { var akses = S.akses; E.impor(el('impor').value); S = E.S; if (!S.akses) S.akses = akses; E.simpan(); toast('Progres berhasil dipulihkan.'); APP.ke('beranda'); }
+      catch (e) { toast('Gagal: ' + esc(e.message)); } }, 'Ya, pulihkan');
     },
-    reset: function () { if (confirm('Yakin menghapus semua progres? Ini tidak bisa dibatalkan.')) { E.reset(); S = E.S; APP.ke('profil'); } }
+    reset: function () { tanya('Yakin menghapus semua progres? Ini tidak bisa dibatalkan.', function () { E.reset(); S = E.S; APP.ke('profil'); }, 'Ya, hapus', true); }
   };
 
   APP.mulai = function () {
