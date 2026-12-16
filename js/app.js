@@ -236,14 +236,14 @@
   // ---------- halaman untuk orang tua calon pembeli ----------
   function rupiah(n) { return 'Rp' + U.fmt(n); }
   function pesanWA() {
-    var J = TKA.JUAL, P = S.profil || {}, t = '[CEK] Halo Pak Imam, saya orang tua ' + (P.nama || 'siswa') + (P.sekolah ? ' (' + P.sekolah + ')' : '') + '.';
+    var J = TKA.JUAL, P = S.profil || {}, t = 'Halo Kak Zahra, saya orang tua ' + (P.nama || 'siswa') + (P.sekolah ? ' (' + P.sekolah + ')' : '') + '.';
     if (E.diagSelesai()) {
-      t += E.diagKilatSaja() ? '\nHasil cek kilat TKA anak saya:' : '\nHasil diagnosa TKA anak saya:';
+      t += E.diagKilatSaja() ? ' Anak saya sudah ikut cek gratis. Hasilnya:' : ' Anak saya sudah ikut diagnosa. Hasilnya:';
       ['mat', 'bi'].forEach(function (m) { var st = E.statusMapel(m); if (st) t += '\n- ' + TKA.MAPEL[m].nama + ': ' + st.p.nilai + ' (rata-rata nasional ' + Math.round(st.rata) + ')'; });
       var merah = TKA.URUT_MATERI.filter(function (m) { return E.kesehatan(m).status === 'merah'; }).map(function (m) { return TKA.MATERI[m].nama; });
       if (merah.length) t += '\n- Materi yang perlu dilatih: ' + merah.join(', ');
     }
-    return t + '\n\nSaya ingin membuka program 100 hari (' + rupiah(J.HARGA) + '). Bagaimana cara pembayarannya?';
+    return t + '\n\nSaya ingin membuka program 100 hari (' + rupiah(J.HARGA) + '). Bagaimana cara pembayarannya?\n\nRef: DTK-C';
   }
   // ---------- bukti dari jawaban anak sendiri ----------
   function polos(x) { return String(x || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); }

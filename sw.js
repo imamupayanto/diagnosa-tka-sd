@@ -1,6 +1,6 @@
 /* Penyimpan offline: semua file aplikasi disimpan agar bisa dipakai tanpa internet.
    Naikkan nomor VERSI setiap kali mengunggah versi baru. */
-var VERSI = 'tkasd-42';
+var VERSI = 'tkasd-43';
 var FILE = ['./', 'index.html', 'css/style.css', 'manifest.webmanifest', 'img/ikon-192.png', 'img/ikon-512.png', 'img/logo.svg', 'img/logo-putih.svg', 'img/ikon-maskable.png', 'img/foto-imam.jpg', 'font/nunito-latin.woff2', 'font/jakarta-latin.woff2',
   'js/setelan.js', 'js/dasar.js', 'js/materi.js', 'js/gambar.js', 'js/soal-mat.js', 'js/soal-mat2.js', 'js/soal-bi.js', 'js/soal-bi2.js', 'js/pelajaran.js', 'js/sha256.js', 'js/kode.js', 'js/tryout.js', 'js/engine.js', 'js/kilat.js', 'js/app.js', 'cetak.html', 'css/cetak.css', 'js/cetak.js'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSI).then(function (c) { return c.addAll(FILE); }).then(function () { return self.skipWaiting(); })); });

@@ -420,7 +420,7 @@ footer { padding: 24px 0 110px; text-align: center; }
   if (promo()) setInterval(promo, 1000);
   function pesanLangsung() {
     var p = TKA.promo();
-    return '[LANGSUNG] Halo Pak Imam, saya mau langsung beli program Dokter TKA SD' + (p.aktif ? ' dengan harga diskon ' : ' seharga ') + rp(p.harga) + '. Bagaimana cara pembayarannya?';
+    return 'Halo Kak Zahra, saya mau langsung beli program Dokter TKA SD' + (p.aktif ? ' dengan harga diskon ' : ' seharga ') + rp(p.harga) + ', tanpa cek gratis dulu. Bagaimana cara pembayarannya?\n\nRef: DTK-L';
   }
   if (window.TKA && TKA.JUAL) semua('.j-wa', function (a) {
     a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung());
