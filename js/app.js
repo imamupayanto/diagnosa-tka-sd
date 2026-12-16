@@ -7,7 +7,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var PEMBUAT = {
     nama: 'Imam Upayanto',
-    ket: 'Guru · Peraih penghargaan aplikasi edukasi tingkat nasional dan internasional · CEO PT Metaverse Global Inovasi',
+    ket: 'Guru inovatif · Peraih penghargaan aplikasi edukasi tingkat nasional dan internasional · CEO PT Metaverse Global Inovasi',
     foto: 'img/foto-imam.jpg', inisial: 'IU'
   };
   var WARNA = { hijau: 'var(--hijau)', kuning: 'var(--kuning)', merah: 'var(--merah)', abu: 'var(--abu)' };
