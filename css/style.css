@@ -536,6 +536,9 @@ input:focus, textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(
 .kk-hari { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; color: var(--pudar); margin-top: 10px; }
 .kk-hari i { width: 14px; height: 14px; border-radius: 50%; background: #e2e8f0; }
 .kk-hari i.isi { background: var(--oranye); }
+.b-materi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 12px; }
+.b-materi button { margin: 0; display: flex; align-items: center; gap: 8px; text-align: left; padding: 12px; border-radius: 14px; border: 1px solid var(--garis); background: #fff; color: var(--teks); font-weight: 700; }
+.kartu.bebas h2 { margin-top: 4px; }
 @media print { body { background: #fff !important; } #nav, button, .tombol, .toast, .konfeti { display: none !important; } body { background: #fff; } .kartu { border-color: #999; box-shadow: none; } .vonis, .meter { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
 .promo-app { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 14px; padding: 10px 12px; font-size: .92rem; text-align: center; }

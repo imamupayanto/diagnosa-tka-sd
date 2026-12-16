@@ -27,6 +27,13 @@
     return null;
   };
 
+  // Latihan Bebas setelah misi selesai ikut menebus satu hari bolong (maksimal 1 kali sehari)
+  E.tebusHari = function () {
+    var h = E.S.harian[E.hariIni()], t = E.hariTerlewat()[0]; if (!h || !t) return false;
+    h.susulan = 1; h.susulKe = t; var ht = E.S.harian[t] = E.S.harian[t] || { n: 0, b: 0, dosis: 0 }; ht.dosis = 2;
+    E.cekLencana(); E.simpan(); return true;
+  };
+
   // ---------- Kelas Kilat Berhitung ----------
   E.KK_TAHAP = ['Tambah dan kurang sampai 20', 'Tambah dan kurang sampai 100', 'Perkalian 1 sampai 10', 'Pembagian 1 sampai 10'];
   E.KK_PUTARAN = 3; E.KK_SOAL = 10; E.KK_LULUS = 9;
@@ -45,7 +52,7 @@
     E.S.kk = { aktif: 1, tahap: 0, lb: 0, hari: k.hari || {}, mulai: E.hariIni(), sebab: sebab || 'tawar', putaran: k.putaran || 0, lulusLama: k.lulus };
     E.simpan();
   };
-  // Catat hasil misi biasa: 2 misi berturut-turut dengan matematika di bawah 40% memunculkan tawaran (tidak memaksa).
+  // Catat hasil misi atau latihan bebas: 2 latihan berturut-turut dengan matematika di bawah 40% memunculkan tawaran (tidak memaksa).
   E.kkCatatMisi = function (b, n) {
     if (E.kkAktif()) return false;
     var k = E.S.kk = E.S.kk || { aktif: 0 };
