@@ -36,6 +36,23 @@
   // Pixel dipasang tanpa PageView, tanpa kejadian otomatis, dan tanpa melacak perpindahan layar.
   TKA.PIXEL = '1517149710293025';
   TKA.lacak = function (nama, data) { try { if (typeof G.fbq === 'function') G.fbq('track', nama, data || {}); } catch (e) {} };
+  // Tombol WhatsApp: di HP (terutama browser di dalam Facebook/Instagram) WhatsApp langsung
+  // terbuka dan halaman berhenti sebelum tanda ke Meta terkirim. Jadi tanda dikirim dulu,
+  // lalu WhatsApp dibuka sebentar kemudian di tab yang sama. Di komputer dan di aplikasi
+  // yang sudah dipasang, tautan tetap berjalan seperti biasa (halaman tidak berhenti).
+  TKA.bukaWA = function (e, a, kirim) {
+    try { if (kirim) kirim(); } catch (x) {}
+    try {
+      var ua = (G.navigator && G.navigator.userAgent) || '';
+      var hp = /Android|iPhone|iPad|iPod|FBAN|FBAV|FB_IAB|Instagram/i.test(ua);
+      var terpasang = G.matchMedia && G.matchMedia('(display-mode: standalone)').matches;
+      if (!hp || terpasang || !e || !a || !a.href || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var url = a.href, pergi = false;
+      var siap = typeof G.fbq === 'function' && G.fbq.callMethod;
+      G.setTimeout(function () { if (pergi) return; pergi = true; G.location.href = url; }, siap ? 500 : 1200);
+    } catch (x) {}
+  };
   TKA.lacakOrtu = function (nama, data, idKejadian) {
     try {
       if (typeof G.fbq !== 'function') {

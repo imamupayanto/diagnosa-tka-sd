@@ -1138,7 +1138,7 @@
       try { history.replaceState(null, '', location.pathname + (PRATINJAU ? '?pembeli' : '')); } catch (e) {}
     }
     document.addEventListener('click', function (e) {
-      var lk = e.target.closest('[data-lacak]'); if (lk) TKA.lacakOrtu(lk.dataset.lacak, { value: TKA.JUAL.HARGA, currency: 'IDR' });
+      var lk = e.target.closest('[data-lacak]'); if (lk) { var kirimLk = function () { TKA.lacakOrtu(lk.dataset.lacak, { value: TKA.JUAL.HARGA, currency: 'IDR' }); }; if (/^https:\/\/wa\.me\//.test(lk.href || '')) TKA.bukaWA(e, lk, kirimLk); else kirimLk(); }
       var b = e.target.closest('[data-act],[data-go]'); if (!b || b.disabled) return;
       if (b.dataset.go) { if (S.berjalan && layar === 'tes') E.simpan(); APP.ke(b.dataset.go, b.dataset.arg); }
       else if (AKSI_BERBAYAR[b.dataset.act] && !terbuka()) { toast('🔒 Bagian ini terbuka setelah program dibeli.'); APP.ke('beli', { terkunci: 1 }); }

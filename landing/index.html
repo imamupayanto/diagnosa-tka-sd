@@ -424,7 +424,7 @@ footer { padding: 24px 0 110px; text-align: center; }
   }
   if (window.TKA && TKA.JUAL) semua('.j-wa', function (a) {
     a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung());
-    a.addEventListener('click', function () { a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung()); TKA.lacak('Contact', { jalur: 'langsung' }); TKA.lacak('InitiateCheckout', { value: TKA.JUAL.HARGA, currency: 'IDR' }); });
+    a.addEventListener('click', function (e) { a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung()); TKA.bukaWA(e, a, function () { TKA.lacak('Contact', { jalur: 'langsung' }); TKA.lacak('InitiateCheckout', { value: TKA.JUAL.HARGA, currency: 'IDR' }); }); });
   });
   var atas = document.getElementById('cta-atas'), lekat = document.getElementById('lekat');
   var kotak = document.getElementById('harga');
