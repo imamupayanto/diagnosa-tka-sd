@@ -970,7 +970,7 @@
     masuk: function () {
       var k = el('kode').value, h = TKA.cekKode(k);
       if (!h) { el('pesan').textContent = 'Kode belum cocok. Periksa lagi huruf dan angkanya (contoh: AB3K-7QXZ).'; return; }
-      S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.lacakOrtu('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' });
+      S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.lacakOrtu('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' }, 'beli-' + String(h).slice(0, 16));
       try { sessionStorage.removeItem('tka-pembeli'); } catch (e) {} PRATINJAU = false; APP.ke('beranda');
       konfeti(); bunyi('selesai'); toast('🎉 Program 100 hari terbuka! Selamat belajar, ' + esc(S.profil.nama) + '.');
     },

@@ -36,7 +36,7 @@
   // Pixel dipasang tanpa PageView, tanpa kejadian otomatis, dan tanpa melacak perpindahan layar.
   TKA.PIXEL = '1517149710293025';
   TKA.lacak = function (nama, data) { try { if (typeof G.fbq === 'function') G.fbq('track', nama, data || {}); } catch (e) {} };
-  TKA.lacakOrtu = function (nama, data) {
+  TKA.lacakOrtu = function (nama, data, idKejadian) {
     try {
       if (typeof G.fbq !== 'function') {
         if (!G.document || !TKA.PIXEL) return;
@@ -48,7 +48,7 @@
         G.fbq('set', 'autoConfig', false, TKA.PIXEL);
         G.fbq('init', TKA.PIXEL);
       }
-      G.fbq('track', nama, data || {});
+      if (idKejadian) G.fbq('track', nama, data || {}, { eventID: idKejadian }); else G.fbq('track', nama, data || {});
     } catch (e) {}
   };
 })(typeof window !== 'undefined' ? window : globalThis);
