@@ -8,6 +8,8 @@
   function near(r, v, step) { var d = ri(r, 1, 3) * (step || 1) * (r() < 0.5 ? -1 : 1); return v + d > 0 ? v + d : v + Math.abs(d) + (step || 1); }
   function fill(v, step, satuan) { return function (r) { return [fmt(near(r, v, step)) + (satuan || ''), 'salah-hitung']; }; }
   var NAMA = ['Dina', 'Raka', 'Sari', 'Bima', 'Ayu', 'Fajar', 'Nisa', 'Tono', 'Lala', 'Rudi', 'Mira', 'Andi'];
+  var NAMA_LK = ['Raka', 'Bima', 'Fajar', 'Tono', 'Rudi', 'Andi'], NAMA_PR = ['Dina', 'Sari', 'Ayu', 'Nisa', 'Lala', 'Mira'];
+  function duaNama(r) { var g = pick(r, [NAMA_LK, NAMA_PR]), a = pick(r, g), b; do { b = pick(r, g); } while (b === a); return [a, b]; }
 
   // ---------- PECAHAN ----------
   function pecJumlah(r, lv) {
@@ -253,7 +255,7 @@
   }
   function kpkCerita(r, lv) {
     var p = pick(r, PAS_KPK), a = p[0], b = p[1], K = lcm(a, b), F = gcd(a, b);
-    var n1 = pick(r, NAMA), n2 = pick(r, NAMA.filter(function (n) { return n !== n1; }));
+    var dn = duaNama(r), n1 = dn[0], n2 = dn[1];
     if (lv === 3) {
       var tg = ri(r, 1, 12), bl = ri(r, 0, 2);
       return mk(r, {

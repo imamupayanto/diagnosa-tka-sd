@@ -6,6 +6,8 @@
     fmt = U.fmt, fr = U.fr, frac = U.frac, mk = U.mk, mkPgk = U.mkPgk, mkBs = U.mkBs;
   var M = 'mat';
   var NAMA = ['Dina', 'Raka', 'Sari', 'Bima', 'Ayu', 'Fajar', 'Nisa', 'Tono', 'Lala', 'Rudi', 'Mira', 'Andi'];
+  var NAMA_LK = ['Raka', 'Bima', 'Fajar', 'Tono', 'Rudi', 'Andi'], NAMA_PR = ['Dina', 'Sari', 'Ayu', 'Nisa', 'Lala', 'Mira'];
+  function duaNama(r) { var g = pick(r, [NAMA_LK, NAMA_PR]), a = pick(r, g), b; do { b = pick(r, g); } while (b === a); return [a, b]; }
   function near(r, v, step) { var d = ri(r, 1, 3) * (step || 1) * (r() < 0.5 ? -1 : 1); return v + d > 0 ? v + d : v + Math.abs(d) + (step || 1); }
   function fill(v, step, satuan, lab) { return function (r) { return [fmt(near(r, v, step)) + (satuan || ''), lab || 'salah-hitung']; }; }
   function rp(n) { return 'Rp' + fmt(n); }
@@ -227,8 +229,7 @@
   function opPerbandingan(r, lv) {
     var p, q;
     do { p = ri(r, 1, 6); q = ri(r, 2, 8); } while (p >= q || gcd(p, q) !== 1);
-    var k = lv === 2 ? ri(r, 2, 4) : ri(r, 3, 12), A = p * k, B = q * k, n1 = pick(r, NAMA), n2;
-    do { n2 = pick(r, NAMA); } while (n2 === n1);
+    var k = lv === 2 ? ri(r, 2, 4) : ri(r, 3, 12), A = p * k, B = q * k, dn = duaNama(r), n1 = dn[0], n2 = dn[1];
     if (lv === 1) {
       return mk(r, { mapel: M, materi: 'operasi', level: 1, gen: 'opPerbandingan',
         teks: 'Perbandingan kelereng ' + n1 + ' dan ' + n2 + ' adalah ' + p + ' : ' + q + '. Jumlah kelereng mereka ' + (A + B) + ' butir. Banyak kelereng ' + n2 + ' adalah ...',
@@ -277,8 +278,7 @@
   function kpkTanggal(r, lv) {
     var a, b, L, g = 0;
     do { a = pick(r, [3, 4, 5, 6, 8, 10]); b = pick(r, [4, 6, 9, 10, 12, 15]); L = lcm(a, b); g++; } while (g < 80 && (a === b || L > 24 || L === Math.max(a, b)));
-    var s = ri(r, 1, 31 - L), bln = pick(r, ['Januari', 'Maret', 'Mei', 'Juli', 'Agustus', 'Oktober', 'Desember']), n1 = pick(r, NAMA), n2;
-    do { n2 = pick(r, NAMA); } while (n2 === n1);
+    var s = ri(r, 1, 31 - L), bln = pick(r, ['Januari', 'Maret', 'Mei', 'Juli', 'Agustus', 'Oktober', 'Desember']), dn = duaNama(r), n1 = dn[0], n2 = dn[1];
     var tgl = function (d) { return d <= 31 ? 'tanggal ' + d + ' ' + bln : null; };
     return mk(r, { mapel: M, materi: 'kpk', level: lv, gen: 'kpkTanggal',
       teks: n1 + ' berenang setiap ' + a + ' hari sekali, sedangkan ' + n2 + ' setiap ' + b + ' hari sekali. Mereka berenang bersama pada tanggal ' + s + ' ' + bln + '. Mereka akan berenang bersama lagi pada ...',
