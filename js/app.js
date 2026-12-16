@@ -59,7 +59,7 @@
     return '<div class="h-level"><span>⭐ Level ' + L.no + ' · ' + L.nama + '</span><div class="h-lbar"><i style="width:' + Math.round(L.pct * 100) + '%"></i></div><small>' + L.bintang + (L.ke ? '/' + L.ke : '') + '</small></div>';
   }
   function bannerLevel(L) { return L ? '<div class="naik-level">🏅 Naik level! <b>Level ' + L.no + ': ' + L.nama + '</b></div>' : ''; }
-  var KK_PENDEK = ['+ − 20', '+ − 100', '×', ':'];
+  var KK_PENDEK = ['+ − 20', '+ − 100', '× 10', ': 10'];
   function tahapKK(t) {
     return '<div class="kk-tahap">' + E.KK_TAHAP.map(function (x, i) { return '<span class="' + (i < t ? 'lewat' : i === t ? 'kini' : '') + '"><b>' + (i < t ? '✓' : i + 1) + '</b><small>' + KK_PENDEK[i] + '</small></span>'; }).join('') + '</div>';
   }
@@ -380,7 +380,7 @@
     if (S.akses && !S.akses.panduan && !S.berjalan) { S.akses.panduan = 1; E.simpan(); layar = 'panduan'; return V.panduan(); }
     var s = E.sisaHari(), f = E.fase(), rt = E.runtutan(), h = '';
     if (TKA.TANPA_KODE) h += '<div class="mode-uji">🧪 Mode uji: ' + (PRATINJAU ? 'tampilan calon pembeli' : 'tanpa kode akses') + '</div>';
-    h += '<div class="hero"><div class="h-kiri"><div class="h-halo">Halo, ' + esc(S.profil.nama) + ' 👋</div><div class="h-fase">' + f.nama + '</div></div>' +
+    h += '<div class="hero"><div class="h-kiri"><div class="h-halo">Halo, ' + esc(S.profil.nama) + ' 👋</div>' + (E.kkAktif() && terbuka() ? '' : '<div class="h-fase">' + f.nama + '</div>') + '</div>' +
       '<div class="h-hitung"><b>' + (s > 0 ? s : '0') + '</b><span>' + (s > 0 ? 'hari lagi TKA' : 'Hari TKA!') + '</span></div>' +
       (E.diagSelesai() && terbuka() ? barLevel() + '<div class="h-streak">' + (rt > 0 ? '🔥 ' + rt + ' hari beruntun' : (function (nh) { return nh ? '📅 ' + nh + ' hari sudah belajar' : '🚀 Hari pertamamu, ayo mulai!'; })(Object.keys(S.harian).filter(function (d) { return S.harian[d].dosis; }).length)) + '</div>' : '') + '</div>';
     var misiJalan = S.berjalan && S.berjalan.tes.jenis === 'dosis' && E.diagSelesai() && terbuka() && !E.kkAktif();
