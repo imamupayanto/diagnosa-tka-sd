@@ -83,6 +83,8 @@ p { margin: 10px 0; }
 .tdk { color: #94a3b8; }
 .harga-kotak { text-align: center; background: #fff; border: 3px solid var(--utama); border-radius: 24px; padding: 22px 18px; box-shadow: var(--bayang); }
 .harga-kotak s { color: var(--pudar); font-size: 1.15rem; }
+.harga-kotak .banding-les { display: inline-block; margin: 8px 0 2px; background: #dcfce7; color: #166534; font-weight: 800; font-size: .92rem; padding: 5px 12px; border-radius: 99px; }
+.harga-kotak .bukan-soal { font-size: .95rem; margin: 12px 0 4px; color: var(--teks); }
 .harga-kotak .besar { display: block; font-size: 2.8rem; font-weight: 900; color: var(--tua); line-height: 1.1; }
 .harian { display: inline-block; background: #fef9c3; border-radius: 99px; padding: 4px 14px; font-weight: 800; margin-top: 8px; }
 .garansi { background: #f0fdf4; border: 2px solid #86efac; }
@@ -258,20 +260,15 @@ footer { padding: 24px 0 110px; text-align: center; }
   <div class="unggulan"><div class="u-ikon">🧠</div><h3>Teknologi diagnosa cerdas, bukan sekadar skor</h3>
     <p>Sistem mengenali <b>36 pola kesalahan</b> anak, lalu menyusun latihan khusus untuk kelemahan itu.</p></div>
   <div class="nilai-grid">
-    <div><span>🩺</span><b>Diagnosa lengkap</b><small>Peta kekuatan dan kelemahan tiap materi</small><em class="nilai-rp">Senilai Rp50.000</em></div>
-    <div><span>🎯</span><b>Bimbingan soal personal 15 menit sehari</b><small>Soal disusun khusus dari kelemahan anak, selama 100 hari</small><em class="nilai-rp">Senilai Rp200.000</em></div>
-    <div><span>📚</span><b>Ribuan soal model TKA</b><small>Siap cetak dan selalu diperbarui, sesuai kisi-kisi resmi</small><em class="nilai-rp">Senilai Rp100.000</em></div>
-    <div><span>🔁</span><b>Soal salah diulang</b><small>Sampai anak benar-benar bisa</small><em class="nilai-rp">Termasuk</em></div>
-    <div><span>📋</span><b>Tes kemajuan tiap 2 minggu</b><small>Plus laporan untuk orang tua</small><em class="nilai-rp">Senilai Rp50.000</em></div>
-    <div><span>⏱️</span><b>Simulasi TKA lengkap</b><small>Persis seperti hari H</small><em class="nilai-rp">Senilai Rp50.000</em></div>
-    <div><span>🖨️</span><b>Try out siap cetak</b><small>Paket baru kapan saja, bisa jadi PDF</small><em class="nilai-rp">Senilai Rp100.000</em></div>
-    <div><span>📶</span><b>Bisa tanpa internet</b><small>Cukup dibuka sekali saat ada sinyal</small><em class="nilai-rp">Bonus</em></div>
-    <div class="lebar"><span>🏆</span><b>Kompetisi tryout mingguan + peringkat</b><small>Tiap Sabtu–Minggu, 20 soal Matematika + 20 Bahasa Indonesia. Peringkat diumumkan Senin pagi.</small><em class="nilai-rp">Senilai Rp100.000</em></div>
-  </div>
-  <div class="total-nilai">
-    <div class="tn-baris"><span>Total nilai jika dibeli terpisah</span><s>Rp650.000</s></div>
-    <div class="tn-baris tn-harga"><span>Harga program Dokter TKA SD</span><b>Rp197.000</b></div>
-    <p class="kecil">Nilai perkiraan dari harga pasar layanan serupa, misalnya buku soal sekitar Rp100 ribu.</p>
+    <div><span>🩺</span><b>Diagnosa lengkap</b><small>Peta kekuatan dan kelemahan tiap materi</small></div>
+    <div><span>🎯</span><b>Bimbingan soal personal 15 menit sehari</b><small>Soal disusun khusus dari kelemahan anak, selama 100 hari</small></div>
+    <div><span>📚</span><b>Ribuan soal model TKA</b><small>Siap cetak dan selalu diperbarui, sesuai kisi-kisi resmi</small></div>
+    <div><span>🔁</span><b>Soal salah diulang</b><small>Sampai anak benar-benar bisa</small></div>
+    <div><span>📋</span><b>Tes kemajuan tiap 2 minggu</b><small>Plus laporan untuk orang tua</small></div>
+    <div><span>⏱️</span><b>Simulasi TKA lengkap</b><small>Persis seperti hari H</small></div>
+    <div><span>🖨️</span><b>Try out siap cetak</b><small>Paket baru kapan saja, bisa jadi PDF</small></div>
+    <div><span>📶</span><b>Bisa tanpa internet</b><small>Cukup dibuka sekali saat ada sinyal</small></div>
+    <div class="lebar"><span>🏆</span><b>Kompetisi tryout mingguan + peringkat</b><small>Tiap Sabtu–Minggu, 20 soal Matematika + 20 Bahasa Indonesia. Peringkat diumumkan Senin pagi.</small></div>
   </div>
 </section>
 
@@ -299,15 +296,15 @@ footer { padding: 24px 0 110px; text-align: center; }
     <div class="b-baris"><div class="b-atas"><span>Les privat</span><b>±Rp3,6 juta</b></div><div class="b-bar"><i style="width:100%"></i></div></div>
     <div class="b-baris"><div class="b-atas"><span>Bimbel online</span><b>±Rp1,3 juta</b></div><div class="b-bar"><i style="width:36%"></i></div></div>
     <div class="b-baris"><div class="b-atas"><span>Buku soal</span><b>±Rp100 ribu</b></div><div class="b-bar"><i style="width:3%"></i></div></div>
-    <div class="b-baris kami"><div class="b-atas"><span>Dokter TKA SD</span><b>Rp197.000</b></div><div class="b-bar"><i style="width:5.5%"></i></div></div>
+    <div class="b-baris kami"><div class="b-atas"><span>Dokter TKA SD</span><b class="j-harga">Rp97.000</b></div><div class="b-bar"><i class="j-bar-kami" style="width:3%"></i></div></div>
   </div>
   <p class="kecil">Tanpa guru yang menjelaskan langsung. Anak belajar lewat materi, pembahasan, dan petunjuk di aplikasi.</p>
-  <div class="sorot-kotak"><b>Dua kali les privat sudah lebih mahal dari seluruh program ini.</b></div>
+  <div class="sorot-kotak"><b class="j-banding">Seluruh program ini lebih murah dari satu kali les privat.</b></div>
   <details><summary>Lihat tabel perbandingan lengkap</summary>
   <div class="gulir"><table class="tabel">
     <thead><tr><th></th><th>Les privat</th><th>Bimbel online</th><th>Buku soal</th><th class="kami">Dokter TKA SD</th></tr></thead>
     <tbody>
-      <tr class="hrg"><td>Biaya</td><td>±Rp3,6 juta</td><td>±Rp1,3 juta</td><td>±Rp100 ribu</td><td class="kami">Rp197.000</td></tr>
+      <tr class="hrg"><td>Biaya</td><td>±Rp3,6 juta</td><td>±Rp1,3 juta</td><td>±Rp100 ribu</td><td class="kami j-harga">Rp97.000</td></tr>
       <tr><td>Tahu kelemahan anak sejak awal</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
       <tr><td>Latihan menyesuaikan kelemahan</td><td class="ya">✓</td><td>Sebagian</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
       <tr><td>Soal salah diulang terjadwal</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
@@ -331,11 +328,13 @@ footer { padding: 24px 0 110px; text-align: center; }
     <span class="besar j-harga">Rp97.000</span>
     <span class="kecil">sekali bayar, untuk 1 anak, tanpa biaya bulanan</span><br>
     <span class="harian">Hanya ±<span class="j-harian">Rp970</span> per hari</span>
+    <div class="banding-les j-banding-pendek">Lebih murah dari satu kali les privat</div>
     <div class="promo-info" data-promo>
       <div class="kuota" aria-hidden="true"><i class="j-bar" style="width:100%"></i></div>
       <div class="promo-baris"><span>Sisa <b class="j-sisa">100</b> dari <span class="j-kuota">100</span> kuota</span><span>Berakhir dalam <b class="mundur j-mundur">–</b></span></div>
       <p class="kecil" style="margin:6px 0 0">Setelah kuota habis atau <span class="j-label">Sabtu, 19 Desember 2026 pukul 23.59 WIB</span> lewat, harga kembali <b class="j-normal">Rp197.000</b>.</p>
     </div>
+    <p class="bukan-soal">Bukan sekadar kumpulan soal: anak dilatih tepat di materi lemahnya, dan Ayah/Bunda dapat laporannya.</p>
     <a class="cta isi" href="../?pembeli">🩺 Mulai dari pemeriksaan gratis</a>
     <a class="cta-garis j-wa" href="#" target="_blank" rel="noopener">💬 Sudah yakin? Langsung beli lewat WhatsApp</a>
     <p class="kecil">Bayar hanya jika Anda setuju setelah melihat hasil anak. Program dibuka lewat WhatsApp.</p>
@@ -361,6 +360,7 @@ footer { padding: 24px 0 110px; text-align: center; }
 <section>
   <h2>Pertanyaan yang sering muncul</h2>
   <details><summary>Apakah pemeriksaannya benar-benar gratis?</summary><p>Ya. Cek kilat 12 soal dan hasilnya gratis. Anda baru membayar jika ingin membuka program latihan harian.</p></details>
+  <details><summary>Banyak soal gratis di internet. Apa bedanya?</summary><p>Soal gratis hanya memberi soal. Dokter TKA SD memeriksa dulu materi yang lemah, lalu melatih anak tepat di situ 15 menit sehari, mengulang soal yang salah sampai paham, dan memberi laporan kemajuan ke Ayah/Bunda.</p></details>
   <details><summary>Kenapa harganya jauh lebih murah dari les?</summary><p>Tidak ada biaya gedung atau guru per jam. Aplikasi berjalan langsung di HP Anda.</p></details>
   <details><summary>Anak saya sudah les. Masih perlu?</summary><p>Justru cocok. Hasilnya bisa ditunjukkan ke guru les, dan latihan 15 menit mengisi hari tanpa les.</p></details>
   <details><summary>Perlu daftar atau pasang aplikasi?</summary><p>Tidak. Cukup buka lewat browser di HP, tablet, atau laptop.</p></details>
@@ -403,6 +403,10 @@ footer { padding: 24px 0 110px; text-align: center; }
     semua('[data-promo]', function (x) { x.style.display = p.aktif ? '' : 'none'; });
     semua('.j-harga', function (x) { x.textContent = rp(p.harga); });
     semua('.j-harian', function (x) { x.textContent = rp(Math.round(p.harga / 100)); });
+    var murah = p.harga < 130000;
+    semua('.j-banding', function (x) { x.textContent = murah ? 'Seluruh program ini lebih murah dari satu kali les privat.' : 'Dua kali les privat sudah lebih mahal dari seluruh program ini.'; });
+    semua('.j-banding-pendek', function (x) { x.textContent = murah ? 'Lebih murah dari satu kali les privat' : 'Lebih murah dari dua kali les privat'; });
+    semua('.j-bar-kami', function (x) { x.style.width = Math.max(3, Math.round(1000 * p.harga / 3600000) / 10) + '%'; });
     semua('.j-normal', function (x) { x.textContent = rp(p.normal); });
     semua('.j-sisa', function (x) { x.textContent = p.sisa; });
     semua('.j-kuota', function (x) { x.textContent = p.kuota; });

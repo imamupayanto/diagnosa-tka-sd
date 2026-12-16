@@ -333,23 +333,33 @@
           : 'Nilai ' + nama + ' sudah di atas rata-rata nasional. Latihan terarah menjaga nilainya tetap aman sampai hari TKA.') + '</p></div>';
       h += '<div class="kartu"><h2>Perkiraan nilai TKA</h2>' + meteran('mat', true) + meteran('bi', true) + (E.diagKilatSaja() ? '<div class="kecil">Dari cek kilat 12 soal, jadi rentangnya masih lebar.</div>' : '') + '</div>';
       h += kartuBukti();
-      if (merah.length) h += '<div class="kartu"><h2>Materi yang perlu dilatih</h2>' + merah.map(function (m) { return '<div class="materi-baris"><span>' + TKA.MATERI[m].ikon + '</span><span>' + TKA.MATERI[m].nama + '</span><b class="merah-t">merah</b></div>'; }).join('') + '</div>';
     } else {
       h += '<div class="vonis zona-abu"><div class="kecil">Untuk Ayah/Bunda</div><h1>Mulai dari pemeriksaan gratis</h1><p>Minta ' + nama + ' mengerjakan cek kilat dulu (12 soal, sekitar 15 menit). Hasilnya menunjukkan perkiraan nilai TKA dan materi yang perlu dilatih.</p><button class="utama" data-go="beranda">Ke cek kilat</button></div>';
     }
-    var sisa = Math.max(0, E.sisaHari());
-    h += '<div class="kartu"><h2>Program ' + (sisa && sisa < 100 ? sisa + ' hari' : '100 hari') + ' sampai TKA</h2><ul class="daftar-cek">' +
+    var sisa = Math.max(0, E.sisaHari()), lemah = E.diagSelesai() ? E.peringkatLemah().filter(function (x) { return x.k.p != null && x.k.p < 0.75; }).map(function (x) { return x.m; }) : [];
+    var namaLemah = lemah.slice(0, 3).map(function (m) { return TKA.MATERI[m].nama; });
+    namaLemah = namaLemah.length > 1 ? namaLemah.slice(0, -1).join(', ') + ' dan ' + namaLemah[namaLemah.length - 1] : namaLemah[0];
+    var buka = !E.diagSelesai() ? '' : lemah.length ? '<p class="buka-program"><b>' + namaLemah + '</b>' + (lemah.length > 3 ? ' (dan ' + (lemah.length - 3) + ' materi lain)' : '') + ' masih lemah. Program ini melatih ' + nama + ' tepat di sana, 15 menit sehari.</p>'
+      : merahM.length ? '<p class="buka-program">Nilai <b>' + merahM.map(function (m) { return TKA.MAPEL[m].nama; }).join(' dan ') + '</b> ' + nama + ' masih di bawah rata-rata nasional. Program ini melatih tepat di materi yang paling lemah, 15 menit sehari.</p>'
+      : '<p class="buka-program">Program ini menjaga nilai ' + nama + ' tetap di atas rata-rata, 15 menit sehari sampai hari TKA.</p>';
+    var lesLebihMahal = J.HARGA < 130000 ? 'Lebih murah dari satu kali les privat (±Rp130.000).' : 'Dua kali les privat (±Rp130.000 sekali datang) sudah lebih mahal.';
+    h += '<div class="kartu"><h2>Program ' + (sisa && sisa < 100 ? sisa + ' hari' : '100 hari') + ' sampai TKA</h2>' + buka + '<ul class="daftar-cek">' +
       (function (st) { return st && st.p && st.p.nilai < 30 ? '<li>Dimulai dengan <b>Kelas Kilat Berhitung</b>: latihan singkat tambah, kurang, kali, dan bagi supaya dasar berhitung lancar dulu</li>' : ''; })(E.diagSelesai() && E.statusMapel('mat')) +
+      '<li><b>Latihan harian ±15 menit</b> dari materi paling lemah. Soal yang salah diulang sampai benar-benar paham.</li>' +
+      '<li><b>Tes kemajuan tiap 2 minggu</b>, jadi Ayah/Bunda tahu nilainya naik atau tidak.</li>' +
+      '<li><b>Laporan untuk Ayah/Bunda</b>: kemajuan, hari yang terlewat, dan materi yang masih lemah.</li></ul>' +
+      '<details class="isi-lengkap"><summary>Lihat isi lengkap program</summary><ul class="daftar-cek">' +
       (E.diagKilatSaja() ? '<li>Pemeriksaan lengkap 18 soal lagi, supaya latihannya makin tepat</li>' : '') +
-      '<li>Latihan harian ±15 menit (6–10 soal, menyesuaikan kecepatan anak), dari materi paling lemah</li>' +
-      '<li>Soal yang salah muncul lagi setelah 1, 3, dan 7 hari supaya benar-benar paham</li>' +
+      '<li>Latihan 6–10 soal sehari, menyesuaikan kecepatan anak</li>' +
+      '<li>Soal yang salah muncul lagi setelah 1, 3, dan 7 hari</li>' +
       '<li>Materi pelajaran singkat dengan contoh, untuk setiap topik TKA</li>' +
-      '<li>Tes kemajuan tiap 2 minggu untuk melihat apakah nilai perkiraan naik</li>' +
       '<li>Simulasi TKA lengkap, 2 × 75 menit, seperti hari H</li>' +
       '<li>Paket try out siap cetak (bisa jadi PDF), lengkap kunci dan pembahasan</li>' +
+      '<li>Tryout mingguan dengan peringkat, tiap Sabtu–Minggu</li>' +
       '<li>Bisa dipakai tanpa internet setelah dibuka sekali</li>' +
-      '<li>Dashboard orang tua dengan PIN: kemajuan, hari bolong, dan materi yang masih merah</li></ul>' +
+      '<li>Dashboard orang tua dikunci dengan PIN</li></ul></details>' +
       '<div class="harga">' + (J.HARGA_CORET > J.HARGA ? '<s>' + rupiah(J.HARGA_CORET) + '</s> ' : '') + '<b>' + rupiah(J.HARGA) + '</b><span>sekali bayar, sampai hari TKA, untuk 1 anak</span></div>' +
+      '<p class="banding-les">' + lesLebihMahal + '</p>' +
       (TKA.promo().aktif ? '<p class="promo-app">🔥 Harga diskon untuk ' + TKA.promo().kuota + ' orang tua pertama. Sisa <b>' + TKA.promo().sisa + ' kuota</b>, sampai ' + TKA.promo().label + '. Setelah itu ' + rupiah(TKA.promo().normal) + '.</p>' : '') +
       '<a class="utama besar tombol-wa" href="https://wa.me/' + J.WA + '?text=' + encodeURIComponent(pesanWA()) + '" target="_blank" rel="noopener" data-lacak="InitiateCheckout">💬 Buka program lewat WhatsApp</a>' +
       '<p class="kecil tengah">Pesan berisi hasil pemeriksaan sudah disiapkan. Setelah transfer, Anda menerima kode akses lewat WhatsApp.</p></div>';
