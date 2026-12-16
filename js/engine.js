@@ -494,6 +494,7 @@
   // ---------- lencana ----------
   E.LENCANA = [
     ['diag', '🩺', 'Pemeriksaan Pertama', 'Menyelesaikan tes diagnosa awal'],
+    ['r3', '✨', '3 Hari Beruntun', 'Belajar 3 hari berturut-turut'],
     ['r7', '🔥', 'Seminggu Rajin', 'Runtutan belajar 7 hari'],
     ['r30', '🌟', 'Sebulan Tekun', 'Runtutan belajar 30 hari'],
     ['r60', '🏅', 'Dua Bulan Konsisten', 'Runtutan belajar 60 hari'],
@@ -506,7 +507,7 @@
   E.cekLencana = function () {
     var L = E.S.lencana, d = E.hariIni(), beri = function (k) { if (!L[k]) { L[k] = d; E._baru = (E._baru || []).concat(k); } };
     if (E.diagSelesai()) beri('diag');
-    var rt = E.runtutan(); if (rt >= 7) beri('r7'); if (rt >= 30) beri('r30'); if (rt >= 60) beri('r60');
+    var rt = E.runtutan(); if (rt >= 3) beri('r3'); if (rt >= 7) beri('r7'); if (rt >= 30) beri('r30'); if (rt >= 60) beri('r60');
     if (E.S.tes.some(function (t) { return t.jenis === 'kontrol'; })) beri('kontrol');
     if (E.S.tes.some(function (t) { return t.jenis === 'sim'; })) beri('sim');
     if ((E.S.jumlah || E.S.riwayat.length) >= 500) beri('soal500');
