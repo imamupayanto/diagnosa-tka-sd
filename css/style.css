@@ -243,7 +243,7 @@ svg.grafik { width: 100%; max-width: 420px; display: block; margin: 8px 0; backg
 .ringan-baris input { padding: 8px; font-size: .85rem; }
 
 /* lencana, menu */
-.lencana { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.lencana:not(span) { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .lencana > div { background: #fff; border-radius: 18px; padding: 12px; text-align: center; box-shadow: var(--bayang); }
 .lencana .ikon { font-size: 2.2rem; }
 .lencana .belum { opacity: .45; filter: grayscale(1); }

@@ -137,7 +137,7 @@
     var b = hs.reduce(function (a, h) { return a + h.ok; }, 0), p = b / hs.length;
     if (p >= 0.75) return { n: hs.length, p: p, status: 'hijau', label: 'Sehat' };
     if (p >= 0.5) return { n: hs.length, p: p, status: 'kuning', label: 'Perlu perhatian' };
-    return { n: hs.length, p: p, status: 'merah', label: 'Perlu terapi' };
+    return { n: hs.length, p: p, status: 'merah', label: 'Perlu dilatih' };
   };
   E.peringkatLemah = function () {
     return TKA.URUT_MATERI.map(function (m) { var k = E.kesehatan(m); return { m: m, p: k.p == null ? 0.55 : k.p, k: k }; })
@@ -189,10 +189,10 @@
   E.fase = function () {
     var s = E.sisaHari();
     if (s <= 0) return { id: 'selesai', nama: 'Hari TKA', ket: 'Semangat! Tidur cukup, sarapan, dan baca soal pelan-pelan.' };
-    if (s <= 14) return { id: 'akhir', nama: 'Fase 4: Pemantapan', ket: 'Soal campuran semua materi, seperti ujian sungguhan.' };
-    if (s <= 28) return { id: 'simulasi', nama: 'Fase 3: Simulasi', ket: 'Simulasi TKA penuh sudah terbuka. Latihan tetap fokus pada materi yang lemah.' };
-    if (s <= 56) return { id: 'kuat', nama: 'Fase 2: Penguatan', ket: 'Materi yang sudah membaik dijaga, materi lemah terus diterapi.' };
-    return { id: 'terapi', nama: 'Fase 1: Terapi', ket: 'Fokus menyembuhkan materi yang paling lemah dulu.' };
+    if (s <= 14) return { id: 'akhir', nama: 'Tahap 4: Pemantapan', ket: 'Soal campuran semua materi, seperti ujian sungguhan.' };
+    if (s <= 28) return { id: 'simulasi', nama: 'Tahap 3: Simulasi', ket: 'Simulasi TKA penuh sudah terbuka. Latihan tetap fokus pada materi yang lemah.' };
+    if (s <= 56) return { id: 'kuat', nama: 'Tahap 2: Penguatan', ket: 'Materi yang sudah membaik dijaga, materi lemah terus dilatih.' };
+    return { id: 'terapi', nama: 'Tahap 1: Perbaiki yang lemah', ket: 'Fokus menyembuhkan materi yang paling lemah dulu.' };
   };
   E.diagSelesai = function () { return E.S.tes.some(function (t) { return t.jenis === 'diag'; }); };
   E.kontrolBerikut = function () {
@@ -238,7 +238,7 @@
       ['geometri', 3, 2], ['geometri', 2, 1], ['ukur', 3, 2], ['ukur', 2, 1], ['data', 3, 1], ['data', 2, 1]];
     rencana.forEach(function (x) { for (var i = 0; i < x[2]; i++) { var it = TKA.soalMat(r, x[0], x[1]); it.kilat = KILAT_MAT.indexOf(items.length) >= 0; items.push(it); } });
     TKA.semuaSoalBI().forEach(function (it) { if (['t01', 't02', 't03'].indexOf(it.bacaan) >= 0) { it = Object.assign({}, it, { kilat: KILAT_BI.indexOf(it.id) >= 0 }); items.push(it); } });
-    if (mode === 'kilat') return { jenis: 'diag', kilat: true, nama: 'Cek Kilat', items: rapikan(items.filter(function (i) { return i.kilat; })), waktu: { mat: 10 * 60, bi: 8 * 60 } };
+    if (mode === 'kilat') return { jenis: 'diag', kilat: true, nama: 'Cek Kilat', items: rapikan(items.filter(function (i) { return i.kilat; })), waktu: { mat: 9 * 60, bi: 6 * 60 } };
     if (mode === 'lanjutan') return { jenis: 'diag', lanjutan: true, nama: 'Pemeriksaan Lengkap', items: rapikan(items.filter(function (i) { return !i.kilat; })), waktu: { mat: 30 * 60, bi: 35 * 60 } };
     return { jenis: 'diag', nama: 'Tes Diagnosa Awal', items: rapikan(items), waktu: { mat: 45 * 60, bi: 45 * 60 } };
   };
@@ -248,7 +248,7 @@
     var r = U.rng(seedDari('kontrol' + E.hariIni() + E.S.seed)), items = [], sudah = {};
     MAT.forEach(function (m) { items.push(TKA.soalMat(r, m, 2)); items.push(TKA.soalMat(r, m, 2)); });
     BI.forEach(function (m) { for (var i = 0; i < 3; i++) { var it = soalUntuk(r, m, 2, sudah); if (it) items.push(it); } });
-    return { jenis: 'kontrol', nama: 'Kontrol 2 Mingguan', items: rapikan(items), waktu: { mat: 25 * 60, bi: 25 * 60 } };
+    return { jenis: 'kontrol', nama: 'Tes Kemajuan 2 Mingguan', items: rapikan(items), waktu: { mat: 25 * 60, bi: 25 * 60 } };
   };
   E.buatSimulasi = function (ke) {
     var r = U.rng(seedDari('sim' + ke + E.S.seed)), items = [];
@@ -367,7 +367,7 @@
       var mk = kuat[kuat.length - 1 - (o % Math.min(2, kuat.length))].m, sp = TKA.soalMat(r, mk, Math.max(1, E.levelUntuk(mk) - 1));
       if (sp) { sp.buka = 1; pembuka.push(sp); }
     }
-    var nama = susul ? 'Dosis Susulan' : ringan ? 'Dosis Ringan (' + ringan.nama + ')' : tg.jenis === 'kembali' ? 'Misi Kembali' : juara ? 'Misi Juara' : 'Dosis Hari Ini';
+    var nama = susul ? 'Misi Susulan' : ringan ? 'Misi Ringan (' + ringan.nama + ')' : tg.jenis === 'kembali' ? 'Misi Kembali' : juara ? 'Misi Juara' : 'Misi Hari Ini';
     return { jenis: jenis, nama: nama, items: pembuka.concat(rapikan(items.filter(Boolean), !juara)), latihan: true };
   }
   E.dosisHariIni = function () { return buatDosis('dosis'); };
@@ -497,7 +497,7 @@
     ['r7', '🔥', 'Seminggu Rajin', 'Runtutan belajar 7 hari'],
     ['r30', '🌟', 'Sebulan Tekun', 'Runtutan belajar 30 hari'],
     ['r60', '🏅', 'Dua Bulan Konsisten', 'Runtutan belajar 60 hari'],
-    ['kontrol', '📋', 'Rajin Kontrol', 'Menyelesaikan kontrol 2 mingguan pertama'],
+    ['kontrol', '📋', 'Rajin Tes Kemajuan', 'Menyelesaikan tes kemajuan 2 mingguan pertama'],
     ['sim', '🎯', 'Siap Tempur', 'Menyelesaikan simulasi TKA penuh pertama'],
     ['sembuh', '💚', 'Sembuh Pertama', 'Satu materi yang tadinya merah atau kuning menjadi hijau'],
     ['semua', '🏆', 'Sehat Semua', 'Semua 9 materi berstatus hijau'],
