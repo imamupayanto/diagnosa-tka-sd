@@ -143,6 +143,14 @@
     return TKA.URUT_MATERI.map(function (m) { var k = E.kesehatan(m); return { m: m, p: k.p == null ? 0.55 : k.p, k: k }; })
       .sort(function (a, b) { return a.p - b.p; });
   };
+  // Fokus misi dikunci untuk satu hari, supaya tidak berubah setelah latihan bebas
+  E.peringkatHariIni = function () {
+    var rk = E.peringkatLemah(), f = E.S.fokus, d = E.hariIni();
+    if (!f || f.d !== d || !f.urut || f.urut.length !== rk.length) { E.S.fokus = { d: d, urut: rk.map(function (x) { return x.m; }) }; E.simpan(); return rk; }
+    var peta = {}; rk.forEach(function (x) { peta[x.m] = x; });
+    var hasil = f.urut.map(function (m) { return peta[m]; }).filter(Boolean);
+    return hasil.length === rk.length ? hasil : rk;
+  };
   E.levelUntuk = function (materi) { var k = E.kesehatan(materi); if (k.p == null) return 2; return k.p < 0.5 ? 1 : k.p < 0.75 ? 2 : 3; };
 
   // Keluhan utama: pola kesalahan paling sering dalam 21 hari terakhir
@@ -346,7 +354,7 @@
     return { buka: buka, a: m - b - c, b: b, c: c, m: m, nU: Math.min(dekat ? 2 : c, due) };
   };
   function buatDosis(jenis) {
-    var susul = jenis === 'susulan', ringan = susul ? null : E.hariRingan(), tg = susul ? { n: E.jumlahMisi(), jenis: 'biasa' } : E.targetHariIni(), n = tg.n, rk = E.peringkatLemah(), s = E.sisaHari();
+    var susul = jenis === 'susulan', ringan = susul ? null : E.hariRingan(), tg = susul ? { n: E.jumlahMisi(), jenis: 'biasa' } : E.targetHariIni(), n = tg.n, rk = E.peringkatHariIni(), s = E.sisaHari();
     var juara = tg.jenis === 'juara', bg = E.bagiMisi(n, juara);
     var r = U.rng(seedDari(jenis + E.hariIni() + E.S.seed)), plan = [], sudah = {}, due = E.ulangJatuhTempo(), nU = bg.nU;
     n = bg.m;
