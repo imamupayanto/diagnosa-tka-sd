@@ -10,7 +10,7 @@
      SAMPAI    : batas waktu promo (WIB). Setelah lewat, atau kuota habis, harga otomatis kembali normal. */
 (function (G) {
   var TKA = G.TKA = G.TKA || {};
-  TKA.TANPA_KODE = false;
+  TKA.TANPA_KODE = true;
   TKA.JUAL = {
     WA: '6281386633919',          // nomor CS utama
     HARGA_NORMAL: 197000,
