@@ -45,11 +45,13 @@
     var sudahMisi = Object.keys(E.S.harian).some(function (d) { return E.S.harian[d].dosis; });
     var st = E.statusMapel('mat'), nilai = st && st.p ? st.p.nilai : null;
     E.S.kk = (!sudahMisi && nilai != null && nilai < 30) ? { aktif: 1, tahap: 0, lb: 0, hari: {}, mulai: E.hariIni(), sebab: 'awal', nilai: nilai, putaran: 0 } : { aktif: 0 };
+    if (E.S.kk.aktif) E.S.berjalan = null; // misi setengah jalan ditutup, supaya tidak tampil bersama Kelas Kilat
     E.simpan();
   };
   E.kkMasuk = function (sebab) {
     var k = E.S.kk || {};
     E.S.kk = { aktif: 1, tahap: 0, lb: 0, hari: k.hari || {}, mulai: E.hariIni(), sebab: sebab || 'tawar', putaran: k.putaran || 0, lulusLama: k.lulus };
+    E.S.berjalan = null;
     E.simpan();
   };
   // Catat hasil misi atau latihan bebas: 2 latihan berturut-turut dengan matematika di bawah 40% memunculkan tawaran (tidak memaksa).
