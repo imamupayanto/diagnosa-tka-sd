@@ -59,7 +59,7 @@ Saat ini `js/setelan.js` berisi `TKA.TANPA_KODE = true`, jadi aplikasi bisa dibu
 - Setelah pemeriksaan, orang tua melihat halaman hasil dengan tombol WhatsApp yang sudah berisi hasil anaknya.
 - Nomor WhatsApp, harga, harga coret, dan syarat garansi diatur di `js/setelan.js` (`TKA.JUAL`). Nomor saat ini masih dummy.
 - Untuk melihat tampilan calon pembeli selama mode uji, buka aplikasi dengan `?pembeli` di akhir alamat.
-- Meta Pixel belum dipasang. Tempel kodenya di `<head>` `landing/index.html` dan `index.html`; aplikasi sudah mengirim kejadian CompleteRegistration, ViewContent, Contact, dan Purchase.
+- Meta Pixel (1517149710293025, milik Bibit Sehat) terpasang penuh di `landing/index.html`: PageView, Lead, Contact, InitiateCheckout. Di aplikasi pixel hanya dimuat dari layar orang tua lewat `TKA.lacakOrtu`: ViewContent (halaman harga), InitiateCheckout (tombol WhatsApp beli), Purchase (kode akses dimasukkan). Layar anak tidak boleh memanggil pixel (aturan Meta untuk anak di bawah 13 tahun).
 
 ## Menambah kode akses
 

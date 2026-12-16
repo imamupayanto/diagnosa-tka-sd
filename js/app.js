@@ -102,7 +102,7 @@
   var AKSI_BERBAYAR = { mulaiDosis: 1, mulaiKontrol: 1, mulaiSim: 1, mulaiSusulan: 1, mulaiUlang: 1, mulaiTantangan: 1, latih: 1, latihPelajaran: 1, bukaPelajaran: 1, mulaiLanjutan: 1, mulaiTryout: 1, kkMulai: 1, kkIkut: 1 };
   APP.ke = function (nama, arg) {
     if (timer) { clearInterval(timer); timer = null; }
-    if (!terbuka() && !LAYAR_GRATIS[nama]) { if (S.profil) toast('🔒 Menu ini terbuka setelah program dibeli.'); nama = 'beli'; }
+    if (!terbuka() && !LAYAR_GRATIS[nama]) { if (S.profil) toast('🔒 Menu ini terbuka setelah program dibeli.'); nama = 'beli'; arg = { terkunci: 1 }; }
     if (!S.profil && nama !== 'tentang' && nama !== 'kunci' && nama !== 'beli') nama = 'profil';
     if (nama !== 'ortu') ortuBuka = false;
     layar = nama;
@@ -321,9 +321,10 @@
     else h += '<p class="kecil">Ketuk tombol ••• di pojok kanan atas, lalu pilih <b>Buka di browser</b>.</p>';
     return h + '</div>';
   }
-  V.beli = function () {
+  V.beli = function (arg) {
     var J = TKA.JUAL, P = S.profil || {}, nama = esc(P.nama || 'anak Anda'), h = '';
-    TKA.lacak('ViewContent', { content_name: 'program-100-hari' });
+    // Pixel hanya saat halaman harga dibuka sengaja (tombol beli), bukan saat anak mengetuk menu yang terkunci.
+    if (!(arg && arg.terkunci)) TKA.lacakOrtu('ViewContent', { content_name: 'program-100-hari', value: TKA.JUAL.HARGA, currency: 'IDR' });
     if (E.diagSelesai()) {
       var merahM = ['mat', 'bi'].filter(function (m) { var s = E.statusMapel(m); return s && s.zona === 'merah'; });
       var merah = TKA.URUT_MATERI.filter(function (m) { return E.kesehatan(m).status === 'merah'; });
@@ -350,7 +351,7 @@
       '<li>Dashboard orang tua dengan PIN: kemajuan, hari bolong, dan materi yang masih merah</li></ul>' +
       '<div class="harga">' + (J.HARGA_CORET > J.HARGA ? '<s>' + rupiah(J.HARGA_CORET) + '</s> ' : '') + '<b>' + rupiah(J.HARGA) + '</b><span>sekali bayar, sampai hari TKA, untuk 1 anak</span></div>' +
       (TKA.promo().aktif ? '<p class="promo-app">🔥 Harga diskon untuk ' + TKA.promo().kuota + ' orang tua pertama. Sisa <b>' + TKA.promo().sisa + ' kuota</b>, sampai ' + TKA.promo().label + '. Setelah itu ' + rupiah(TKA.promo().normal) + '.</p>' : '') +
-      '<a class="utama besar tombol-wa" href="https://wa.me/' + J.WA + '?text=' + encodeURIComponent(pesanWA()) + '" target="_blank" rel="noopener" data-lacak="Contact">💬 Buka program lewat WhatsApp</a>' +
+      '<a class="utama besar tombol-wa" href="https://wa.me/' + J.WA + '?text=' + encodeURIComponent(pesanWA()) + '" target="_blank" rel="noopener" data-lacak="InitiateCheckout">💬 Buka program lewat WhatsApp</a>' +
       '<p class="kecil tengah">Pesan berisi hasil pemeriksaan sudah disiapkan. Setelah transfer, Anda menerima kode akses lewat WhatsApp.</p></div>';
     h += '<div class="kartu garansi"><h2>🛡️ Garansi uang kembali</h2><p>Jika ' + nama + ' sudah menjalankan latihan harian minimal ' + J.GARANSI_HARI + ' hari dan nilai perkiraan di tes kemajuan tidak naik, uang Anda kembali penuh. Cukup kirim laporan dari dashboard orang tua.</p></div>';
     h += '<button class="tipis" data-go="kunci">Sudah punya kode akses? Masukkan di sini</button>' + kartuPembuat() +
@@ -485,7 +486,6 @@
     S.tryout[tes.kunci] = { mat: b.mat, bi: b.bi, detik: detik, tgl: E.hariIni(), kirim: false };
     S.terakhir = { tes: tes, jawab: B.jawab };
     S.berjalan = null; E.cekLencana(); E.simpan();
-    TKA.lacak('CompleteRegistration', { content_name: 'tryout-mingguan' });
     APP.ke('tryout', { baru: tes.kunci });
   }
   V.tryout = function (arg) {
@@ -626,7 +626,6 @@
     if (tes.jenis === 'diag') S.bukti = buatBukti(tes, B.jawab);
     S.terakhir = { tes: tes, jawab: B.jawab };
     S.berjalan = null; E.simpan();
-    if (tes.jenis === 'diag' && !S.akses) TKA.lacak('CompleteRegistration', { content_name: 'diagnosa' });
     var idxH = S.tes.indexOf(hasil);
     if (GERAK) APP.ke('analisis', { idx: idxH, n: tes.items.length }); else APP.ke('hasil', idxH);
   }
@@ -971,7 +970,7 @@
     masuk: function () {
       var k = el('kode').value, h = TKA.cekKode(k);
       if (!h) { el('pesan').textContent = 'Kode belum cocok. Periksa lagi huruf dan angkanya (contoh: AB3K-7QXZ).'; return; }
-      S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.lacak('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' });
+      S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.lacakOrtu('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' });
       try { sessionStorage.removeItem('tka-pembeli'); } catch (e) {} PRATINJAU = false; APP.ke('beranda');
       konfeti(); bunyi('selesai'); toast('🎉 Program 100 hari terbuka! Selamat belajar, ' + esc(S.profil.nama) + '.');
     },
@@ -1129,10 +1128,10 @@
       try { history.replaceState(null, '', location.pathname + (PRATINJAU ? '?pembeli' : '')); } catch (e) {}
     }
     document.addEventListener('click', function (e) {
-      var lk = e.target.closest('[data-lacak]'); if (lk) TKA.lacak(lk.dataset.lacak);
+      var lk = e.target.closest('[data-lacak]'); if (lk) TKA.lacakOrtu(lk.dataset.lacak, { value: TKA.JUAL.HARGA, currency: 'IDR' });
       var b = e.target.closest('[data-act],[data-go]'); if (!b || b.disabled) return;
       if (b.dataset.go) { if (S.berjalan && layar === 'tes') E.simpan(); APP.ke(b.dataset.go, b.dataset.arg); }
-      else if (AKSI_BERBAYAR[b.dataset.act] && !terbuka()) { toast('🔒 Bagian ini terbuka setelah program dibeli.'); APP.ke('beli'); }
+      else if (AKSI_BERBAYAR[b.dataset.act] && !terbuka()) { toast('🔒 Bagian ini terbuka setelah program dibeli.'); APP.ke('beli', { terkunci: 1 }); }
       else if (aksi[b.dataset.act]) aksi[b.dataset.act](b);
     });
     APP.ke('beranda');

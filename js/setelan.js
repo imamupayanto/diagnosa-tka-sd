@@ -28,6 +28,27 @@
   // Kunci ini memang boleh terlihat di aplikasi. JANGAN pernah memasang kunci service_role di sini.
   // Jika dikosongkan, kartu tryout mingguan tidak tampil.
   TKA.SUPABASE = { URL: 'https://kucsnpxaihwpgntnkset.supabase.co', KUNCI: 'sb_publishable_N-jGocwTwTS-Eo0L6YtefA_KJJnMxRL' };
-  // Pelacak iklan: jika Meta Pixel dipasang di index.html, kejadian penting ikut terkirim.
+  // Pelacak iklan. Meta Pixel Dokter TKA SD milik Bibit Sehat.
+  // TKA.lacak hanya mengirim jika pixel sudah ada (landing page orang tua).
+  // TKA.lacakOrtu memasang pixel bila perlu, dan HANYA boleh dipanggil dari layar orang tua
+  // (halaman harga, tombol WhatsApp beli, memasukkan kode akses). Layar anak tidak boleh memanggilnya,
+  // karena aturan Meta melarang data dari anak di bawah 13 tahun.
+  // Pixel dipasang tanpa PageView, tanpa kejadian otomatis, dan tanpa melacak perpindahan layar.
+  TKA.PIXEL = '1517149710293025';
   TKA.lacak = function (nama, data) { try { if (typeof G.fbq === 'function') G.fbq('track', nama, data || {}); } catch (e) {} };
+  TKA.lacakOrtu = function (nama, data) {
+    try {
+      if (typeof G.fbq !== 'function') {
+        if (!G.document || !TKA.PIXEL) return;
+        var n = G.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!G._fbq) G._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+        n.disablePushState = true; n.allowDuplicatePageViews = true;
+        var t = G.document.createElement('script'); t.async = true; t.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        G.document.head.appendChild(t);
+        G.fbq('set', 'autoConfig', false, TKA.PIXEL);
+        G.fbq('init', TKA.PIXEL);
+      }
+      G.fbq('track', nama, data || {});
+    } catch (e) {}
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

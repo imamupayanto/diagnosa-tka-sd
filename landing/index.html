@@ -15,8 +15,9 @@
 <meta property="og:url" content="https://tka.imamupayanto.web.id/landing/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/ikon-192.png">
-<!-- Meta Pixel Dokter TKA SD milik Bibit Sehat (1517149710293025). Hanya dipasang di landing page untuk orang tua, tidak di aplikasi yang dipakai anak.
-     Kejadian: PageView, Lead (klik ke cek kilat), Contact (klik WhatsApp). -->
+<!-- Meta Pixel Dokter TKA SD milik Bibit Sehat (1517149710293025). Landing page untuk orang tua.
+     Kejadian: PageView, Lead (klik ke cek kilat), Contact dan InitiateCheckout (klik WhatsApp beli).
+     Di aplikasi, pixel hanya aktif di layar orang tua lewat TKA.lacakOrtu (js/setelan.js), tidak di layar anak. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -419,7 +420,7 @@ footer { padding: 24px 0 110px; text-align: center; }
   }
   if (window.TKA && TKA.JUAL) semua('.j-wa', function (a) {
     a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung());
-    a.addEventListener('click', function () { a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung()); TKA.lacak('Contact', { jalur: 'langsung' }); });
+    a.addEventListener('click', function () { a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung()); TKA.lacak('Contact', { jalur: 'langsung' }); TKA.lacak('InitiateCheckout', { value: TKA.JUAL.HARGA, currency: 'IDR' }); });
   });
   var atas = document.getElementById('cta-atas'), lekat = document.getElementById('lekat');
   var kotak = document.getElementById('harga');
