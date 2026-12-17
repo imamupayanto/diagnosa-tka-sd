@@ -101,9 +101,14 @@ summary { font-weight: 800; cursor: pointer; }
 .testi cite { display: block; margin-top: 8px; font-style: normal; font-size: .88rem; color: var(--pudar); }
 .akhir { background: var(--grad); color: #fff; border-radius: 24px; padding: 24px 20px; text-align: center; margin-top: 20px; }
 .akhir .cta { margin-bottom: 0; }
-.lekat { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); box-shadow: 0 -4px 16px rgba(15,23,42,.08); display: none; z-index: 9; }
-.lekat a { margin: 0; }
-.lekat.muncul { display: block; }
+.pita { display: block; background: #dc2626; color: #fff; text-align: center; font-weight: 800; font-size: .9rem; padding: 9px 14px; text-decoration: none; line-height: 1.35; }
+.pita b { font-weight: 900; }
+.pita span { text-decoration: underline; white-space: nowrap; }
+.wa-melayang { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 9; display: flex; align-items: center; gap: 8px; background: #25d366; color: #fff; font-weight: 900; font-size: .95rem; text-decoration: none; padding: 10px 16px 10px 10px; border-radius: 99px; box-shadow: 0 6px 18px rgba(0,0,0,.22); transition: padding .2s, opacity .2s, transform .2s; }
+.wa-melayang svg { width: 32px; height: 32px; flex: none; }
+.wa-melayang.kecil { padding: 12px; }
+.wa-melayang.kecil span { display: none; }
+.wa-melayang.sembunyi { opacity: 0; transform: translateY(20px); pointer-events: none; }
 html { scroll-behavior: smooth; }
 #harga { scroll-margin-top: 12px; }
 footer { padding: 24px 0 110px; text-align: center; }
@@ -200,6 +205,8 @@ footer { padding: 24px 0 110px; text-align: center; }
 </style>
 </head>
 <body>
+
+<a class="pita" href="#harga" data-promo>🔥 Promo <b class="j-harga">Rp97.000</b> sampai <span class="j-sampai-teks" style="text-decoration:none">19 Des</span> · <span>lihat harga</span></a>
 
 <header class="hero"><div class="wadah">
   <div class="merek"><img src="../img/logo-putih.svg" alt="" width="34" height="34"><span>Dokter TKA</span><span class="lencana">SD</span></div>
@@ -383,7 +390,7 @@ footer { padding: 24px 0 110px; text-align: center; }
 
 <footer class="wadah kecil">Perkiraan nilai adalah gambaran dari hasil latihan, bukan jaminan nilai TKA. Bukan produk resmi Kemendikdasmen.</footer>
 
-<div class="lekat" id="lekat"><a class="cta isi" href="#harga">🩺 Cek nilai anak gratis</a></div>
+<a class="wa-melayang" id="wa-tanya" href="#" target="_blank" rel="noopener" aria-label="Konsultasi dulu lewat WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.5.8 4.9 2.1 6.9L3.6 28.4a.6.6 0 0 0 .8.7l6.1-1.9a13.4 13.4 0 0 0 5.5 1.2c7.2 0 13-5.6 13-12.6S23.2 3 16 3z"/><path fill="#25d366" d="M11.6 9.4c.3 0 .6 0 .8.5l1.2 2.8c.1.3.1.6-.1.8l-1 1.2c-.2.2-.2.5 0 .8a10 10 0 0 0 4.4 3.8c.3.1.6.1.8-.1l1.2-1.4c.2-.3.5-.3.8-.2l2.8 1.3c.3.2.5.4.4.8-.2 1.6-1.7 2.8-3.4 2.7-4.7-.4-9.5-4.8-9.9-9.6-.2-1.7 1-3.3 2-3.4z"/></svg><span>Konsultasi dulu</span></a>
 <script src="../js/setelan.js"></script>
 <script>
 (function () {
@@ -426,10 +433,26 @@ footer { padding: 24px 0 110px; text-align: center; }
     a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung());
     a.addEventListener('click', function (e) { a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung()); TKA.bukaWA(e, a, function () { TKA.lacak('Contact', { jalur: 'langsung' }); TKA.lacak('InitiateCheckout', { value: TKA.JUAL.HARGA, currency: 'IDR' }); }); });
   });
-  var atas = document.getElementById('cta-atas'), lekat = document.getElementById('lekat');
-  var kotak = document.getElementById('harga');
-  function cek() { var k = kotak.getBoundingClientRect(); var diHarga = k.top < innerHeight && k.bottom > 0; lekat.classList.toggle('muncul', atas.getBoundingClientRect().bottom < 0 && !diHarga); }
-  window.addEventListener('scroll', cek, { passive: true });
+  // Tanggal akhir promo di pita atas, diambil dari setelan supaya selalu sama.
+  if (window.TKA && TKA.promo) { var pb = TKA.promo().batas, bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    var tgl = new Date(pb + 7 * 36e5); semua('.j-sampai-teks', function (x) { x.textContent = tgl.getUTCDate() + ' ' + bln[tgl.getUTCMonth()]; }); }
+  // Tombol WA melayang "Konsultasi dulu": untuk orang tua yang ingin bertanya dulu.
+  // Tulisannya hilang (tinggal ikon) setelah halaman digulir, dan tombol disembunyikan
+  // saat tombol beli lewat WhatsApp sedang terlihat, supaya tidak ada dua tombol WA.
+  var wa = document.getElementById('wa-tanya');
+  function pesanTanya() { return 'Halo Kak Zahra, saya mau konsultasi dulu soal program Dokter TKA SD.\n\nRef: DTK-T'; }
+  if (wa && window.TKA && TKA.JUAL) {
+    wa.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanTanya());
+    wa.addEventListener('click', function (e) { TKA.bukaWA(e, wa, function () { TKA.lacak('Contact', { jalur: 'konsultasi' }); TKA.lacak('InitiateCheckout', { value: TKA.JUAL.HARGA, currency: 'IDR' }); }); });
+    var beli = document.querySelectorAll('.j-wa');
+    function cekWA() {
+      wa.classList.toggle('kecil', scrollY > 150);
+      var tampak = false;
+      beli.forEach(function (b) { var r = b.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) tampak = true; });
+      wa.classList.toggle('sembunyi', tampak);
+    }
+    window.addEventListener('scroll', cekWA, { passive: true }); cekWA();
+  } else if (wa) wa.style.display = 'none';
 })();
 </script>
 </body>
