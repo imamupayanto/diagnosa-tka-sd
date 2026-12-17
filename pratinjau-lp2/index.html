@@ -100,6 +100,7 @@ summary { font-weight: 800; cursor: pointer; }
 .v2-ini span { background: rgba(255,255,255,.16); border-radius: 99px; padding: 5px 11px; font-weight: 800; font-size: .88rem; }
 .v2-ini span.ya { background: #fff; color: var(--tua); }
 .v2-ini span.bukan { opacity: .9; }
+.v2-foto { display: block; width: 100%; height: auto; border-radius: 22px; margin: 16px 0 2px; box-shadow: 0 16px 36px rgba(2,6,23,.35); }
 .v2-hp { position: relative; width: 230px; margin: 22px auto 6px; }
 .v2-hp .bingkai { background: #0f172a; border-radius: 34px; padding: 9px; box-shadow: 0 22px 50px rgba(2,6,23,.45); }
 .v2-hp .bingkai img { display: block; width: 100%; height: auto; border-radius: 26px; }
@@ -221,8 +222,10 @@ footer { padding: 24px 0 110px; text-align: center; }
   <h1>Latihan TKA 15 menit sehari, langsung di HP anak</h1>
   <p class="sub"><b>Dokter TKA SD</b> memeriksa dulu kelemahan anak, lalu memberi latihan harian tepat di bagian itu. Ayah/Bunda dapat laporan kemajuannya.</p>
   <div class="v2-ini"><span class="ya">✅ Aplikasi di HP</span><span class="ya">✅ Tanpa install</span><span class="bukan">✖ Bukan buku</span><span class="bukan">✖ Bukan les</span></div>
-  <!-- TEMPAT GAMBAR: nanti bisa diganti foto/ilustrasi anak memakai HP (dari Gemini).
-       Simpan sebagai img/anak-hp.webp lalu ganti src di bawah. Jangan pakai foto anak asli tanpa izin orang tua. -->
+  <!-- Gambar ilustrasi (dibuat dengan AI), bukan foto anak asli. -->
+  <img class="v2-foto" src="img/anak-hp.webp" width="800" height="600" alt="Anak SD berseragam latihan soal di HP, ditemani ibunya">
+  <a class="cta" href="#harga" id="cta-atas">🩺 Cek nilai anak, gratis</a>
+  <div class="hitung" aria-label="Hitung mundur TKA"><div><b id="h-hari">–</b><span>hari lagi TKA</span></div><div><b id="h-minggu">–</b><span>minggu latihan tersisa</span></div></div>
   <div class="v2-hp">
     <div class="bingkai"><img src="img/beranda.webp" width="400" height="668" alt="Layar beranda aplikasi Dokter TKA SD: misi hari ini dan latihan bebas"></div>
     <div class="stiker s1">🩺 Misi harian<small>15 menit</small></div>
@@ -230,8 +233,6 @@ footer { padding: 24px 0 110px; text-align: center; }
     <div class="stiker s3">📶 Bisa offline<small>hemat kuota</small></div>
   </div>
   <p class="kecil">Tampilan asli aplikasi di HP</p>
-  <a class="cta" href="#harga" id="cta-atas">🩺 Cek nilai anak, gratis</a>
-  <div class="hitung" aria-label="Hitung mundur TKA"><div><b id="h-hari">–</b><span>hari lagi TKA</span></div><div><b id="h-minggu">–</b><span>minggu latihan tersisa</span></div></div>
 </div></header>
 
 <main class="wadah">
