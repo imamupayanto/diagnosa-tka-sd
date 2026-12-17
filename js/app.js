@@ -378,7 +378,7 @@
       '<ol class="alur"><li><b>Periksa</b>' + (buka ? '30 soal, boleh dicicil' : '12 soal, ±15 menit') + '</li><li><b>Lihat hasil</b>perkiraan nilai dan materi yang kurang</li><li><b>Latihan</b>15 menit sehari</li></ol>' +
       '<div class="kartu"><label for="p-nama">Nama panggilan anak</label><input id="p-nama" maxlength="30" autocomplete="off" enterkeyhint="go">' +
       '<button class="utama besar" data-act="simpanProfil">' + (buka ? 'Mulai pemeriksaan' : 'Mulai cek gratis') + '</button>' +
-      '<p class="kecil">Data hanya disimpan di perangkat ini. Tanggal TKA otomatis 5 April 2027, bisa diubah nanti di Pengaturan.</p></div>' +
+      '<p class="kecil">Nama anak hanya disimpan di perangkat ini. Hasil tes tanpa nama dikirim ke admin Dokter TKA. Tanggal TKA otomatis 5 April 2027, bisa diubah nanti di Pengaturan.</p></div>' +
       (buka ? '' : '<p class="tengah kecil"><button class="tautan" data-go="kunci">Sudah punya kode akses?</button></p>') +
       '<p class="tengah kecil">Anak kelas 9 SMP? <button class="tautan" data-act="gantiJenjang">Pindah ke SMP</button></p>');
     var inp = el('p-nama'); if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') aksi.simpanProfil(); });
@@ -656,8 +656,32 @@
   };
 
   // ---------- hasil ----------
+  // ---------- hasil cek gratis: simpan tanpa nama dan kirim ke admin ----------
+  function lemahTes(t) { return TKA.URUT_MATERI.filter(function (m) { var pm = t.perMateri[m]; return pm && pm.n && pm.b / pm.n < 0.5; }).map(function (m) { return TKA.MATERI[m].nama; }); }
+  function dataHasil(t) {
+    var p = t.pred || {};
+    return { kode: t.kodeHasil, jenjang: 'sd', nilaiMat: p.mat ? p.mat.nilai : null, nilaiBi: p.bi ? p.bi.nilai : null,
+      benarMat: t.skor.mat.b, soalMat: t.skor.mat.n, benarBi: t.skor.bi.b, soalBi: t.skor.bi.n, lemah: lemahTes(t) };
+  }
+  function catatHasil(t) {
+    if (!TKA.hasilTes || t.jenis !== 'diag' || !t.kilat) return;
+    if (!t.kodeHasil) { t.kodeHasil = TKA.hasilTes.kodeBaru(); E.simpan(); }
+    if (!t.hasilTersimpan) TKA.hasilTes.simpan(dataHasil(t)).then(function (ok) { if (ok) { t.hasilTersimpan = 1; E.simpan(); } });
+  }
+  function pesanAdmin(t) {
+    var P = S.profil || {}, d = dataHasil(t), x = 'Halo Admin Dokter TKA, saya orang tua ' + (P.nama || 'siswa') + ' (kelas 6 SD). Anak saya sudah ikut cek gratis. Hasilnya:';
+    ['mat', 'bi'].forEach(function (m) { var s = t.skor[m], pr = t.pred && t.pred[m]; if (s && s.n) x += '\n- ' + TKA.MAPEL[m].nama + ': ' + (pr ? pr.nilai : s.b + ' dari ' + s.n + ' benar'); });
+    if (d.lemah.length) x += '\n- Materi yang perlu dilatih: ' + d.lemah.join('; ');
+    return x + '\nKode hasil: ' + t.kodeHasil + '\n\nRef: DTK-C';
+  }
+  function kartuKirimAdmin(t) {
+    if (!t.kodeHasil || !TKA.JUAL) return '';
+    return '<div class="kartu"><h2>Kirim hasil ke Admin</h2><p class="kecil">Admin Dokter TKA bisa membantu membaca hasil ini dan menyarankan langkah berikutnya. Kode hasil: <b>' + t.kodeHasil + '</b></p>' +
+      '<a class="utama besar tombol-wa" href="https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanAdmin(t)) + '" target="_blank" rel="noopener">💬 Kirim hasil ke Admin</a></div>';
+  }
   V.hasil = function (i) {
     var idx = i == null ? S.tes.length - 1 : i, t = S.tes[idx]; if (!t) return APP.ke('beranda');
+    catatHasil(t);
     var z = zonaTerburuk(), merahM = ['mat', 'bi'].filter(function (m) { var s = E.statusMapel(m); return s && s.zona === 'merah'; }).map(function (m) { return TKA.MAPEL[m].nama; });
     var JUDUL = { merah: [ikon('stetoskop'), 'Ini titik awalmu, ayo mulai!', '<b>' + merahM.join(' dan ') + '</b> masih perlu dilatih (di bawah rata-rata). Penyebabnya sudah ketemu, jadi latihannya bisa tepat sasaran.'],
       kuning: [ikon('perisai'), 'Cukup, tapi belum aman', 'Sudah di atas rata-rata, tapi masih bisa turun. Ayo naikkan lagi!'],
@@ -685,6 +709,7 @@
     var cnt = {}; S.riwayat.forEach(function (x) { if (x.x && x.s === t.jenis && x.d === t.tgl && TKA.PENYAKIT[x.x]) cnt[x.x] = (cnt[x.x] || 0) + 1; });
     var kl = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 3).map(function (k) { return { nama: TKA.PENYAKIT[k][0], resep: TKA.PENYAKIT[k][1] }; });
     if (kl.length) h += '<div class="kartu"><h2>Kebiasaan salahmu</h2>' + kl.map(function (k, j) { return '<div class="keluhan"><b>' + (j + 1) + '. ' + k.nama + '</b><div class="kecil">✅ Cara memperbaikinya: ' + k.resep + '</div></div>'; }).join('') + '</div>';
+    h += kartuKirimAdmin(t);
     if (!terbuka()) h += '<div class="kartu resep"><h2>Langkah berikutnya</h2><p>Tunjukkan hasil ini ke Ayah atau Bunda. Latihan 15 menit sehari dibuka dengan kode akses.</p>' +
       '<button class="utama besar" data-go="beli">' + tombolBeli() + '</button></div>';
     else if ((E.kkTentukan(), E.kkAktif())) h += '<div class="kartu resep"><h2>⚡ Mulai dengan Kelas Kilat Berhitung</h2><p>Asah kecepatan berhitungmu dulu, biar soal TKA nanti terasa ringan! Cukup 3 putaran singkat sehari, ±2 menit per putaran.</p><button class="utama besar" data-act="kkMulai">Mulai putaran 1</button></div>';

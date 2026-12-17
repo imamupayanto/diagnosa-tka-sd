@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Dokter TKA · Hasil cek gratis</title>
+<style>
+:root { --biru: #2563eb; --teks: #0f172a; --abu: #64748b; --garis: #e2e8f0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--teks); background: #f8fafc; }
+.wadah { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+h1 { font-size: 1.3rem; margin: 0 0 4px; }
+.kecil { font-size: .85rem; color: var(--abu); }
+.kartu { background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 16px; margin-top: 14px; }
+input[type=password], input[type=search] { width: 100%; font-size: 1rem; padding: 12px; border: 1px solid var(--garis); border-radius: 10px; }
+button { font-size: 1rem; font-weight: 700; padding: 12px 16px; border: 0; border-radius: 10px; background: var(--biru); color: #fff; cursor: pointer; margin-top: 10px; }
+button.tipis { background: #fff; color: var(--biru); border: 1px solid var(--garis); }
+.merah { color: #dc2626; font-weight: 600; }
+.baris { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.baris input[type=search] { flex: 1; min-width: 160px; }
+.hasil { border-top: 1px solid var(--garis); padding: 12px 0; }
+.hasil:first-child { border-top: 0; }
+.kode { font-family: ui-monospace, monospace; font-weight: 800; font-size: 1.05rem; }
+.lenc { display: inline-block; color: #fff; font-size: .72rem; font-weight: 900; padding: 2px 8px; border-radius: 6px; margin-left: 6px; vertical-align: middle; }
+.sd { background: #dc2626; } .smp { background: #2563eb; } .uji { background: #94a3b8; }
+.nilai { display: flex; gap: 16px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wadah">
+  <h1>Hasil cek gratis</h1>
+  <div class="kecil">Hasil tes awal anak (tanpa nama), terbaru di atas. Cocokkan dengan kode hasil di pesan WA orang tua.</div>
+
+  <div class="kartu" id="masuk">
+    <label for="pin"><b>PIN admin</b></label>
+    <input id="pin" type="password" autocomplete="current-password">
+    <button id="tombol-masuk">Masuk</button>
+    <div id="pesan" class="merah" role="alert"></div>
+  </div>
+
+  <div id="isi" hidden>
+    <div class="kartu">
+      <div class="baris">
+        <input id="cari" type="search" placeholder="Cari kode hasil, misal H7K3QW" autocapitalize="characters">
+        <button id="tombol-cari" style="margin-top:0">Cari</button>
+      </div>
+      <label class="kecil"><input type="checkbox" id="uji"> Tampilkan juga hasil uji dari pratinjau</label>
+      <div class="baris"><button class="tipis" id="segarkan">Muat ulang</button><button class="tipis" id="keluar">Keluar</button></div>
+    </div>
+    <div class="kartu"><div id="jumlah" class="kecil"></div><div id="daftar"></div></div>
+  </div>
+</div>
+<script src="../js/setelan.js"></script>
+<script>
+(function () {
+  var pin = '', $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function waktu(s) {
+    try { return new Date(s).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB'; }
+    catch (e) { return s; }
+  }
+  function ambil() {
+    var c = window.TKA && TKA.SUPABASE, h = { apikey: c.KUNCI, 'Content-Type': 'application/json' };
+    if (/^eyJ/.test(c.KUNCI)) h.Authorization = 'Bearer ' + c.KUNCI;
+    $('pesan').textContent = '';
+    return fetch(c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/lihat_hasil_tes', { method: 'POST', headers: h,
+      body: JSON.stringify({ p_pin: pin, p_cari: $('cari').value.trim() || null, p_pratinjau: $('uji').checked }) })
+      .then(function (r) { return r.json(); });
+  }
+  function tampil(rows) {
+    $('jumlah').textContent = rows.length ? rows.length + ' hasil' + (rows.length >= 300 ? ' (300 terbaru)' : '') : 'Belum ada hasil.';
+    $('daftar').innerHTML = rows.map(function (r) {
+      function mapel(nama, nilai, b, n) { return n ? '<div><b>' + nama + ': ' + (nilai == null ? '-' : nilai) + '</b><div class="kecil">' + b + ' dari ' + n + ' benar</div></div>' : ''; }
+      return '<div class="hasil"><span class="kode">' + esc(r.kode) + '</span><span class="lenc ' + (r.jenjang === 'smp' ? 'smp">SMP' : 'sd">SD') + '</span>' +
+        (r.asal === 'pratinjau' ? '<span class="lenc uji">uji</span>' : '') + '<div class="kecil">' + esc(waktu(r.dibuat)) + '</div>' +
+        '<div class="nilai">' + mapel('Matematika', r.nilai_mat, r.benar_mat, r.soal_mat) + mapel('B. Indonesia', r.nilai_bi, r.benar_bi, r.soal_bi) + '</div>' +
+        (r.materi_lemah && r.materi_lemah.length ? '<div class="kecil" style="margin-top:6px">Perlu dilatih: ' + esc(r.materi_lemah.join('; ')) + '</div>' : '') + '</div>';
+    }).join('');
+  }
+  function muat() {
+    return ambil().then(function (j) {
+      if (j && j.galat) { pin = ''; $('isi').hidden = true; $('masuk').hidden = false; $('pesan').textContent = j.galat; return; }
+      if (!j || !j.data) { $('pesan').textContent = 'Server belum bisa dihubungi.'; return; }
+      $('masuk').hidden = true; $('isi').hidden = false; tampil(j.data);
+    }).catch(function () { $('pesan').textContent = 'Server belum bisa dihubungi. Cek internet lalu coba lagi.'; });
+  }
+  $('tombol-masuk').onclick = function () { pin = $('pin').value; $('pin').value = ''; if (pin) muat(); };
+  $('pin').onkeydown = function (e) { if (e.key === 'Enter') $('tombol-masuk').onclick(); };
+  $('tombol-cari').onclick = muat; $('segarkan').onclick = muat; $('uji').onchange = muat;
+  $('cari').onkeydown = function (e) { if (e.key === 'Enter') muat(); };
+  $('keluar').onclick = function () { pin = ''; $('daftar').innerHTML = ''; $('isi').hidden = true; $('masuk').hidden = false; };
+})();
+</script>
+</body>
+</html>
