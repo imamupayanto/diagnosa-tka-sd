@@ -1,0 +1,82 @@
+/* Halaman try out siap cetak (A4) */
+@font-face { font-family: 'Nunito'; src: url('../font/nunito-latin.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: 'Jakarta'; src: url('../font/jakarta-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e8edf5; color: #0f172a; font-family: 'Nunito', system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
+.c-alat { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 10px; background: #0f172a; color: #fff; }
+.c-alat label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.c-alat input[type=number] { width: 70px; padding: 6px; border-radius: 8px; border: 0; font: inherit; }
+.c-alat button, .c-alat a { border: 0; border-radius: 99px; padding: 9px 16px; font: 800 15px 'Jakarta', sans-serif; background: #2563eb; color: #fff; text-decoration: none; cursor: pointer; }
+.c-alat a { background: rgba(255,255,255,.15); }
+.c-info { text-align: center; font-size: 13px; color: #475569; padding: 10px; }
+.c-kunci-akses { max-width: 520px; margin: 40px auto; background: #fff; padding: 24px; border-radius: 18px; text-align: center; }
+.c-hal { background: #fff; width: 100%; max-width: 210mm; margin: 12px auto; padding: 16mm 15mm; box-shadow: 0 8px 24px -12px rgba(15, 23, 42, .35); }
+h2 { font-family: 'Jakarta', sans-serif; font-size: 19px; margin: 0 0 10px; }
+h3 { font-family: 'Jakarta', sans-serif; font-size: 16px; margin: 14px 0 6px; }
+.c-bagian { background: #0f172a; color: #fff; padding: 6px 12px; border-radius: 8px; margin-top: 16px; }
+.c-soal { display: flex; gap: 8px; padding: 8px 0; border-bottom: 1px dashed #cbd5e1; break-inside: avoid; page-break-inside: avoid; }
+.c-no { font-weight: 900; min-width: 26px; }
+.c-isi { flex: 1; min-width: 0; }
+.c-teks p { margin: 0 0 4px; }
+.c-ket { font-size: 13px; font-style: italic; color: #475569; }
+.c-opsi { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 14px; }
+.c-bs { border-collapse: collapse; margin-top: 6px; width: 100%; font-size: 14px; }
+.c-bs th, .c-bs td { border: 1px solid #94a3b8; padding: 4px 6px; text-align: left; }
+.c-bs .c-kotak, .c-bs th:not(:first-child) { text-align: center; width: 54px; }
+.c-bacaan { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; margin: 14px 0 6px; break-inside: avoid; page-break-inside: avoid; }
+.c-bacaan h3 { margin-top: 0; }
+.c-bacaan p { margin: 0 0 6px; text-align: justify; }
+.c-petunjuk { margin: 0 0 6px; padding-left: 20px; }
+.c-lj-nama { margin: 6px 0 4px; font-weight: 700; }
+.c-lj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 20px; }
+.c-lj { display: flex; align-items: center; gap: 6px; font-size: 14px; break-inside: avoid; }
+.c-lj b { min-width: 28px; }
+.c-bul { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid #334155; border-radius: 50%; font-size: 11px; font-weight: 800; }
+.c-lj-bs { font-size: 12px; font-weight: 700; margin-right: 6px; }
+.c-kb { font-size: 13.5px; padding: 4px 0; border-bottom: 1px dotted #cbd5e1; break-inside: avoid; }
+/* gambar soal (sama dengan aplikasi) */
+.gbr { margin: 10px 0; text-align: center; }
+.gbr svg { width: 100%; max-width: 280px; height: auto; overflow: visible; }
+.gbr .gi { fill: #eef4ff; stroke: #2563eb; stroke-width: 2; stroke-linejoin: round; }
+.gbr .gi.atas { fill: #dbe7ff; } .gbr .gi.samping { fill: #c7d8fb; }
+.gbr .gw { fill: #93c5fd; stroke: #1d4ed8; stroke-width: 2; stroke-linejoin: round; }
+.gbr .gs { stroke: #1e3a8a; stroke-width: 2; fill: none; stroke-linecap: round; }
+.gbr .putus { stroke-dasharray: 5 4; }
+.gbr .siku { stroke-width: 1.5; }
+.gbr .tebal { stroke-width: 4; }
+.gbr .gtitik { fill: #1e3a8a; }
+.gbr text { font-family: var(--judul); fill: #0f172a; }
+.gbr .gt-l { font-size: 12px; font-weight: 600; }
+.gbr .gt-b { font-size: 15px; font-weight: 800; }
+.gbr .gt-p { font-size: 13px; font-weight: 800; fill: #0f172a; }
+.gbr .kecil { font-size: 10.5px; }
+.gbr { text-align: left; }
+.gbr svg { max-width: 240px; }
+/* sampul */
+.c-cover { position: relative; overflow: hidden; min-height: 270mm; display: flex; flex-direction: column; padding: 0; background: linear-gradient(160deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%); color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.c-pita { position: absolute; top: 26px; right: -46px; transform: rotate(45deg); background: #facc15; color: #1e293b; font: 800 14px 'Jakarta', sans-serif; letter-spacing: 2px; padding: 6px 60px; }
+.c-cv-atas { margin: 26mm 18mm 0; font: 800 20px 'Jakarta', sans-serif; letter-spacing: 3px; opacity: .9; }
+.c-cv-judul { margin: 4mm 18mm 0; font: 800 64px/1 'Jakarta', sans-serif; }
+.c-cv-mapel { margin: 8mm 18mm 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.c-cv-mapel span { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); padding: 6px 14px; border-radius: 99px; font-weight: 800; }
+.c-cv-isi { margin: 14mm 18mm 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.c-cv-isi div { background: #fff; color: #1e3a8a; border-radius: 14px; padding: 12px; text-align: center; font-weight: 700; font-size: 13px; }
+.c-cv-isi b { display: block; font: 800 26px 'Jakarta', sans-serif; }
+.c-cv-data { margin: 16mm 18mm 0; background: #fff; color: #0f172a; border-radius: 16px; padding: 14px 18px; }
+.c-cv-data div { display: flex; align-items: flex-end; gap: 10px; padding: 8px 0; font-weight: 800; }
+.c-cv-data i { flex: 1; border-bottom: 1.5px solid #94a3b8; height: 18px; }
+.c-cv-kaki { margin: auto 18mm 14mm; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.c-cv-kaki b { font: 800 18px 'Jakarta', sans-serif; }
+.c-merek { display: flex; align-items: center; gap: 8px; }
+.c-merek img { width: 30px; height: 30px; }
+.c-merek i { font-style: normal; font-size: 11px; background: #dc2626; color: #fff; padding: 2px 7px; border-radius: 5px; letter-spacing: .5px; }
+@media (max-width: 600px) { .c-hal { padding: 18px 14px; } .c-cover { min-height: 640px; } .c-cv-judul { font-size: 46px; } .c-lj-grid { grid-template-columns: 1fr; } }
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; font-size: 12.5pt; }
+  .c-alat, .c-info { display: none !important; }
+  .c-hal { box-shadow: none; margin: 0; max-width: none; padding: 14mm 15mm; break-after: page; page-break-after: always; }
+  .c-cover { min-height: 297mm; padding: 0; }
+  .c-bagian { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.puisi { font-style: italic; text-align: center; } .puisi p { margin: 0 0 10px; }

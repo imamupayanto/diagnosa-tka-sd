@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Out TKA SMP siap cetak | Dokter TKA</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/cetak.css">
+</head>
+<body>
+<div class="c-alat" id="alat">
+  <label>Paket <input type="number" id="no" min="1" max="999" value="1"></label>
+  <label><input type="checkbox" id="kunci" checked> Kunci &amp; pembahasan</label>
+  <button type="button" id="tampil">Tampilkan</button>
+  <button type="button" id="cetak">🖨️ Cetak / Simpan PDF</button>
+  <a href="./" id="kembali">‹ Kembali</a>
+</div>
+<p class="c-info" id="info"></p>
+<div id="kertas"></div>
+<script src="js/setelan.js"></script>
+<script src="js/dasar.js"></script>
+<script src="js/materi.js"></script>
+<script src="js/gambar.js"></script>
+<script src="js/soal-mat.js"></script>
+<script src="js/soal-mat2.js"></script>
+<script src="js/soal-bi.js"></script>
+<script src="js/soal-bi2.js"></script>
+<script src="js/cetak.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var q = {}; location.hash.replace(/^#/, '').split('&').forEach(function (p) { var a = p.split('='); if (a[0]) q[a[0]] = decodeURIComponent(a[1] || ''); });
+  var contoh = 'contoh' in q, akses = false;
+  try { var S = JSON.parse(localStorage.getItem('tkasmp_v1')); akses = !!(S && S.akses); } catch (e) {}
+  if (TKA.TANPA_KODE) akses = true;
+  if (contoh) { $('no').parentNode.style.display = 'none'; $('tampil').style.display = 'none'; $('kembali').href = 'landing/'; }
+  if (!contoh && !akses) {
+    $('alat').style.display = 'none';
+    $('kertas').innerHTML = '<div class="c-kunci-akses"><h2>🔒 Khusus peserta program</h2><p>Paket try out cetak terbuka setelah program aktif. Lihat dulu paket contohnya.</p>' +
+      '<p><a href="cetak.html#contoh">Lihat paket contoh</a> · <a href="./">Ke aplikasi</a></p></div>';
+    return;
+  }
+  function tampil() {
+    var no = contoh ? 1 : Math.max(1, Math.min(999, parseInt($('no').value, 10) || 1));
+    $('no').value = no;
+    var P = TKA.htmlPaket(no, $('kunci').checked, contoh);
+    $('kertas').innerHTML = P.html;
+    $('info').textContent = (contoh ? 'Paket contoh' : 'Paket ' + no) + ': ' + P.jumlah + ' soal. Tekan Cetak, lalu pilih "Simpan sebagai PDF" kalau ingin jadi file. Ganti nomor paket untuk soal yang berbeda.';
+    if (!contoh) try { history.replaceState(null, '', '#paket=' + no); } catch (e) {}
+  }
+  if (q.paket) $('no').value = q.paket;
+  $('tampil').onclick = tampil; $('kunci').onchange = tampil; $('no').onchange = tampil;
+  $('cetak').onclick = function () { window.print(); };
+  tampil();
+})();
+</script>
+</body>
+</html>

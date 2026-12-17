@@ -379,7 +379,8 @@
       '<div class="kartu"><label for="p-nama">Nama panggilan anak</label><input id="p-nama" maxlength="30" autocomplete="off" enterkeyhint="go">' +
       '<button class="utama besar" data-act="simpanProfil">' + (buka ? 'Mulai pemeriksaan' : 'Mulai cek gratis') + '</button>' +
       '<p class="kecil">Data hanya disimpan di perangkat ini. Tanggal TKA otomatis 5 April 2027, bisa diubah nanti di Pengaturan.</p></div>' +
-      (buka ? '' : '<p class="tengah kecil"><button class="tautan" data-go="kunci">Sudah punya kode akses?</button></p>'));
+      (buka ? '' : '<p class="tengah kecil"><button class="tautan" data-go="kunci">Sudah punya kode akses?</button></p>') +
+      '<p class="tengah kecil">Anak kelas 9 SMP? <button class="tautan" data-act="gantiJenjang">Pindah ke SMP</button></p>');
     var inp = el('p-nama'); if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') aksi.simpanProfil(); });
   };
 
@@ -963,6 +964,7 @@
     S.ringan.forEach(function (r, i) { h += '<div class="ringan-baris"><input data-r="' + i + '" data-k="nama" value="' + esc(r.nama) + '"><input type="date" data-r="' + i + '" data-k="dari" value="' + r.dari + '"><input type="date" data-r="' + i + '" data-k="sampai" value="' + r.sampai + '"></div>'; });
     h += '<button class="utama" data-act="simpanAtur">Simpan pengaturan</button></div>';
     h += '<div class="kartu"><h2>Suara dan getar</h2><p class="kecil">Bunyi pendek saat jawaban diperiksa dan saat misi selesai.</p><button class="tipis" id="t-suara" data-act="suara">' + (S.bisu ? '🔇 Suara mati, ketuk untuk menyalakan' : '🔊 Suara nyala, ketuk untuk mematikan') + '</button></div>';
+    h += '<div class="kartu"><h2>Jenjang</h2><p class="kecil">Sekarang: SD kelas 6. Progres tiap jenjang disimpan terpisah, dan kode akses berlaku untuk keduanya.</p><button class="tipis" data-act="gantiJenjang">Pindah ke SMP</button></div>';
     h += '<div class="kartu"><h2>Kode simpan progres</h2><p class="kecil">Semua data ada di perangkat ini saja. Salin kode ini dan simpan (misalnya kirim ke WhatsApp sendiri) untuk cadangan atau pindah perangkat.</p><textarea id="ekspor" readonly>' + E.ekspor() + '</textarea><button class="tipis" data-act="salin">Salin kode</button>' +
       '<p class="kecil">Pulihkan dari kode:</p><textarea id="impor" placeholder="Tempel kode TKASD1:..."></textarea><button class="tipis" data-act="impor">Pulihkan</button></div>';
     h += '<div class="kartu"><h2>Mulai dari awal</h2><p class="kecil">Menghapus semua hasil tes dan latihan di perangkat ini.</p><button class="bahaya" data-act="reset">Hapus semua progres</button></div>';
@@ -977,10 +979,11 @@
 
   // ---------- aksi tombol ----------
   var aksi = {
+    gantiJenjang: function () { tanya('Pindah ke latihan SMP? Progres di sini tetap tersimpan.', function () { TKA.keJenjang('smp'); }, 'Pindah'); },
     masuk: function () {
       var k = el('kode').value, h = TKA.cekKode(k);
       if (!h) { el('pesan').textContent = 'Kode belum cocok. Periksa lagi huruf dan angkanya (contoh: AB3K-7QXZ).'; return; }
-      S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.lacakOrtu('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' }, 'beli-' + String(h).slice(0, 16));
+      S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.aksesBersama.simpan(h); TKA.lacakOrtu('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' }, 'beli-' + String(h).slice(0, 16));
       try { sessionStorage.removeItem('tka-pembeli'); } catch (e) {} PRATINJAU = false; APP.ke('beranda');
       konfeti(); bunyi('selesai'); toast('🎉 Program 100 hari terbuka! Selamat belajar, ' + esc(S.profil.nama) + '.');
     },
@@ -1131,6 +1134,8 @@
 
   APP.mulai = function () {
     S = E.muat();
+    // satu kode akses untuk SD dan SMP: kode yang dimasukkan di satu jenjang ikut membuka jenjang lain
+    (function () { var hb = TKA.aksesBersama.ambil(); if (!S.akses && hb) { S.akses = { h: hb, tgl: E.hariIni() }; E.simpan(); } else if (S.akses && !hb) TKA.aksesBersama.simpan(S.akses.h); })();
     // hasil yang dipindahkan dari browser Facebook/Instagram
     var pd = (location.search + location.hash).match(/[?&#]pindah=([^&#]+)/);
     if (pd) {

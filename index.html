@@ -16,8 +16,32 @@
 <link rel="apple-touch-icon" href="img/ikon-192.png">
 <link rel="preload" href="font/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script>/* Pilih jenjang: pengguna baru memilih SD atau SMP; pengguna SD lama langsung masuk SD. */
+(function () { try { var j = localStorage.getItem('tka_jenjang');
+  if (j === 'smp') { location.replace('smp/index.html' + location.search + location.hash); return; }
+  if (!j) { if (localStorage.getItem('tkasd_v1')) localStorage.setItem('tka_jenjang', 'sd'); else document.documentElement.className += ' pilih-jenjang'; }
+} catch (e) {} })();</script>
+<style>
+#pilih-jenjang { display: none; }
+.pilih-jenjang #pilih-jenjang { display: flex; position: fixed; inset: 0; z-index: 99; background: #f6f8fc; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.pilih-jenjang body { overflow: hidden; }
+#pilih-jenjang img { width: 64px; height: 64px; }
+#pilih-jenjang h1 { margin: 12px 0 4px; font-size: 1.5rem; color: #1e293b; }
+#pilih-jenjang p { margin: 0 0 20px; color: #64748b; }
+#pilih-jenjang button { display: block; width: 100%; max-width: 340px; margin: 0 auto 12px; padding: 18px; border-radius: 18px; border: 2px solid #dbe3ee; background: #fff; font: inherit; font-size: 1.15rem; font-weight: 800; color: #1e293b; cursor: pointer; box-shadow: 0 6px 18px rgba(15,23,42,.08); }
+#pilih-jenjang button small { display: block; font-size: .85rem; font-weight: 600; color: #64748b; margin-top: 2px; }
+#pilih-jenjang button:active { transform: scale(.98); }
+</style>
 </head>
 <body>
+<div id="pilih-jenjang" role="dialog" aria-label="Pilih jenjang">
+  <img src="img/logo.svg" alt="">
+  <h1>Pilih jenjang</h1>
+  <p>Anak sekarang kelas berapa?</p>
+  <button type="button" onclick="try{localStorage.setItem('tka_jenjang','sd')}catch(e){}document.documentElement.classList.remove('pilih-jenjang')">🎒 SD<small>Kelas 6, TKA SD</small></button>
+  <button type="button" onclick="try{localStorage.setItem('tka_jenjang','smp')}catch(e){}location.href='smp/index.html'+location.search">🎓 SMP<small>Kelas 9, TKA SMP</small></button>
+  <p style="font-size:.85rem;margin-top:8px">Bisa diganti nanti di Pengaturan.</p>
+</div>
 <main id="isi"><p style="padding:24px">Memuat...</p></main>
 <nav id="nav">
   <button data-go="beranda"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>Beranda</button>
@@ -38,6 +62,7 @@
 <script src="js/pelajaran.js"></script>
 <script src="js/sha256.js"></script>
 <script src="js/kode.js"></script>
+<script src="js/jenjang.js"></script>
 <script src="js/tryout.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/kilat.js"></script>

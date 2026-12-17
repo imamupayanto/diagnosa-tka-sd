@@ -34,7 +34,7 @@
   // (halaman harga, tombol WhatsApp beli, memasukkan kode akses). Layar anak tidak boleh memanggilnya,
   // karena aturan Meta melarang data dari anak di bawah 13 tahun.
   // Pixel dipasang tanpa PageView, tanpa kejadian otomatis, dan tanpa melacak perpindahan layar.
-  TKA.PIXEL = '1517149710293025';
+  TKA.PIXEL = (G.location && /(^|\.)imamupayanto\.web\.id$/.test(G.location.hostname)) ? '1517149710293025' : ''; // pratinjau di alamat lain tanpa pixel
   TKA.lacak = function (nama, data) { try { if (typeof G.fbq === 'function') G.fbq('track', nama, data || {}); } catch (e) {} };
   // Tombol WhatsApp: di HP (terutama browser di dalam Facebook/Instagram) WhatsApp langsung
   // terbuka dan halaman berhenti sebelum tanda ke Meta terkirim. Jadi tanda dikirim dulu,
