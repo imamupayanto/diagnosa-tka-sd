@@ -209,6 +209,15 @@ footer { padding: 24px 0 110px; text-align: center; }
 .total-nilai .kecil { margin: 6px 0 0; }
 @media (max-width: 360px) { .nilai-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 1.75rem; } }
 
+.v2-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 440px; margin: 6px auto 4px; }
+.v2-dua figure { margin: 0; text-align: center; }
+.v2-dua .bingkai { background: #2b211c; border-radius: 24px; padding: 6px; box-shadow: var(--bayang); }
+.v2-dua .bingkai img { display: block; width: 100%; height: auto; border-radius: 19px; }
+.v2-dua figcaption { font-size: .82rem; font-weight: 800; color: var(--pudar); margin-top: 6px; }
+.v2-poin { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.v2-poin li { background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: var(--bayang); font-size: .88rem; line-height: 1.4; }
+.v2-poin li b { display: block; font-size: .95rem; margin-bottom: 2px; }
+.akhir .hitung { margin: 4px 0 14px; }
 /* Warna versi 2: krem hangat + terakota, tombol utama hijau */
 :root { --hijau-tombol: #15803d; }
 .cta { background: var(--hijau-tombol); color: #fff; box-shadow: 0 8px 20px rgba(21,128,61,.35); }
@@ -231,25 +240,37 @@ footer { padding: 24px 0 110px; text-align: center; }
 
 <header class="hero"><div class="wadah">
   <div class="merek"><img src="../img/logo-putih.svg" alt="" width="34" height="34"><span>Dokter TKA</span><span class="lencana">SD</span></div>
-  <span class="label">📱 Aplikasi latihan TKA · khusus kelas 6 SD</span>
   <p class="kait">🎓 Nilai TKA kini dipakai untuk masuk SMP lewat jalur prestasi</p>
   <h1>Latihan TKA 15 menit sehari, langsung di HP anak</h1>
   <p class="sub"><b>Dokter TKA SD</b> memeriksa dulu kelemahan anak, lalu memberi latihan harian tepat di bagian itu. Ayah/Bunda dapat laporan kemajuannya.</p>
-  <div class="v2-ini"><span class="ya">✅ Aplikasi di HP</span><span class="ya">✅ Tanpa install</span><span class="bukan">✖ Bukan buku</span><span class="bukan">✖ Bukan les</span></div>
+  <div class="v2-ini"><span class="ya">✅ Aplikasi di HP</span><span class="ya">✅ Tanpa install</span><span class="bukan">✖ Bukan buku</span><span class="bukan">✖ Bukan les</span><span class="ya">🎒 Kelas 6 SD</span></div>
   <!-- Gambar ilustrasi (dibuat dengan AI), bukan foto anak asli. -->
   <img class="v2-foto" src="img/anak-hp.webp" width="800" height="600" alt="Anak SD berseragam latihan soal di HP, ditemani ibunya">
-  <a class="cta" href="#harga" id="cta-atas">🩺 Cek nilai anak, gratis</a>
-  <div class="hitung" aria-label="Hitung mundur TKA"><div><b id="h-hari">–</b><span>hari lagi TKA</span></div><div><b id="h-minggu">–</b><span>minggu latihan tersisa</span></div></div>
-  <div class="v2-hp">
-    <div class="bingkai"><img src="img/beranda.webp" width="400" height="668" alt="Layar beranda aplikasi Dokter TKA SD: misi hari ini dan latihan bebas"></div>
-    <div class="stiker s1">🩺 Misi harian<small>15 menit</small></div>
-    <div class="stiker s2">⭐ Naik level<small>tiap jawaban benar</small></div>
-    <div class="stiker s3">📶 Bisa offline<small>hemat kuota</small></div>
-  </div>
-  <p class="kecil">Tampilan asli aplikasi di HP</p>
 </div></header>
 
 <main class="wadah">
+
+<section>
+  <h2>Begini anak belajar di aplikasinya</h2>
+  <div class="v2-dua">
+    <figure><div class="bingkai"><img src="img/beranda.webp" width="400" height="668" alt="Layar beranda aplikasi: misi hari ini dan latihan bebas" loading="lazy"></div><figcaption>Misi harian 15 menit</figcaption></figure>
+    <figure><div class="bingkai"><img src="img/soal.webp" width="400" height="626" alt="Layar soal di aplikasi: jawaban benar langsung dapat pembahasan" loading="lazy"></div><figcaption>Soal dan pembahasan</figcaption></figure>
+  </div>
+  <ul class="v2-poin">
+    <li><b>📝 Soal mirip TKA</b>Pilih jawaban, tekan Periksa.</li>
+    <li><b>💡 Pembahasan langsung</b>Anak tahu kenapa benar atau salah.</li>
+    <li><b>⭐ Bintang dan level</b>Bikin anak semangat setiap hari.</li>
+    <li><b>📊 Laporan ke orang tua</b>Ayah/Bunda lihat kemajuannya.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Cara kerjanya seperti dokter</h2>
+  <div class="langkah"><div class="no">1</div><div><b>Periksa, gratis</b>12 soal, ±15 menit.</div></div>
+  <div class="langkah"><div class="no">2</div><div><b>Diagnosa</b>Anda tahu nilai anak dan materi yang kurang.</div></div>
+  <div class="langkah"><div class="no">3</div><div><b>Latihan harian</b>15 menit sehari, fokus ke materi yang kurang.</div></div>
+  <a class="cta" href="#harga">🩺 Cek nilai anak, gratis</a>
+</section>
 
 <section>
   <h2>Begini hasil yang Anda terima</h2>
@@ -275,64 +296,17 @@ footer { padding: 24px 0 110px; text-align: center; }
 </section>
 
 <section>
-  <h2>Rata-rata nasional masih rendah</h2>
-  <div class="angka-besar"><div><b>43,41</b>Matematika</div><div><b>60,14</b>Bahasa Indonesia</div></div>
-  <p class="kecil tengah">Rata-rata nilai TKA SD nasional tahun 2026</p>
-  <p>Banyak orang tua baru tahu kelemahan anak <b>setelah nilai keluar</b>. Saat itu sudah terlambat.</p>
-</section>
-
-<section>
-  <h2>Begini anak belajar di aplikasinya</h2>
-  <div class="v2-isi">
-    <div class="bingkai"><img src="img/soal.webp" width="400" height="626" alt="Layar soal di aplikasi: jawaban benar langsung dapat pembahasan" loading="lazy"></div>
-    <ul>
-      <li><b>📝 Soal mirip TKA</b>Pilih jawaban, tekan Periksa.</li>
-      <li><b>💡 Pembahasan langsung</b>Anak tahu kenapa benar atau salah.</li>
-      <li><b>⭐ Bintang dan level</b>Bikin anak semangat setiap hari.</li>
-      <li><b>📊 Laporan ke orang tua</b>Ayah/Bunda lihat kemajuannya.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Cara kerjanya seperti dokter</h2>
-  <div class="langkah"><div class="no">1</div><div><b>Periksa, gratis</b>12 soal, ±15 menit.</div></div>
-  <div class="langkah"><div class="no">2</div><div><b>Diagnosa</b>Anda tahu nilai anak dan materi yang kurang.</div></div>
-  <div class="langkah"><div class="no">3</div><div><b>Latihan harian</b>15 menit sehari, fokus ke materi yang kurang.</div></div>
-</section>
-
-<section>
   <h2>Yang anak Anda dapatkan</h2>
   <div class="unggulan"><div class="u-ikon">🧠</div><h3>Teknologi diagnosa cerdas, bukan sekadar skor</h3>
     <p>Sistem mengenali <b>36 pola kesalahan</b> anak, lalu menyusun latihan khusus untuk kelemahan itu.</p></div>
   <div class="nilai-grid">
-    <div><span>🩺</span><b>Diagnosa lengkap</b><small>Peta kekuatan dan kelemahan tiap materi</small></div>
-    <div><span>🎯</span><b>Bimbingan soal personal 15 menit sehari</b><small>Soal disusun khusus dari kelemahan anak, selama 100 hari</small></div>
-    <div><span>📚</span><b>Ribuan soal model TKA</b><small>Siap cetak dan selalu diperbarui, sesuai kisi-kisi resmi</small></div>
+    <div><span>🎯</span><b>Latihan personal 15 menit sehari</b><small>Disusun dari kelemahan anak, selama 100 hari</small></div>
     <div><span>🔁</span><b>Soal salah diulang</b><small>Sampai anak benar-benar bisa</small></div>
     <div><span>📋</span><b>Tes kemajuan tiap 2 minggu</b><small>Plus laporan untuk orang tua</small></div>
     <div><span>⏱️</span><b>Simulasi TKA lengkap</b><small>Persis seperti hari H</small></div>
-    <div><span>🖨️</span><b>Try out siap cetak</b><small>Paket baru kapan saja, bisa jadi PDF</small></div>
-    <div><span>📶</span><b>Bisa tanpa internet</b><small>Cukup dibuka sekali saat ada sinyal</small></div>
-    <div class="lebar"><span>🏆</span><b>Kompetisi tryout mingguan + peringkat</b><small>Tiap Sabtu–Minggu, 20 soal Matematika + 20 Bahasa Indonesia. Peringkat diumumkan Senin pagi.</small></div>
+    <div><span>🖨️</span><b>Try out siap cetak</b><small>Ribuan soal model TKA, paket baru kapan saja</small></div>
+    <div><span>🏆</span><b>Tryout mingguan + peringkat</b><small>Tiap Sabtu dan Minggu</small></div>
   </div>
-</section>
-
-<section class="bonus-cetak">
-  <h2>Bonus: try out siap cetak</h2>
-  <p>Anak lebih fokus mengerjakan di kertas? Cetak paket try out sendiri di rumah, kapan saja.</p>
-  <div class="tumpuk" aria-hidden="true">
-    <div class="sampul s3"><i>TRY OUT</i><small>TKA SD 2027</small><b>Paket 03</b></div>
-    <div class="sampul s2"><i>TRY OUT</i><small>TKA SD 2027</small><b>Paket 02</b></div>
-    <div class="sampul s1"><i>TRY OUT</i><small>TKA SD 2027</small><b>Paket 01</b><span class="sp-mapel">🔢 Matematika · 📖 B. Indonesia</span><span class="sp-isi">30 + ±25 soal · 2 × 75 menit</span><span class="sp-kaki">Dokter TKA SD</span></div>
-  </div>
-  <ul class="cek-bonus">
-    <li><b>Tiap nomor paket berisi soal baru.</b> 100 paket pertama memuat lebih dari 2.000 soal Matematika berbeda.</li>
-    <li><b>Lengkap:</b> sampul, petunjuk, lembar jawaban, kunci, dan pembahasan.</li>
-    <li><b>Simpan jadi PDF</b> lalu cetak di rumah atau di tempat fotokopi.</li>
-  </ul>
-  <div class="sorot-kotak"><b>Buku soal habis setelah dikerjakan. Paket di sini bisa dicetak lagi dengan soal yang berbeda.</b></div>
-  <a class="cta-garis" href="../cetak.html#contoh">📄 Lihat paket contoh</a>
 </section>
 
 <section>
@@ -409,12 +383,8 @@ footer { padding: 24px 0 110px; text-align: center; }
   <details><summary>Ada versi SMP?</summary><p>Untuk sekarang hanya untuk siswa kelas 6 SD yang akan ikut TKA SD.</p></details>
   <details><summary>Apakah pemeriksaannya benar-benar gratis?</summary><p>Ya. Cek kilat 12 soal dan hasilnya gratis. Anda baru membayar jika ingin membuka program latihan harian.</p></details>
   <details><summary>Banyak soal gratis di internet. Apa bedanya?</summary><p>Soal gratis hanya memberi soal. Dokter TKA SD memeriksa dulu materi yang lemah, lalu melatih anak tepat di situ 15 menit sehari, mengulang soal yang salah sampai paham, dan memberi laporan kemajuan ke Ayah/Bunda.</p></details>
-  <details><summary>Kenapa harganya jauh lebih murah dari les?</summary><p>Tidak ada biaya gedung atau guru per jam. Aplikasi berjalan langsung di HP Anda.</p></details>
   <details><summary>Anak saya sudah les. Masih perlu?</summary><p>Justru cocok. Hasilnya bisa ditunjukkan ke guru les, dan latihan 15 menit mengisi hari tanpa les.</p></details>
-  <details><summary>Perlu daftar atau pasang aplikasi?</summary><p>Tidak. Cukup buka lewat browser di HP, tablet, atau laptop.</p></details>
   <details><summary>Apakah butuh internet atau kuota?</summary><p>Hanya saat pertama dibuka. Setelah itu latihan harian tetap jalan tanpa internet, jadi hemat kuota. Tryout mingguan butuh internet sebentar untuk mengirim nilai dan melihat peringkat.</p></details>
-  <details><summary>Bagaimana cara mencetak try out?</summary><p>Di aplikasi, buka "Try out siap cetak", pilih nomor paket, lalu tekan Cetak. Pilih "Simpan sebagai PDF" kalau ingin dicetak di tempat fotokopi.</p></details>
-  <details><summary>Data anak disimpan di mana?</summary><p>Hasil latihan dan laporan disimpan di perangkat yang dipakai. Hanya tryout mingguan yang mengirim nama panggilan, kota, dan nilai tryout ke server untuk papan peringkat. Data lainnya tetap di perangkat.</p></details>
   <details><summary>Bagaimana cara membayar?</summary><p>Setelah melihat hasil pemeriksaan, tekan tombol WhatsApp. Anda transfer, lalu menerima kode akses untuk membuka program.</p></details>
   <details><summary>Apakah nilainya dijamin naik?</summary><p>Nilai TKA tidak bisa dijamin siapa pun. Tapi jika anak rutin berlatih 30 hari dan nilainya tidak naik, uang kembali.</p></details>
   <details><summary>Apakah ini produk resmi pemerintah?</summary><p>Bukan. Ini aplikasi latihan mandiri yang disusun mengikuti kisi-kisi resmi TKA SD dari Pusmendik, bukan produk resmi Kemendikdasmen.</p></details>
@@ -422,6 +392,7 @@ footer { padding: 24px 0 110px; text-align: center; }
 
 <section class="akhir">
   <h2>Makin cepat tahu, makin banyak waktu memperbaiki</h2>
+  <div class="hitung" aria-label="Hitung mundur TKA"><div><b id="h-hari">–</b><span>hari lagi TKA</span></div><div><b id="h-minggu">–</b><span>minggu latihan tersisa</span></div></div>
   <div class="libur"><b>Kenapa harus sebelum libur?</b><p style="margin:6px 0 0">Program 100 hari perlu mulai paling lambat <b>26 Desember</b> supaya selesai sebelum TKA 5 April. Tanggal itu jatuh di masa libur, saat anak longgar dan bisa mengejar materi yang lemah tanpa PR sekolah.</p></div>
   <p>Dalam 15 menit Anda tahu apa yang perlu diperbaiki.</p>
   <a class="cta" href="#harga">🩺 Cek nilai anak saya, gratis</a>
