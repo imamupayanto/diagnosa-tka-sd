@@ -576,3 +576,11 @@ ol.alur li b { display: block; color: var(--teks); font-size: .9rem; }
 .menu-ikon > button, .menu-ikon > a { margin: 0; }
 .langkah-ortu { padding-left: 1.2em; margin: 10px 0 16px; }
 .langkah-ortu li { margin: 0 0 10px; line-height: 1.45; }
+/* try out akhir pekan */
+.to-baris { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--garis); }
+.to-baris > div:first-child { flex: 1; }
+.to-nilai { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.to-nilai > b { font-size: 24px; line-height: 1; }
+.to-nilai b.zona-hijau { color: var(--hijau); } .to-nilai b.zona-kuning { color: #b7791f; } .to-nilai b.zona-merah { color: #c53030; }
+.naik { color: var(--hijau); font-weight: 700; font-size: 13px; }
+.turun { color: #c53030; font-weight: 700; font-size: 13px; }

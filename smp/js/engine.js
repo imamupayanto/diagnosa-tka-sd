@@ -253,8 +253,8 @@
     BI.forEach(function (m) { for (var i = 0; i < 3; i++) { var it = soalUntuk(r, m, 2, sudah); if (it) items.push(it); } });
     return { jenis: 'kontrol', nama: 'Tes Kemajuan 2 Mingguan', items: rapikan(items), waktu: { mat: 25 * 60, bi: 25 * 60 } };
   };
-  E.buatSimulasi = function (ke) {
-    var r = U.rng(seedDari('sim' + ke + E.S.seed)), items = [];
+  // 30 soal Matematika seperti ujian resmi (12 di antaranya PG kompleks), dipakai simulasi dan try out akhir pekan
+  function matResmi(r, items) {
     var dist = TKA.KONFIG.sim;
     // 12 dari 30 soal berformat PG kompleks (benar-salah dan pilih-banyak), seperti contoh soal resmi
     var KOMPLEKS = TKA.KONFIG.simKompleks;
@@ -265,6 +265,11 @@
         items.push(it);
       }
     });
+    return items;
+  }
+  E.buatSimulasi = function (ke) {
+    var r = U.rng(seedDari('sim' + ke + E.S.seed)), items = [];
+    matResmi(r, items);
     // teks khusus simulasi (tidak pernah muncul di latihan harian), 5 teks per simulasi
     var simT = TKA.BACAAN.filter(function (b) { return b.sim; }).map(function (b) { return b.id; });
     var teks = ke % 2 === 1 ? simT.slice(0, 5) : simT.slice(5, 10);
@@ -273,35 +278,46 @@
     return { jenis: 'sim', nama: 'Simulasi TKA ' + ke, items: U.shuffle(r, mat).concat(rapikan(items).filter(function (i) { return i.mapel === 'bi'; })), waktu: { mat: 75 * 60, bi: 75 * 60 } };
   };
 
-  // ---------- tryout mingguan ----------
+  // ---------- try out akhir pekan ----------
   // Jadwal dihitung dengan jam WIB, apa pun zona waktu HP-nya. Buka Sabtu 00.00 sampai Minggu 23.59 WIB.
-  // Mode uji (TANPA_KODE): pekan 'uji' selalu terbuka dan boleh diulang, papan peringkatnya terpisah.
+  // Formatnya seperti TKA resmi: Matematika 30 soal 75 menit, Bahasa Indonesia 30 soal 75 menit.
+  // Tiap mapel dikerjakan sekali per pekan, boleh di hari yang sama atau berbeda.
+  // Mode uji (TANPA_KODE atau TKA.UJI_TRYOUT di pratinjau): pekan 'uji' selalu terbuka dan boleh diulang.
   E.wib = function (t) {
     var d = new Date((t != null ? t : (E._now ? E._now().getTime() : Date.now())) + 7 * 36e5);
     return { tgl: d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()), hari: d.getUTCDay() };
   };
   E.tryoutMinggu = function (t) {
-    if (TKA.TANPA_KODE) return { buka: true, kunci: 'uji', tampil: 'uji', uji: true, berikut: null };
+    if (TKA.TANPA_KODE || TKA.UJI_TRYOUT) return { buka: true, kunci: 'uji', tampil: 'uji', uji: true, berikut: null };
     var w = E.wib(t), buka = w.hari === 6 || w.hari === 0;
     var sabtu = w.hari === 6 ? w.tgl : w.hari === 0 ? E.tambah(w.tgl, -1) : E.tambah(w.tgl, 6 - w.hari);
     return buka ? { buka: true, kunci: sabtu, tampil: sabtu, berikut: E.tambah(sabtu, 7) } : { buka: false, kunci: null, tampil: E.tambah(sabtu, -7), berikut: sabtu };
   };
-  // Soal sama untuk semua siswa dalam satu pekan: 20 Matematika (6 PG kompleks) dan 20 Bahasa Indonesia dari 4 teks.
-  E.buatTryout = function (kunci) {
-    var r = U.rng(seedDari('tryout' + kunci)), mat = [], bi = [];
-    var dist = TKA.KONFIG.tryout;
-    var KOMPLEKS = TKA.KONFIG.tryoutKompleks;
-    dist.forEach(function (x) {
-      for (var i = 0; i < x[1]; i++) {
-        var g = i === 0 ? KOMPLEKS[x[0]] : null, lv = i % 2 ? 3 : 2, it = TKA.soalMat(r, x[0], lv, g);
-        for (var c = 0; !g && it.tipe !== 'pg' && c < 20; c++) it = TKA.soalMat(r, x[0], lv);
-        mat.push(it);
-      }
-    });
-    var semua = TKA.semuaSoalBI();
-    var teks = U.shuffle(r, TKA.BACAAN.filter(function (b) { return !b.sim && b.soal.length >= 5; }).map(function (b) { return b.id; })).slice(0, 4);
-    teks.forEach(function (id) { semua.filter(function (it) { return it.bacaan === id; }).slice(0, 5).forEach(function (it) { bi.push(it); }); });
-    return { jenis: 'tryout', kunci: kunci, nama: 'Tryout Mingguan', items: U.shuffle(r, mat).concat(bi), waktu: { mat: 30 * 60, bi: 30 * 60 } };
+  // Nilai 0-100 satu mapel pada catatan try out. Catatan lama (sebelum format resmi) berisi angka benar dari 20 soal.
+  E.nilaiTryout = function (r, m) {
+    if (!r || r[m] == null) return null;
+    if (typeof r[m] === 'number') return Math.round(100 * r[m] / 20);
+    return Math.round(100 * r[m].benar / r[m].soal);
+  };
+  // Teks bacaan yang sudah pernah dibaca anak ini, beserta tanggal terakhirnya.
+  E.teksTerbaca = function () {
+    var idk = {}, m = {};
+    TKA.semuaSoalBI().forEach(function (it) { if (it.bacaan) idk[it.id] = it.bacaan; });
+    E.S.riwayat.forEach(function (h) { if (h.g && idk[h.g]) m[idk[h.g]] = h.d; });
+    return m;
+  };
+  E.buatTryout = function (kunci, mapel) {
+    var r = U.rng(seedDari('tryout' + kunci + mapel + E.S.seed)), items = [];
+    if (mapel === 'mat') {
+      matResmi(r, items);
+      return { jenis: 'tryout', mapel: 'mat', kunci: kunci, nama: 'Try Out Matematika', items: U.shuffle(r, items), waktu: { mat: 75 * 60 } };
+    }
+    // 6 teks x 5 soal. Teks yang belum pernah dibaca didahulukan; kalau semua sudah, yang paling lama tidak dibaca.
+    var baca = E.teksTerbaca(), semua = TKA.semuaSoalBI();
+    var teks = U.shuffle(r, TKA.BACAAN.filter(function (b) { return !b.sim && b.soal.length >= 5; }).map(function (b) { return b.id; }));
+    teks.sort(function (a, b) { var x = baca[a] || '', y = baca[b] || ''; return x < y ? -1 : x > y ? 1 : 0; });
+    teks.slice(0, 6).forEach(function (id) { semua.filter(function (it) { return it.bacaan === id; }).slice(0, 5).forEach(function (it) { items.push(it); }); });
+    return { jenis: 'tryout', mapel: 'bi', kunci: kunci, nama: 'Try Out Bahasa Indonesia', items: items, waktu: { bi: 75 * 60 } };
   };
   E.perangkat = function () {
     if (!E.S.perangkat) {
