@@ -661,11 +661,12 @@
     if (!t.kodeHasil) { t.kodeHasil = TKA.hasilTes.kodeBaru(); E.simpan(); }
     if (!t.hasilTersimpan) TKA.hasilTes.simpan(dataHasil(t)).then(function (ok) { if (ok) { t.hasilTersimpan = 1; E.simpan(); } });
   }
+  function kuatTes(t) { return TKA.URUT_MATERI.filter(function (m) { var pm = t.perMateri[m]; return pm && pm.n && pm.b / pm.n >= 0.75; }).map(function (m) { return TKA.MATERI[m].nama; }); }
   function pesanAdmin(t) {
-    var P = S.profil || {}, d = dataHasil(t), x = 'Halo Admin Dokter TKA, saya orang tua ' + (P.nama || 'siswa') + ' (kelas 9 SMP). Anak saya sudah ikut cek gratis. Hasilnya:';
-    ['mat', 'bi'].forEach(function (m) { var s = t.skor[m], pr = t.pred && t.pred[m]; if (s && s.n) x += '\n- ' + TKA.MAPEL[m].nama + ': ' + (pr ? pr.nilai : s.b + ' dari ' + s.n + ' benar'); });
-    if (d.lemah.length) x += '\n- Materi yang perlu dilatih: ' + d.lemah.join('; ');
-    return x + '\nKode hasil: ' + t.kodeHasil + '\n\nRef: DTK-SMP-C';
+    var kuat = kuatTes(t), lemah = lemahTes(t), x = "Halo Kak Zahra, ini hasil tes awal anak saya (SMP).";
+    if (kuat.length) x += "\nSudah bagus: " + kuat.join("; ");
+    if (lemah.length) x += "\nPerlu dilatih: " + lemah.join("; ");
+    return x + "\nKode hasil: " + t.kodeHasil + "\n\nRef: DTK-SMP-C";
   }
   function kartuKirimAdmin(t) {
     if (!t.kodeHasil || !TKA.JUAL) return '';
