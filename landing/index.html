@@ -365,7 +365,7 @@ footer { padding: 24px 0 110px; text-align: center; }
       <p class="kecil" style="margin:6px 0 0">Setelah kuota habis atau <span class="j-label">Sabtu, 19 Desember 2026 pukul 23.59 WIB</span> lewat, harga kembali <b class="j-normal">Rp197.000</b>.</p>
     </div>
     <p class="bukan-soal">Bukan sekadar kumpulan soal: anak dilatih tepat di materi lemahnya, dan Ayah/Bunda dapat laporannya.</p>
-    <a class="cta isi j-wa" href="#" target="_blank" rel="noopener">💬 Ambil Promo Sekarang</a>
+    <a class="cta isi j-wa" data-pesan="promo" href="#" target="_blank" rel="noopener">💬 Ambil Promo Sekarang</a>
     <p class="kecil">Di WhatsApp, Ayah/Bunda bisa langsung ambil promo atau minta anak tes awal gratis dulu.</p>
   </div>
   <div class="kartu garansi"><h2>🛡️ Garansi uang kembali penuh</h2><p>Anak rutin berlatih minimal 30 hari, tapi nilai perkiraannya di tes kemajuan tidak naik?</p><div class="g-sorot">Uang Anda kembali penuh.</div><p>Cukup kirim laporan dari dashboard orang tua.</p><div class="g-ttd">Imam Upayanto<small>Penanggung jawab Dokter TKA</small></div></div>
@@ -447,18 +447,20 @@ footer { padding: 24px 0 110px; text-align: center; }
   if (promo()) setInterval(promo, 1000);
   // Satu pesan netral untuk semua tombol WA; admin menawarkan promo atau tes gratis di WA.
   function pesanLangsung() { return 'Halo Kak Zahra, saya tertarik dengan promo Dokter TKA.\n\nRef: DTK-P'; }
+  // Tombol WA selain kotak harga: pesan bertanya, supaya orang tua tidak merasa langsung membeli.
+  function pesanTanya() { return 'Halo Kak Zahra, saya mau tanya-tanya dulu soal persiapan TKA anak saya.\n\nRef: DTK-P'; }
+  function pesanTombol(a) { return a.getAttribute('data-pesan') === 'promo' ? pesanLangsung() : pesanTanya(); }
   if (window.TKA && TKA.JUAL) semua('.j-wa', function (a) {
-    a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung());
-    a.addEventListener('click', function (e) { a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanLangsung()); TKA.bukaWA(e, a, function () { TKA.lacak('Contact', { jalur: 'promo' }); TKA.lacak('InitiateCheckout', { value: TKA.JUAL.HARGA, currency: 'IDR' }); }); });
+    a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanTombol(a));
+    a.addEventListener('click', function (e) { a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanTombol(a)); TKA.bukaWA(e, a, function () { TKA.lacak('Contact', { jalur: 'promo' }); TKA.lacak('InitiateCheckout', { value: TKA.JUAL.HARGA, currency: 'IDR' }); }); });
   });
   // Tanggal akhir promo di pita atas, diambil dari setelan supaya selalu sama.
   if (window.TKA && TKA.promo) { var pb = TKA.promo().batas, bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
     var tgl = new Date(pb + 7 * 36e5); semua('.j-sampai-teks', function (x) { x.textContent = tgl.getUTCDate() + ' ' + bln[tgl.getUTCMonth()]; }); }
-  // Tombol WA melayang "Ambil Promo Sekarang", pesan sama dengan tombol lain.
+  // Tombol WA melayang "Ambil Promo Sekarang", pesannya bertanya (pesanTanya).
   // Tulisannya hilang (tinggal ikon) setelah halaman digulir, dan tombol disembunyikan
   // saat tombol beli lewat WhatsApp sedang terlihat, supaya tidak ada dua tombol WA.
   var wa = document.getElementById('wa-tanya');
-  function pesanTanya() { return pesanLangsung(); }
   if (wa && window.TKA && TKA.JUAL) {
     wa.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanTanya());
     wa.addEventListener('click', function (e) { TKA.bukaWA(e, wa, function () { TKA.lacak('Contact', { jalur: 'promo' }); TKA.lacak('InitiateCheckout', { value: TKA.JUAL.HARGA, currency: 'IDR' }); }); });
