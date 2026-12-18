@@ -68,7 +68,8 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
       <label class="f" for="w-nomor">Nomor WA</label><input id="w-nomor" type="text" inputmode="numeric" placeholder="6285...">
       <label class="f" for="w-pesan">Pesan otomatis saat tombol ditekan</label><textarea id="w-pesan"></textarea>
       <div class="kecil">Kode "Ref: DTK-P" selalu ditambahkan otomatis di akhir pesan.</div>
-      <label class="f" for="w-label">Tulisan tombol WA</label><input id="w-label" type="text">
+      <label class="f" for="w-label">Tulisan tombol WA (atas dan penutup)</label><input id="w-label" type="text">
+      <label class="f" for="w-label-harga">Tulisan tombol WA di kotak harga</label><input id="w-label-harga" type="text">
       <label class="f" for="w-melayang">Tulisan tombol WA melayang</label><input id="w-melayang" type="text">
     </div>
 
@@ -258,7 +259,7 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
     });
   }
   var MEDAN = [['p-harga', 'promo', 'harga', 'n'], ['p-normal', 'promo', 'normal', 'n'], ['p-kuota', 'promo', 'kuota', 'n'], ['p-terjual', 'promo', 'terjual', 'n'],
-    ['p-pita', 'promo', 'pita'], ['w-nomor', 'wa', 'nomor'], ['w-pesan', 'wa', 'pesan'], ['w-label', 'wa', 'label'], ['w-melayang', 'wa', 'label_melayang'],
+    ['p-pita', 'promo', 'pita'], ['w-nomor', 'wa', 'nomor'], ['w-pesan', 'wa', 'pesan'], ['w-label', 'wa', 'label'], ['w-label-harga', 'wa', 'label_harga'], ['w-melayang', 'wa', 'label_melayang'],
     ['k-kait', 'teks', 'kait'], ['k-judul', 'teks', 'judul'], ['k-sub', 'teks', 'sub'],
     ['t-promo', 'tampil', 'promo', 'c'], ['t-garansi', 'tampil', 'garansi', 'c'], ['t-testimoni', 'tampil', 'testimoni', 'c'], ['t-faq', 'tampil', 'faq', 'c']];
   function isiForm(x) {

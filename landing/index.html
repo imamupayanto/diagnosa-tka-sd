@@ -477,8 +477,12 @@ html.tunggu [data-isi] { visibility: hidden; }
     if (ada(tk.kait)) isiTeks(document.querySelector('.kait'), tk.kait);
     if (ada(tk.judul)) isiTeks(document.querySelector('.hero h1'), tk.judul);
     if (ada(tk.sub)) isiTeks(document.querySelector('.hero .sub'), tk.sub);
-    if (ada(wa.label)) semua('.j-wa', function (a) { a.textContent = wa.label; });
-    if (ada(wa.label_melayang)) { var sp = document.querySelector('#wa-tanya span'); if (sp) sp.textContent = wa.label_melayang; }
+    // Tombol di kotak harga boleh punya tulisan sendiri (label_harga); tombol WA lain memakai label.
+    semua('.j-wa', function (a) {
+      var t = (a.closest && a.closest('#harga') && ada(wa.label_harga)) ? wa.label_harga : wa.label;
+      if (ada(t)) a.textContent = t;
+    });
+    if (ada(wa.label_melayang)) { var wt = document.getElementById('wa-tanya'), sp = wt && wt.querySelector('span'); if (sp) { sp.textContent = wa.label_melayang; wt.setAttribute('aria-label', wa.label_melayang + ' lewat WhatsApp'); } }
     gambar(document.querySelector('.v2-foto'), gb.hero);
     gambar(document.getElementById('g-beranda'), gb.beranda);
     if (tp.garansi === false) semua('.kartu.garansi', function (x) { x.style.display = 'none'; });

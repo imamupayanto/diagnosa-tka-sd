@@ -14,6 +14,7 @@ window.ISI_BAWAAN_LANDING = {
   "nomor": "6285925777271",
   "pesan": "Halo Kak Zahra, saya mau ambil promo dan konsultasi terkait aplikasi Dokter TKA-nya.",
   "label": "💬 Ambil Promo Sekarang",
+  "label_harga": "💬 Ambil Promo Sekarang",
   "label_melayang": "Ambil Promo Sekarang"
  },
  "teks": {
