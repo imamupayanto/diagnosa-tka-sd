@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Dokter TKA · Isi landing</title>
+<style>
+:root { --biru: #2563eb; --teks: #0f172a; --abu: #64748b; --garis: #e2e8f0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--teks); background: #f8fafc; }
+.wadah { max-width: 720px; margin: 0 auto; padding: 20px 16px 110px; }
+h1 { font-size: 1.3rem; margin: 0 0 4px; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; }
+.kecil { font-size: .85rem; color: var(--abu); }
+.kartu { background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 16px; margin-top: 14px; }
+label.f { display: block; font-weight: 700; font-size: .92rem; margin: 12px 0 4px; }
+label.f:first-of-type { margin-top: 0; }
+input[type=password], input[type=text], input[type=number], input[type=datetime-local], textarea, select { width: 100%; font: inherit; font-size: 1rem; padding: 10px 12px; border: 1px solid var(--garis); border-radius: 10px; background: #fff; }
+textarea { min-height: 70px; resize: vertical; }
+.dua { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.cek { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-weight: 600; }
+.cek input { width: 20px; height: 20px; }
+button { font: inherit; font-size: .95rem; font-weight: 700; padding: 10px 14px; border: 0; border-radius: 10px; background: var(--biru); color: #fff; cursor: pointer; }
+button.tipis { background: #fff; color: var(--biru); border: 1px solid var(--garis); }
+button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
+.baris { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.merah { color: #dc2626; font-weight: 600; }
+.hijau { color: #16a34a; font-weight: 600; }
+.item { border: 1px dashed var(--garis); border-radius: 12px; padding: 12px; margin-top: 10px; }
+.item .judul-item { font-weight: 800; font-size: .85rem; color: var(--abu); }
+.gbr { display: block; max-width: 100%; max-height: 220px; border-radius: 10px; margin-top: 8px; border: 1px solid var(--garis); }
+.bawah { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--garis); padding: 10px 16px; }
+.bawah .isi-bawah { max-width: 720px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
+.bawah button { flex: none; }
+.bawah #status { flex: 1; font-size: .88rem; }
+</style>
+</head>
+<body>
+<div class="wadah">
+  <h1>Isi landing</h1>
+  <div class="kecil">Ubah teks, harga promo, WhatsApp, FAQ, testimoni dan gambar landing. Tata letak dan warna tetap dari kode. Tekan <b>Simpan</b> di bawah, lalu buka landing untuk melihat hasilnya.</div>
+
+  <div class="kartu" id="masuk">
+    <label for="pin"><b>PIN admin</b></label>
+    <input id="pin" type="password" autocomplete="current-password">
+    <div class="baris"><button id="tombol-masuk">Masuk</button></div>
+    <div id="pesan" class="merah" role="alert"></div>
+  </div>
+
+  <div id="form" hidden>
+    <div class="kartu">
+      <h2>Promo dan harga</h2>
+      <div class="cek"><input type="checkbox" id="t-promo"><label for="t-promo">Tampilkan promo (pita atas, harga coret, kuota, hitung mundur)</label></div>
+      <div class="dua">
+        <div><label class="f" for="p-harga">Harga promo (Rp)</label><input id="p-harga" type="number" min="0" step="1000"></div>
+        <div><label class="f" for="p-normal">Harga normal (Rp)</label><input id="p-normal" type="number" min="0" step="1000"></div>
+        <div><label class="f" for="p-kuota">Kuota promo</label><input id="p-kuota" type="number" min="0"></div>
+        <div><label class="f" for="p-terjual">Sudah terjual</label><input id="p-terjual" type="number" min="0"></div>
+      </div>
+      <label class="f" for="p-sampai">Promo berakhir (WIB)</label><input id="p-sampai" type="datetime-local">
+      <label class="f" for="p-pita">Tulisan pita atas</label><input id="p-pita" type="text">
+      <div class="kecil">{harga} diganti harga promo, {sampai} diganti tanggal berakhir. Setelah kuota habis atau tanggal lewat, harga otomatis kembali normal.</div>
+    </div>
+
+    <div class="kartu">
+      <h2>WhatsApp</h2>
+      <label class="f" for="w-nomor">Nomor WA</label><input id="w-nomor" type="text" inputmode="numeric" placeholder="6285...">
+      <label class="f" for="w-pesan">Pesan otomatis saat tombol ditekan</label><textarea id="w-pesan"></textarea>
+      <div class="kecil">Kode "Ref: DTK-P" selalu ditambahkan otomatis di akhir pesan.</div>
+      <label class="f" for="w-label">Tulisan tombol WA</label><input id="w-label" type="text">
+      <label class="f" for="w-melayang">Tulisan tombol WA melayang</label><input id="w-melayang" type="text">
+    </div>
+
+    <div class="kartu">
+      <h2>Teks utama</h2>
+      <label class="f" for="k-kait">Banner kecil di atas judul</label><input id="k-kait" type="text">
+      <label class="f" for="k-judul">Judul besar</label><textarea id="k-judul"></textarea>
+      <label class="f" for="k-sub">Kalimat di bawah judul</label><textarea id="k-sub"></textarea>
+      <div class="kecil">Tulis **kata** untuk huruf tebal.</div>
+    </div>
+
+    <div class="kartu">
+      <h2>Gambar</h2>
+      <div id="slot-gambar"></div>
+      <div class="kecil">Gambar otomatis diperkecil sebelum diunggah. Pakai gambar ilustrasi, jangan foto anak asli.</div>
+    </div>
+
+    <div class="kartu">
+      <h2>Bagian yang tampil</h2>
+      <div class="cek"><input type="checkbox" id="t-garansi"><label for="t-garansi">Garansi uang kembali</label></div>
+      <div class="cek"><input type="checkbox" id="t-testimoni"><label for="t-testimoni">Testimoni</label></div>
+      <div class="cek"><input type="checkbox" id="t-faq"><label for="t-faq">Pertanyaan yang sering muncul (FAQ)</label></div>
+    </div>
+
+    <div class="kartu">
+      <h2>Testimoni</h2>
+      <div class="kecil">Pakai nama panggilan atau inisial, misal "Bunda R., Banjarnegara", dan hanya dengan izin orang tua. Foto boleh tangkapan layar chat (samarkan nomor dan foto profil), jangan foto anak.</div>
+      <div id="daftar-testi"></div>
+      <div class="baris"><button class="tipis" id="tambah-testi">+ Tambah testimoni</button></div>
+    </div>
+
+    <div class="kartu">
+      <h2>FAQ</h2>
+      <div id="daftar-faq"></div>
+      <div class="baris"><button class="tipis" id="tambah-faq">+ Tambah pertanyaan</button></div>
+    </div>
+
+    <div class="kartu">
+      <h2>Riwayat simpan</h2>
+      <div class="kecil">Kembalikan isi lama ke formulir, lalu tekan Simpan bila ingin memakainya lagi.</div>
+      <div class="baris"><select id="riwayat"></select><button class="tipis" id="pakai-riwayat">Muat ke formulir</button></div>
+      <div class="baris"><button class="tipis" id="pakai-bawaan">Muat isi bawaan</button><a class="kecil" href="../landing/" target="_blank" rel="noopener">Buka landing ↗</a><button class="tipis" id="keluar">Keluar</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="bawah" id="bawah" hidden><div class="isi-bawah"><div id="status" class="kecil"></div><button id="simpan">Simpan</button></div></div>
+
+<script src="../js/setelan.js"></script>
+<script src="../landing/isi-bawaan.js"></script>
+<script>
+(function () {
+  var pin = '', token = null, tokenSampai = 0, berubah = false;
+  var GAMBAR = 'https://kucsnpxaihwpgntnkset.supabase.co/storage/v1/object/public/landing/';
+  var SLOT = [
+    { k: 'hero', nama: 'Gambar utama (atas)', lebar: 1200, bawaan: '../landing/img/hero-sd-smp.webp' },
+    { k: 'beranda', nama: 'Tangkapan layar aplikasi di bingkai HP', lebar: 600, bawaan: '../landing/img/beranda.webp' }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var c = window.TKA && TKA.SUPABASE, dasar = c.URL.replace(/\/+$/, '');
+  function kepala(json) { var h = { apikey: c.KUNCI }; if (json) h['Content-Type'] = 'application/json'; if (/^eyJ/.test(c.KUNCI)) h.Authorization = 'Bearer ' + c.KUNCI; return h; }
+  function rpc(fn, data) {
+    return fetch(dasar + '/rest/v1/rpc/' + fn, { method: 'POST', headers: kepala(true), body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); });
+  }
+  function status(t, kelas) { $('status').textContent = t; $('status').className = kelas || 'kecil'; }
+  function salin(o) { return JSON.parse(JSON.stringify(o)); }
+  function tandai() { berubah = true; status('Ada perubahan yang belum disimpan.', 'merah'); }
+  function el(tag, attr, anak) {
+    var e = document.createElement(tag);
+    for (var k in attr || {}) { if (k === 'text') e.textContent = attr[k]; else if (k === 'on') e.addEventListener('click', attr[k]); else e.setAttribute(k, attr[k]); }
+    (anak || []).forEach(function (a) { if (a) e.appendChild(a); });
+    return e;
+  }
+
+  // ===== Waktu WIB <-> input =====
+  function keInput(iso) { var t = Date.parse(iso); if (isNaN(t)) return ''; return new Date(t + 7 * 36e5).toISOString().slice(0, 16); }
+  function dariInput(v) { return v ? v + ':59+07:00' : ''; }
+  function labelSampai(iso) {
+    var t = Date.parse(iso); if (isNaN(t)) return '';
+    var d = new Date(t + 7 * 36e5), hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],
+      bln = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    return hari[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + bln[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ' pukul ' +
+      ('0' + d.getUTCHours()).slice(-2) + '.' + ('0' + d.getUTCMinutes()).slice(-2) + ' WIB';
+  }
+
+  // ===== Gambar: perkecil lalu unggah =====
+  function mintaToken() {
+    if (token && Date.now() < tokenSampai) return Promise.resolve(token);
+    return rpc('izin_unggah_landing', { p_pin: pin }).then(function (j) {
+      if (!j || !j.token) throw new Error((j && j.galat) || 'Izin unggah ditolak.');
+      token = j.token; tokenSampai = Date.now() + 13 * 60e3; return token;
+    });
+  }
+  function perkecil(file, lebar) {
+    return new Promise(function (ok, gagal) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, lebar / img.naturalWidth), w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s);
+        var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        var mutu = 0.82;
+        (function coba() {
+          cv.toBlob(function (b) {
+            if (!b) return gagal(new Error('Gambar tidak bisa diproses.'));
+            if (b.type !== 'image/webp') return cv.toBlob(function (j) { selesai(j); }, 'image/jpeg', mutu);
+            selesai(b);
+          }, 'image/webp', mutu);
+          function selesai(b) {
+            if (!b) return gagal(new Error('Gambar tidak bisa diproses.'));
+            if (b.size > 650000 && mutu > 0.45) { mutu -= 0.12; return coba(); }
+            if (b.size > 700000) return gagal(new Error('Gambar masih terlalu besar. Coba gambar lain.'));
+            ok(b);
+          }
+        })();
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); gagal(new Error('File ini bukan gambar yang bisa dibaca.')); };
+      img.src = url;
+    });
+  }
+  function unggah(file, lebar) {
+    return perkecil(file, lebar).then(function (b) {
+      return mintaToken().then(function (t) {
+        var nama = Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + (b.type === 'image/webp' ? '.webp' : '.jpg');
+        var h = kepala(false); h['Content-Type'] = b.type; h['x-upsert'] = 'false';
+        if (!h.Authorization) h.Authorization = 'Bearer ' + c.KUNCI;
+        return fetch(dasar + '/storage/v1/object/landing/' + t + '/' + nama, { method: 'POST', headers: h, body: b }).then(function (r) {
+          if (!r.ok) { if (r.status === 400 || r.status === 403) token = null; throw new Error('Unggah gagal (' + r.status + '). Coba lagi.'); }
+          return GAMBAR + t + '/' + nama;
+        });
+      });
+    });
+  }
+  // Satu kotak pilih gambar: pratinjau, tombol Ganti dan Pakai bawaan.
+  function pilihGambar(nilai, bawaan, lebar, ubah) {
+    var img = el('img', { class: 'gbr', alt: '' }), ket = el('div', { class: 'kecil' });
+    var masuk = el('input', { type: 'file', accept: 'image/*', hidden: '' });
+    function tampil(v) { img.src = v || bawaan || ''; img.style.display = (v || bawaan) ? '' : 'none'; ket.textContent = v ? 'Gambar baru' : (bawaan ? 'Gambar bawaan' : 'Belum ada gambar'); }
+    masuk.onchange = function () {
+      var f = masuk.files[0]; masuk.value = ''; if (!f) return;
+      ket.textContent = 'Mengunggah...';
+      unggah(f, lebar).then(function (u) { ubah(u); tampil(u); tandai(); }, function (e) { ket.textContent = e.message; ket.className = 'merah'; });
+    };
+    tampil(nilai);
+    return el('div', {}, [img, ket, masuk, el('div', { class: 'baris' }, [
+      el('button', { class: 'tipis', type: 'button', text: 'Ganti gambar', on: function () { masuk.click(); } }),
+      el('button', { class: 'tipis', type: 'button', text: bawaan ? 'Pakai bawaan' : 'Hapus gambar', on: function () { ubah(''); tampil(''); tandai(); } })])]);
+  }
+
+  // ===== Isi formulir =====
+  var isi = null;
+  function lengkapi(x) {
+    var b = salin(window.ISI_BAWAAN_LANDING), o = x && typeof x === 'object' ? salin(x) : {};
+    ['promo', 'wa', 'teks', 'tampil', 'gambar'].forEach(function (k) { o[k] = Object.assign({}, b[k], o[k] || {}); });
+    if (!Array.isArray(o.faq)) o.faq = b.faq;
+    if (!Array.isArray(o.testimoni)) o.testimoni = b.testimoni;
+    return o;
+  }
+  function daftarTesti() {
+    var w = $('daftar-testi'); w.textContent = '';
+    isi.testimoni.forEach(function (t, i) {
+      var teks = el('textarea', {}), nama = el('input', { type: 'text', placeholder: 'Bunda R., orang tua siswa kelas 6, Banjarnegara' });
+      teks.value = t.teks || ''; nama.value = t.nama || '';
+      teks.oninput = function () { t.teks = teks.value; tandai(); }; nama.oninput = function () { t.nama = nama.value; tandai(); };
+      w.appendChild(el('div', { class: 'item' }, [el('div', { class: 'judul-item', text: 'Testimoni ' + (i + 1) }),
+        el('label', { class: 'f', text: 'Kalimat orang tua' }), teks, el('label', { class: 'f', text: 'Nama (panggilan atau inisial)' }), nama,
+        el('label', { class: 'f', text: 'Foto atau tangkapan layar chat (boleh kosong)' }),
+        pilihGambar(t.foto || '', '', 600, function (u) { t.foto = u; }),
+        el('div', { class: 'baris' }, [el('button', { class: 'hapus', type: 'button', text: 'Hapus testimoni ini', on: function () { isi.testimoni.splice(i, 1); daftarTesti(); tandai(); } })])]));
+    });
+    if (!isi.testimoni.length) w.appendChild(el('div', { class: 'kecil', text: 'Belum ada testimoni.' }));
+  }
+  function daftarFaq() {
+    var w = $('daftar-faq'); w.textContent = '';
+    isi.faq.forEach(function (f, i) {
+      var t = el('input', { type: 'text' }), j = el('textarea', {});
+      t.value = f.tanya || ''; j.value = f.jawab || '';
+      t.oninput = function () { f.tanya = t.value; tandai(); }; j.oninput = function () { f.jawab = j.value; tandai(); };
+      function geser(d) { var k = i + d; if (k < 0 || k >= isi.faq.length) return; isi.faq.splice(k, 0, isi.faq.splice(i, 1)[0]); daftarFaq(); tandai(); }
+      w.appendChild(el('div', { class: 'item' }, [el('div', { class: 'judul-item', text: 'Pertanyaan ' + (i + 1) }),
+        el('label', { class: 'f', text: 'Pertanyaan' }), t, el('label', { class: 'f', text: 'Jawaban' }), j,
+        el('div', { class: 'baris' }, [
+          el('button', { class: 'tipis', type: 'button', text: '↑ Naik', on: function () { geser(-1); } }),
+          el('button', { class: 'tipis', type: 'button', text: '↓ Turun', on: function () { geser(1); } }),
+          el('button', { class: 'hapus', type: 'button', text: 'Hapus', on: function () { isi.faq.splice(i, 1); daftarFaq(); tandai(); } })])]));
+    });
+  }
+  var MEDAN = [['p-harga', 'promo', 'harga', 'n'], ['p-normal', 'promo', 'normal', 'n'], ['p-kuota', 'promo', 'kuota', 'n'], ['p-terjual', 'promo', 'terjual', 'n'],
+    ['p-pita', 'promo', 'pita'], ['w-nomor', 'wa', 'nomor'], ['w-pesan', 'wa', 'pesan'], ['w-label', 'wa', 'label'], ['w-melayang', 'wa', 'label_melayang'],
+    ['k-kait', 'teks', 'kait'], ['k-judul', 'teks', 'judul'], ['k-sub', 'teks', 'sub'],
+    ['t-promo', 'tampil', 'promo', 'c'], ['t-garansi', 'tampil', 'garansi', 'c'], ['t-testimoni', 'tampil', 'testimoni', 'c'], ['t-faq', 'tampil', 'faq', 'c']];
+  function isiForm(x) {
+    isi = lengkapi(x);
+    MEDAN.forEach(function (m) { var e = $(m[0]), v = isi[m[1]][m[2]]; if (m[3] === 'c') e.checked = v !== false; else e.value = v == null ? '' : v; });
+    $('p-sampai').value = keInput(isi.promo.sampai);
+    var w = $('slot-gambar'); w.textContent = '';
+    SLOT.forEach(function (s) { w.appendChild(el('div', { class: 'item' }, [el('div', { class: 'judul-item', text: s.nama }),
+      pilihGambar(isi.gambar[s.k] || '', s.bawaan, s.lebar, function (u) { isi.gambar[s.k] = u; })])); });
+    daftarTesti(); daftarFaq();
+  }
+  function bacaForm() {
+    MEDAN.forEach(function (m) { var e = $(m[0]); isi[m[1]][m[2]] = m[3] === 'c' ? e.checked : m[3] === 'n' ? Number(e.value) : e.value.trim(); });
+    isi.promo.sampai = dariInput($('p-sampai').value);
+    isi.promo.label = labelSampai(isi.promo.sampai);
+    var no = isi.wa.nomor.replace(/[^0-9]/g, ''); if (/^0/.test(no)) no = '62' + no.slice(1); isi.wa.nomor = no;
+    isi.faq = isi.faq.filter(function (f) { return (f.tanya || '').trim() && (f.jawab || '').trim(); });
+    isi.testimoni = isi.testimoni.filter(function (t) { return (t.teks || '').trim() || t.foto; });
+    return isi;
+  }
+  function periksa(x) {
+    var p = x.promo;
+    if (!/^62\d{8,13}$/.test(x.wa.nomor)) return 'Nomor WA belum benar. Contoh: 6285925777271.';
+    if (!(p.normal > 0)) return 'Harga normal belum diisi.';
+    if (x.tampil.promo) {
+      if (!(p.harga > 0)) return 'Harga promo belum diisi.';
+      if (p.harga >= p.normal) return 'Harga promo harus lebih murah dari harga normal.';
+      if (!p.sampai) return 'Tanggal promo berakhir belum diisi.';
+      if (p.terjual > p.kuota) return 'Angka terjual lebih besar dari kuota.';
+    }
+    if (!x.teks.judul) return 'Judul besar belum diisi.';
+    return '';
+  }
+
+  // ===== Masuk, simpan, riwayat =====
+  function isiRiwayat(r) {
+    var s = $('riwayat'); s.textContent = '';
+    (r || []).forEach(function (x) { s.appendChild(el('option', { value: x.id, text: new Date(x.waktu).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' WIB' })); });
+    if (!s.children.length) s.appendChild(el('option', { value: '', text: 'Belum ada riwayat' }));
+  }
+  function masuk() {
+    $('pesan').textContent = '';
+    rpc('buka_admin_landing', { p_pin: pin }).then(function (j) {
+      if (!j || j.galat) { pin = ''; $('pesan').textContent = (j && j.galat) || 'PIN salah.'; return; }
+      $('masuk').hidden = true; $('form').hidden = false; $('bawah').hidden = false;
+      isiForm(j.isi); isiRiwayat(j.riwayat); berubah = false;
+      status(j.diubah ? 'Terakhir disimpan ' + new Date(j.diubah).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) + ' WIB.' : 'Belum pernah disimpan. Formulir berisi isi landing saat ini.');
+    }).catch(function () { $('pesan').textContent = 'Server belum bisa dihubungi. Cek internet lalu coba lagi.'; });
+  }
+  $('tombol-masuk').onclick = function () { pin = $('pin').value; $('pin').value = ''; if (pin) masuk(); };
+  $('pin').onkeydown = function (e) { if (e.key === 'Enter') $('tombol-masuk').onclick(); };
+  $('form').addEventListener('input', function (e) { if (e.target.id) tandai(); });
+  $('form').addEventListener('change', function (e) { if (e.target.type === 'checkbox') tandai(); });
+  $('tambah-testi').onclick = function () { isi.testimoni.push({ teks: '', nama: '', foto: '' }); daftarTesti(); tandai(); };
+  $('tambah-faq').onclick = function () { isi.faq.push({ tanya: '', jawab: '' }); daftarFaq(); tandai(); };
+  $('pakai-bawaan').onclick = function () { if (confirm('Isi formulir diganti dengan isi bawaan dari kode. Lanjut?')) { isiForm(null); tandai(); } };
+  $('pakai-riwayat').onclick = function () {
+    var id = Number($('riwayat').value); if (!id) return;
+    rpc('ambil_riwayat_landing', { p_pin: pin, p_id: id }).then(function (j) {
+      if (!j || !j.isi) { status((j && j.galat) || 'Riwayat tidak ditemukan.', 'merah'); return; }
+      isiForm(j.isi); tandai();
+    });
+  };
+  $('simpan').onclick = function () {
+    var x = bacaForm(), g = periksa(x);
+    if (g) { status(g, 'merah'); return; }
+    $('simpan').disabled = true; status('Menyimpan...');
+    rpc('simpan_isi_landing', { p_pin: pin, p_isi: x }).then(function (j) {
+      $('simpan').disabled = false;
+      if (!j || !j.ok) { status((j && j.galat) || 'Gagal menyimpan.', 'merah'); return; }
+      berubah = false; isiForm(x); status('Tersimpan. Buka landing untuk melihat hasilnya.', 'hijau');
+      rpc('buka_admin_landing', { p_pin: pin }).then(function (k) { if (k && k.riwayat) isiRiwayat(k.riwayat); });
+    }).catch(function () { $('simpan').disabled = false; status('Server belum bisa dihubungi. Belum tersimpan.', 'merah'); });
+  };
+  $('keluar').onclick = function () { if (berubah && !confirm('Perubahan belum disimpan. Tetap keluar?')) return; pin = ''; token = null; isi = null; $('form').hidden = true; $('bawah').hidden = true; $('masuk').hidden = false; };
+  window.addEventListener('beforeunload', function (e) { if (berubah && pin) { e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>
