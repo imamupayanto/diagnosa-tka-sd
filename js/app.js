@@ -100,12 +100,14 @@
   try { if (!/imamupayanto\.web\.id$/.test(location.hostname)) { if (/ujitryout/.test(location.search)) sessionStorage.setItem('tka-ujitryout', '1'); TKA.UJI_TRYOUT = sessionStorage.getItem('tka-ujitryout') === '1'; } } catch (e) {}
   function terbuka() { return !!S.akses || (TKA.TANPA_KODE && !PRATINJAU); }
   APP.terbuka = function () { return terbuka(); };
+  var PELAJARAN_GRATIS = 'pec-jumlah';
   var LAYAR_GRATIS = { analisis: 1, profil: 1, beranda: 1, tes: 1, jeda: 1, hasil: 1, bahas: 1, tentang: 1, kunci: 1, beli: 1, ortu: 1, tryout: 1 };
   var AKSI_BERBAYAR = { mulaiDosis: 1, mulaiKontrol: 1, mulaiSim: 1, mulaiSusulan: 1, mulaiUlang: 1, mulaiTantangan: 1, latih: 1, latihPelajaran: 1, bukaPelajaran: 1, mulaiLanjutan: 1, mulaiTryout: 1, kkMulai: 1, kkIkut: 1 };
   APP.ke = function (nama, arg) {
     if (timer) { clearInterval(timer); timer = null; }
-    if (!terbuka() && !LAYAR_GRATIS[nama]) { if (S.profil) toast('🔒 Menu ini terbuka setelah program dibeli.'); nama = 'beli'; arg = { terkunci: 1 }; }
-    if (!S.profil && nama !== 'tentang' && nama !== 'kunci' && nama !== 'beli') nama = 'profil';
+    var contohGratis = nama === 'pelajaran' && arg === PELAJARAN_GRATIS;
+    if (!terbuka() && !LAYAR_GRATIS[nama] && !contohGratis) { if (S.profil) toast('🔒 Menu ini terbuka setelah program dibeli.'); nama = 'beli'; arg = { terkunci: 1 }; }
+    if (!S.profil && nama !== 'tentang' && nama !== 'kunci' && nama !== 'beli' && !contohGratis) nama = 'profil';
     if (nama !== 'ortu') ortuBuka = false;
     layar = nama;
     (V[nama] || V.beranda)(arg);
@@ -362,9 +364,10 @@
       '<li>Dashboard orang tua dikunci dengan PIN</li></ul></details>' +
       '<div class="harga">' + (J.HARGA_CORET > J.HARGA ? '<s>' + rupiah(J.HARGA_CORET) + '</s> ' : '') + '<b>' + rupiah(J.HARGA) + '</b><span>sekali bayar, sampai hari TKA, untuk 1 anak</span></div>' +
       '<p class="banding-les">' + lesLebihMahal + '</p>' +
-      (TKA.promo().aktif ? '<p class="promo-app">🔥 Harga diskon untuk ' + TKA.promo().kuota + ' orang tua pertama. Sisa <b>' + TKA.promo().sisa + ' kuota</b>, sampai ' + TKA.promo().label + '. Setelah itu ' + rupiah(TKA.promo().normal) + '.</p>' : '') +
+      (TKA.promo().aktif ? '<p class="promo-app">🔥 Harga promo berlaku sampai <b>' + TKA.promo().label + '</b>. Setelah itu kembali ' + rupiah(TKA.promo().normal) + '.</p>' : '') +
       '<a class="utama besar tombol-wa" href="https://wa.me/' + J.WA + '?text=' + encodeURIComponent(pesanWA()) + '" target="_blank" rel="noopener" data-lacak="InitiateCheckout">💬 Buka program lewat WhatsApp</a>' +
-      '<p class="kecil tengah">Pesan berisi hasil pemeriksaan sudah disiapkan. Setelah transfer, Anda menerima kode akses lewat WhatsApp.</p></div>';
+      '<p class="kecil tengah">Pesan berisi hasil pemeriksaan sudah disiapkan. Setelah transfer, Anda menerima kode akses lewat WhatsApp.</p>' +
+      '<p class="tengah"><button class="tipis" data-act="bukaPelajaran" data-id="' + PELAJARAN_GRATIS + '">👀 Intip 1 contoh pelajaran gratis</button></p></div>';
     h += '<div class="kartu garansi"><h2>🛡️ Garansi uang kembali</h2><p>Jika ' + nama + ' sudah menjalankan latihan harian minimal ' + J.GARANSI_HARI + ' hari dan nilai perkiraan di tes kemajuan tidak naik, uang Anda kembali penuh. Cukup kirim laporan dari dashboard orang tua.</p></div>';
     h += '<button class="tipis" data-go="kunci">Sudah punya kode akses? Masukkan di sini</button>' + kartuPembuat() +
       '<p class="kecil">Perkiraan nilai adalah gambaran dari hasil latihan, bukan jaminan nilai TKA. Bukan produk resmi Kemendikdasmen.</p>' +
@@ -713,7 +716,8 @@
     if (kl.length) h += '<div class="kartu"><h2>Kebiasaan salahmu</h2>' + kl.map(function (k, j) { return '<div class="keluhan"><b>' + (j + 1) + '. ' + k.nama + '</b><div class="kecil">✅ Cara memperbaikinya: ' + k.resep + '</div></div>'; }).join('') + '</div>';
     h += kartuKirimAdmin(t);
     if (!terbuka()) h += '<div class="kartu resep"><h2>Langkah berikutnya</h2><p>Tunjukkan hasil ini ke Ayah atau Bunda. Latihan 15 menit sehari dibuka dengan kode akses.</p>' +
-      '<button class="utama besar" data-go="beli">' + tombolBeli() + '</button></div>';
+      '<button class="utama besar" data-go="beli">' + tombolBeli() + '</button>' +
+      '<p class="tengah" style="margin-top:8px"><button class="tipis" data-act="bukaPelajaran" data-id="' + PELAJARAN_GRATIS + '">👀 Intip 1 contoh pelajaran gratis</button></p></div>';
     else if ((E.kkTentukan(), E.kkAktif())) h += '<div class="kartu resep"><h2>⚡ Mulai dengan Kelas Kilat Berhitung</h2><p>Asah kecepatan berhitungmu dulu, biar soal TKA nanti terasa ringan! Cukup 3 putaran singkat sehari, ±2 menit per putaran.</p><button class="utama besar" data-act="kkMulai">Mulai putaran 1</button></div>';
     else h += '<div class="kartu resep"><h2>📅 Rencana latihan</h2><p>Setiap hari ±15 menit, jumlah soalnya menyesuaikan kecepatanmu. Soal yang salah akan diulang sampai kamu bisa.</p>' +
       (E.dosisSelesai() ? '' : '<button class="utama besar" data-act="mulaiDosis">Mulai latihan pertama</button>') + '</div>';
@@ -851,9 +855,14 @@
     tampil(h);
   };
   V.pelajaran = function (id) {
-    var P = TKA.pelajaran(id); if (!P) return APP.ke('belajar');
-    E.tandaiBelajar(id);
-    var h = '<div class="tes-atas">' + (S.berjalan && S.berjalan.tes.latihan ? '<button class="tipis kecil" data-act="lanjut">‹ Kembali ke soal</button>' : '<button class="tipis kecil" data-go="belajar">‹ Ruang Belajar</button>') + '<span></span></div>';
+    var P = TKA.pelajaran(id); if (!P) return APP.ke(terbuka() ? 'belajar' : 'beli');
+    var modeContoh = !terbuka();
+    if (!modeContoh) E.tandaiBelajar(id);
+    var tombolKembali = modeContoh
+      ? '<button class="tipis kecil" data-go="beli">‹ Kembali</button>'
+      : (S.berjalan && S.berjalan.tes.latihan ? '<button class="tipis kecil" data-act="lanjut">‹ Kembali ke soal</button>' : '<button class="tipis kecil" data-go="belajar">‹ Ruang Belajar</button>');
+    var h = '<div class="tes-atas">' + tombolKembali + '<span></span></div>';
+    if (modeContoh) h += '<div class="kartu" style="background:#eff6ff;border:1px solid #bfdbfe"><b>👀 Contoh 1 dari ' + TKA.PELAJARAN.length + ' pelajaran di Ruang Belajar</b><div class="kecil">Begini cara anak dibimbing di setiap materi sebelum mengerjakan latihan harian.</div></div>';
     h += '<div class="pel-kepala"><span class="m-ikon">' + (P.m ? TKA.MATERI[P.m].ikon : '🧭') + '</span><div><div class="m-label">' + (P.m ? TKA.MATERI[P.m].nama : 'Cara mengerjakan soal') + '</div><h1>' + esc(P.judul) + '</h1></div></div>';
     h += '<div class="kartu pel"><h2>💡 Intinya</h2>' + ((TKA.GAMBAR_PELAJARAN || {})[P.id] || '') + P.inti + '</div>';
     P.contoh.forEach(function (c, i) {
@@ -864,10 +873,14 @@
     });
     h += '<div class="kartu pel awas"><h2>⚠️ Hati-hati</h2><p>' + P.awas + '</p></div>';
     h += '<div class="kartu pel tip"><h2>🌟 Tips</h2><p>' + P.tip + '</p></div>';
-    h += '<div class="kartu misi"><h2>Coba sendiri</h2><p>3 soal untuk memastikan kamu sudah paham caranya.</p><button class="utama besar" data-act="latihPelajaran" data-id="' + P.id + '">Latihan 3 soal</button></div>';
-    var lain = TKA.pelajaranMateri(P.m).filter(function (p) { return p.id !== P.id; });
-    if (lain.length) h += '<h3>Pelajaran lain di materi ini</h3><div class="kartu">' + lain.map(barisPelajaran).join('') + '</div>';
-    tampil(h, !(S.berjalan && S.berjalan.tes.latihan));
+    if (modeContoh) {
+      h += '<div class="kartu misi"><h2>Mau buka semua ' + TKA.PELAJARAN.length + ' pelajaran + latihan harian?</h2><p>Program 100 hari mencakup semua materi TKA, soal salah diulang otomatis, dan try out siap cetak.</p><button class="utama besar" data-go="beli">' + tombolBeli() + '</button></div>';
+    } else {
+      h += '<div class="kartu misi"><h2>Coba sendiri</h2><p>3 soal untuk memastikan kamu sudah paham caranya.</p><button class="utama besar" data-act="latihPelajaran" data-id="' + P.id + '">Latihan 3 soal</button></div>';
+      var lain = TKA.pelajaranMateri(P.m).filter(function (p) { return p.id !== P.id; });
+      if (lain.length) h += '<h3>Pelajaran lain di materi ini</h3><div class="kartu">' + lain.map(barisPelajaran).join('') + '</div>';
+    }
+    tampil(h, !modeContoh && !(S.berjalan && S.berjalan.tes.latihan));
   };
   // ---------- jadwal ----------
   V.jadwal = function () {
@@ -1169,7 +1182,7 @@
       var lk = e.target.closest('[data-lacak]'); if (lk) { var kirimLk = function () { TKA.lacakOrtu(lk.dataset.lacak, { value: TKA.JUAL.HARGA, currency: 'IDR' }); }; if (/^https:\/\/wa\.me\//.test(lk.href || '')) TKA.bukaWA(e, lk, kirimLk); else kirimLk(); }
       var b = e.target.closest('[data-act],[data-go]'); if (!b || b.disabled) return;
       if (b.dataset.go) { if (S.berjalan && layar === 'tes') E.simpan(); APP.ke(b.dataset.go, b.dataset.arg); }
-      else if (AKSI_BERBAYAR[b.dataset.act] && !terbuka()) { toast('🔒 Bagian ini terbuka setelah program dibeli.'); APP.ke('beli', { terkunci: 1 }); }
+      else if (AKSI_BERBAYAR[b.dataset.act] && !terbuka() && !(b.dataset.act === 'bukaPelajaran' && b.dataset.id === PELAJARAN_GRATIS)) { toast('🔒 Bagian ini terbuka setelah program dibeli.'); APP.ke('beli', { terkunci: 1 }); }
       else if (aksi[b.dataset.act]) aksi[b.dataset.act](b);
     });
     APP.ke('beranda');

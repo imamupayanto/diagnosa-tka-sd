@@ -5,17 +5,17 @@ window.ISI_BAWAAN_LANDING = {
   "harga": 97000,
   "normal": 197000,
   "kuota": 100,
-  "terjual": 57,
-  "sampai": "2026-12-19T23:59:59+07:00",
-  "label": "Sabtu, 19 Desember 2026 pukul 23.59 WIB",
+  "terjual": 0,
+  "sampai": "2026-12-26T23:59:59+07:00",
+  "label": "Sabtu, 26 Desember 2026 pukul 23.59 WIB",
   "pita": "🔥 Promo {harga} sampai {sampai} · lihat harga"
  },
  "wa": {
   "nomor": "6285925777271",
-  "pesan": "Halo Kak Zahra, saya mau ambil promo dan konsultasi terkait aplikasi Dokter TKA-nya.",
-  "label": "💬 Ambil Promo Sekarang",
-  "label_harga": "💬 Ambil Promo Sekarang",
-  "label_melayang": "Ambil Promo Sekarang"
+  "pesan": "Halo Kak Zahra, saya mau tanya info dan promo Dokter TKA untuk anak saya.",
+  "label": "💬 Ambil Promo / Cek Gratis via WA",
+  "label_harga": "💬 Ambil Promo Rp97.000 via WA",
+  "label_melayang": "Tanya & Ambil Promo"
  },
  "teks": {
   "kait": "🎓 Nilai TKA kini dipakai untuk jalur prestasi masuk SMP dan SMA",
