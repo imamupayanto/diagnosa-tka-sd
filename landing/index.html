@@ -369,9 +369,9 @@ footer { padding: 24px 0 110px; text-align: center; }
 <section>
   <h2>Kenapa bukan app soal gratis &amp; bukan bimbel jutaan?</h2>
   <div class="kontras">
-    <div class="k-item"><b>✖ App / web soal gratis</b><p>Cuma lempar soal acak dan kasih skor akhir. Anak tidak tahu <i>kenapa</i> salah, tidak ada pelajaran singkat, dan terus mengulang salah yang sama.</p></div>
+    <div class="k-item"><b>✖ App / web soal gratis</b><p>Cuma lempar soal acak, kasih skor akhir, dan sering <b>full iklan yang mengganggu fokus anak</b>. Anak tidak tahu <i>kenapa</i> salah dan terus mengulang salah yang sama.</p></div>
     <div class="k-item"><b>✖ Bimbel / app TKA berbayar lain</b><p>Harus bayar bulanan sampai jutaan rupiah, tapi materinya sering dipukul rata—semua anak dikasih latihan yang sama.</p></div>
-    <div class="k-item kami"><b>✅ Dokter TKA (sekali bayar sampai hari ujian)</b><p>Deteksi puluhan pola kesalahan anak, beri 29 pelajaran singkat + ulangi soal salah otomatis sampai paham. <b>Sekali bayar <span class="j-harga">Rp97.000</span></b> (dapat SD &amp; SMP, tanpa biaya bulanan) + <b>garansi 30 hari uang kembali</b>.</p></div>
+    <div class="k-item kami"><b>✅ Dokter TKA (sekali bayar sampai hari ujian)</b><p>Bebas iklan, deteksi puluhan pola kesalahan anak, beri 29 pelajaran singkat + ulangi soal salah otomatis sampai paham. <b>Sekali bayar <span class="j-harga">Rp97.000</span></b> (dapat SD &amp; SMP, tanpa biaya bulanan) + <b>garansi 30 hari uang kembali</b>.</p></div>
   </div>
 </section>
 
@@ -382,7 +382,7 @@ footer { padding: 24px 0 110px; text-align: center; }
     <div class="b-baris"><div class="b-atas"><span>Les privat</span><b>±Rp3,6 juta</b></div><div class="b-bar"><i style="width:100%"></i></div></div>
     <div class="b-baris"><div class="b-atas"><span>Bimbel / app langganan</span><b>±Rp1,3 juta</b></div><div class="b-bar"><i style="width:36%"></i></div></div>
     <div class="b-baris"><div class="b-atas"><span>Buku soal</span><b>±Rp100 ribu</b></div><div class="b-bar"><i style="width:3%"></i></div></div>
-    <div class="b-baris"><div class="b-atas"><span>App / web soal gratis <small class="kecil">(tanpa diagnosa &amp; laporan)</small></span><b>Rp0</b></div><div class="b-bar"><i style="width:1%"></i></div></div>
+    <div class="b-baris"><div class="b-atas"><span>App / web soal gratis <small class="kecil">(full iklan mengganggu, tanpa diagnosa &amp; laporan)</small></span><b>Rp0</b></div><div class="b-bar"><i style="width:1%"></i></div></div>
     <div class="b-baris kami"><div class="b-atas"><span>Dokter TKA <small>(sekali bayar, SD + SMP)</small></span><b class="j-harga">Rp97.000</b></div><div class="b-bar"><i class="j-bar-kami" style="width:3%"></i></div></div>
   </div>
   <p class="kecil">Tanpa guru yang menjelaskan langsung. Anak belajar lewat materi, pembahasan, dan petunjuk di aplikasi.</p>
@@ -392,6 +392,7 @@ footer { padding: 24px 0 110px; text-align: center; }
     <thead><tr><th></th><th>App gratis</th><th>Les privat</th><th>Bimbel online</th><th>Buku soal</th><th class="kami">Dokter TKA</th></tr></thead>
     <tbody>
       <tr class="hrg"><td>Biaya</td><td>Rp0</td><td>±Rp3,6 juta</td><td>±Rp1,3 juta</td><td>±Rp100 ribu</td><td class="kami j-harga">Rp97.000</td></tr>
+      <tr><td>Bebas iklan mengganggu</td><td class="tdk">Tidak</td><td class="ya">✓</td><td class="ya">✓</td><td class="ya">✓</td><td class="kami">✓</td></tr>
       <tr><td>Tahu kelemahan anak sejak awal</td><td class="tdk">Tidak</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
       <tr><td>Latihan menyesuaikan kelemahan</td><td class="tdk">Tidak</td><td class="ya">✓</td><td>Sebagian</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
       <tr><td>Soal salah diulang terjadwal</td><td class="tdk">Tidak</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
@@ -625,7 +626,9 @@ function jalan(isi) {
   }
   // Satu pesan netral untuk semua tombol WA; admin menawarkan promo atau tes gratis di WA.
   // Semua tombol WA di landing memakai satu pesan yang sama.
-  var pesanWA = (isi.wa && typeof isi.wa.pesan === 'string' && isi.wa.pesan.trim()) ? isi.wa.pesan.trim() : 'Halo Kak Zahra, saya mau tanya info dan promo Dokter TKA untuk anak saya.';
+  var pesanLama = 'Halo Kak Zahra, saya mau tanya soal aplikasi Dokter TKA untuk anak saya.';
+  var pesanAdmin = (isi.wa && typeof isi.wa.pesan === 'string') ? isi.wa.pesan.trim() : '';
+  var pesanWA = (pesanAdmin && pesanAdmin !== pesanLama) ? pesanAdmin : 'Halo Kak Zahra, saya tertarik dengan Dokter TKA. Boleh dibantu info promo Rp97rb & cara mulainya untuk anak saya?';
   // Kode Ref selalu ditambahkan di sini supaya asal chat tetap terbaca.
   function pesanLangsung() { return pesanWA + '\n\nRef: DTK-P'; }
   function pesanTanya() { return pesanLangsung(); }

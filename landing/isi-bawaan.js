@@ -12,7 +12,7 @@ window.ISI_BAWAAN_LANDING = {
  },
  "wa": {
   "nomor": "6285925777271",
-  "pesan": "Halo Kak Zahra, saya mau tanya info dan promo Dokter TKA untuk anak saya.",
+  "pesan": "Halo Kak Zahra, saya tertarik dengan Dokter TKA. Boleh dibantu info promo Rp97rb & cara mulainya untuk anak saya?",
   "label": "💬 Ambil Promo / Cek Gratis via WA",
   "label_harga": "💬 Ambil Promo Rp97.000 via WA",
   "label_melayang": "Tanya & Ambil Promo"
