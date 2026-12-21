@@ -258,6 +258,11 @@ footer { padding: 24px 0 110px; text-align: center; }
 .intip-btn { background: #2563eb; color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font-family: inherit; font-weight: 800; font-size: .9rem; cursor: pointer; margin-top: 6px; }
 .intip-awas { background: #fff1f2; border-left: 4px solid #e11d48; border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: .92rem; }
 .intip-tip { background: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; font-size: .92rem; }
+.kontras { display: grid; gap: 10px; margin-top: 12px; }
+.kontras .k-item { background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: var(--bayang); border-left: 4px solid #cbd5e1; }
+.kontras .k-item.kami { background: #f0fdf4; border-left-color: #16a34a; }
+.kontras b { display: block; margin-bottom: 3px; font-size: 1rem; }
+.kontras p { margin: 0; font-size: .93rem; color: #4a3b31; }
 </style>
 </head>
 <body>
@@ -362,30 +367,40 @@ footer { padding: 24px 0 110px; text-align: center; }
 </section>
 
 <section>
+  <h2>Kenapa bukan app soal gratis &amp; bukan bimbel jutaan?</h2>
+  <div class="kontras">
+    <div class="k-item"><b>✖ App / web soal gratis</b><p>Cuma lempar soal acak dan kasih skor akhir. Anak tidak tahu <i>kenapa</i> salah, tidak ada pelajaran singkat, dan terus mengulang salah yang sama.</p></div>
+    <div class="k-item"><b>✖ Bimbel / app TKA berbayar lain</b><p>Harus bayar bulanan sampai jutaan rupiah, tapi materinya sering dipukul rata—semua anak dikasih latihan yang sama.</p></div>
+    <div class="k-item kami"><b>✅ Dokter TKA (sekali bayar sampai hari ujian)</b><p>Deteksi puluhan pola kesalahan anak, beri 29 pelajaran singkat + ulangi soal salah otomatis sampai paham. <b>Sekali bayar <span class="j-harga">Rp97.000</span></b> (dapat SD &amp; SMP, tanpa biaya bulanan) + <b>garansi 30 hari uang kembali</b>.</p></div>
+  </div>
+</section>
+
+<section>
   <h2>Bandingkan biayanya</h2>
   <p class="kecil">Perkiraan biaya dari sekarang sampai hari TKA</p>
   <div class="batang">
     <div class="b-baris"><div class="b-atas"><span>Les privat</span><b>±Rp3,6 juta</b></div><div class="b-bar"><i style="width:100%"></i></div></div>
-    <div class="b-baris"><div class="b-atas"><span>Bimbel online</span><b>±Rp1,3 juta</b></div><div class="b-bar"><i style="width:36%"></i></div></div>
+    <div class="b-baris"><div class="b-atas"><span>Bimbel / app langganan</span><b>±Rp1,3 juta</b></div><div class="b-bar"><i style="width:36%"></i></div></div>
     <div class="b-baris"><div class="b-atas"><span>Buku soal</span><b>±Rp100 ribu</b></div><div class="b-bar"><i style="width:3%"></i></div></div>
-    <div class="b-baris kami"><div class="b-atas"><span>Dokter TKA</span><b class="j-harga">Rp97.000</b></div><div class="b-bar"><i class="j-bar-kami" style="width:3%"></i></div></div>
+    <div class="b-baris"><div class="b-atas"><span>App / web soal gratis <small class="kecil">(tanpa diagnosa &amp; laporan)</small></span><b>Rp0</b></div><div class="b-bar"><i style="width:1%"></i></div></div>
+    <div class="b-baris kami"><div class="b-atas"><span>Dokter TKA <small>(sekali bayar, SD + SMP)</small></span><b class="j-harga">Rp97.000</b></div><div class="b-bar"><i class="j-bar-kami" style="width:3%"></i></div></div>
   </div>
   <p class="kecil">Tanpa guru yang menjelaskan langsung. Anak belajar lewat materi, pembahasan, dan petunjuk di aplikasi.</p>
   <div class="sorot-kotak"><b class="j-banding">Seluruh program ini lebih murah dari satu kali les privat.</b></div>
   <details><summary>Lihat tabel perbandingan lengkap</summary>
   <div class="gulir"><table class="tabel">
-    <thead><tr><th></th><th>Les privat</th><th>Bimbel online</th><th>Buku soal</th><th class="kami">Dokter TKA</th></tr></thead>
+    <thead><tr><th></th><th>App gratis</th><th>Les privat</th><th>Bimbel online</th><th>Buku soal</th><th class="kami">Dokter TKA</th></tr></thead>
     <tbody>
-      <tr class="hrg"><td>Biaya</td><td>±Rp3,6 juta</td><td>±Rp1,3 juta</td><td>±Rp100 ribu</td><td class="kami j-harga">Rp97.000</td></tr>
-      <tr><td>Tahu kelemahan anak sejak awal</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
-      <tr><td>Latihan menyesuaikan kelemahan</td><td class="ya">✓</td><td>Sebagian</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
-      <tr><td>Soal salah diulang terjadwal</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
-      <tr><td>Laporan untuk orang tua</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
-      <tr><td>Paket try out untuk dicetak</td><td>Tergantung guru</td><td>Tergantung paket</td><td>Sebanyak isi buku</td><td class="kami">✓ Paket baru kapan saja</td></tr>
-      <tr><td>Bisa tanpa internet</td><td class="ya">✓</td><td class="tdk">Tidak</td><td class="ya">✓</td><td class="kami">✓</td></tr>
-      <tr><td>Try out akhir pekan seperti ujian asli</td><td class="tdk">Tidak</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓ Tiap Sabtu–Minggu</td></tr>
-      <tr><td>Tanpa antar jemput, kapan saja</td><td class="tdk">Tidak</td><td class="ya">✓</td><td class="ya">✓</td><td class="kami">✓</td></tr>
-      <tr><td>Dijelaskan langsung oleh guru</td><td class="ya">✓</td><td class="ya">✓</td><td class="tdk">Tidak</td><td class="kami">Lewat materi</td></tr>
+      <tr class="hrg"><td>Biaya</td><td>Rp0</td><td>±Rp3,6 juta</td><td>±Rp1,3 juta</td><td>±Rp100 ribu</td><td class="kami j-harga">Rp97.000</td></tr>
+      <tr><td>Tahu kelemahan anak sejak awal</td><td class="tdk">Tidak</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
+      <tr><td>Latihan menyesuaikan kelemahan</td><td class="tdk">Tidak</td><td class="ya">✓</td><td>Sebagian</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
+      <tr><td>Soal salah diulang terjadwal</td><td class="tdk">Tidak</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
+      <tr><td>Laporan untuk orang tua</td><td class="tdk">Tidak</td><td>Tergantung guru</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓</td></tr>
+      <tr><td>Paket try out untuk dicetak</td><td class="tdk">Tidak</td><td>Tergantung guru</td><td>Tergantung paket</td><td>Sebanyak isi buku</td><td class="kami">✓ Paket baru kapan saja</td></tr>
+      <tr><td>Bisa tanpa internet</td><td class="tdk">Tidak</td><td class="ya">✓</td><td class="tdk">Tidak</td><td class="ya">✓</td><td class="kami">✓</td></tr>
+      <tr><td>Try out akhir pekan seperti ujian asli</td><td class="tdk">Tidak</td><td class="tdk">Tidak</td><td>Tergantung paket</td><td class="tdk">Tidak</td><td class="kami">✓ Tiap Sabtu–Minggu</td></tr>
+      <tr><td>Tanpa antar jemput, kapan saja</td><td class="ya">✓</td><td class="tdk">Tidak</td><td class="ya">✓</td><td class="ya">✓</td><td class="kami">✓</td></tr>
+      <tr><td>Dijelaskan langsung oleh guru</td><td class="tdk">Tidak</td><td class="ya">✓</td><td class="ya">✓</td><td class="tdk">Tidak</td><td class="kami">Lewat materi</td></tr>
     </tbody>
   </table></div>
   <p class="kecil">Les privat dihitung 2 kali seminggu selama sekitar 14 minggu dengan tarif ±Rp130.000 per pertemuan untuk SD; les SMP biasanya lebih mahal. Bimbel online dari harga paket TKA kelas 6 semester genap. Harga bisa berbeda di setiap daerah dan lembaga.</p>
@@ -601,13 +616,12 @@ function jalan(isi) {
       ib.textContent = itahap === 0 ? 'Buka Langkah 1 ›' : (itahap === 1 ? 'Buka Langkah 2 ›' : 'Tutup langkah ↺');
     });
   }
-  // Slot video demo singkat: otomatis tampil jika admin mengisi gambar.demo atau file img/demo.mp4 tersedia.
+  // Slot video demo singkat: otomatis tampil jika admin mengisi gambar.demo.
   var dv = document.getElementById('demo-vid'), dvw = document.getElementById('demo-vid-wrap'), hpWrap = document.getElementById('v2-hp-wrap');
-  if (dv && dvw) {
-    var vidSrc = (isi.gambar && typeof isi.gambar.demo === 'string' && isi.gambar.demo.trim()) ? isi.gambar.demo.trim() : 'img/demo.mp4';
+  if (dv && dvw && isi.gambar && typeof isi.gambar.demo === 'string' && isi.gambar.demo.trim()) {
     dv.addEventListener('loadedmetadata', function () { dvw.hidden = false; if (hpWrap) hpWrap.style.display = 'none'; });
     dv.addEventListener('error', function () { dvw.hidden = true; });
-    dv.src = vidSrc;
+    dv.src = isi.gambar.demo.trim();
   }
   // Satu pesan netral untuk semua tombol WA; admin menawarkan promo atau tes gratis di WA.
   // Semua tombol WA di landing memakai satu pesan yang sama.
