@@ -1045,11 +1045,16 @@
   var aksi = {
     gantiJenjang: function () { tanya('Pindah ke latihan SD? Progres di sini tetap tersimpan.', function () { TKA.keJenjang('sd'); }, 'Pindah'); },
     masuk: function () {
-      var k = el('kode').value, h = TKA.cekKode(k);
-      if (!h) { el('pesan').textContent = 'Kode belum cocok. Periksa lagi huruf dan angkanya (contoh: AB3K-7QXZ).'; return; }
-      S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.aksesBersama.simpan(h); TKA.lacakOrtu('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' }, 'beli-' + String(h).slice(0, 16));
-      try { sessionStorage.removeItem('tka-pembeli'); } catch (e) {} PRATINJAU = false; APP.ke('beranda');
-      konfeti(); bunyi('selesai'); toast('🎉 Program 100 hari terbuka! Selamat belajar, ' + esc(S.profil.nama) + '.');
+      var k = el('kode').value, h = TKA.cekKode(k), ps = el('pesan');
+      if (!h) { if (ps) ps.textContent = 'Kode belum cocok. Periksa lagi huruf dan angkanya (contoh: AB3K-7QXZ).'; return; }
+      if (ps) ps.textContent = 'Memeriksa kode akses...';
+      var lanjut = function (res) {
+        if (res && res.ok === false) { if (ps) ps.textContent = res.galat || 'Kode ini sudah mencapai batas maksimal 2 perangkat. Hubungi Admin jika ganti HP.'; return; }
+        S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.aksesBersama.simpan(h); TKA.lacakOrtu('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' }, 'beli-' + String(h).slice(0, 16));
+        try { sessionStorage.removeItem('tka-pembeli'); } catch (e) {} PRATINJAU = false; APP.ke('beranda');
+        konfeti(); bunyi('selesai'); toast('🎉 Program 100 hari terbuka! Selamat belajar, ' + esc((S.profil || {}).nama || 'Ananda') + '.');
+      };
+      if (TKA.hasilTes && TKA.hasilTes.aktivasiKode) TKA.hasilTes.aktivasiKode(h).then(lanjut); else lanjut({ ok: true });
     },
     suara: function () { S.bisu = !S.bisu; E.simpan(); var b = el('t-suara'); if (b) b.textContent = S.bisu ? '🔇 Suara mati, ketuk untuk menyalakan' : '🔊 Suara nyala, ketuk untuk mematikan'; if (!S.bisu) bunyi('benar'); },
     simTutup: function () { toast('Simulasi TKA penuh terbuka mulai ' + E.tglIndo(E.tambah(S.tkaTgl, -28)) + '.'); },

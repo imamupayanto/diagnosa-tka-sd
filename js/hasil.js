@@ -126,6 +126,28 @@
     img.src = 'img/ttd-imam.png';
   };
 
+  H.idPerangkat = function () {
+    var k = 'tka_dev_id', id = '';
+    try { id = G.localStorage.getItem(k) || ''; } catch (e) {}
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) {
+      var a = new Uint8Array(12);
+      try { G.crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < 12; i++) a[i] = Math.floor(Math.random() * 256); }
+      id = 'D' + Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      try { G.localStorage.setItem(k, id); } catch (e) {}
+    }
+    return id;
+  };
+  H.aktivasiKode = function (hash) {
+    var c = TKA.SUPABASE || {}; if (!c.URL || !c.KUNCI || typeof fetch !== 'function') return Promise.resolve({ ok: true, offline: true });
+    var h = { apikey: c.KUNCI, 'Content-Type': 'application/json' };
+    if (/^eyJ/.test(c.KUNCI)) h.Authorization = 'Bearer ' + c.KUNCI;
+    return fetch(c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/aktivasi_kode', {
+      method: 'POST', headers: h, body: JSON.stringify({ p_hash: hash, p_perangkat: H.idPerangkat() })
+    }).then(function (r) {
+      if (!r.ok) return { ok: true, offline: true };
+      return r.json();
+    }).catch(function () { return { ok: true, offline: true }; });
+  };
   H.simpan = function (d) {
     var c = TKA.SUPABASE || {}; if (!c.URL || !c.KUNCI || typeof fetch !== 'function') return Promise.resolve(false);
     var h = { apikey: c.KUNCI, 'Content-Type': 'application/json' };
