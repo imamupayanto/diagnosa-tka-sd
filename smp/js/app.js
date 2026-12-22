@@ -369,16 +369,20 @@
 
   // ---------- profil ----------
   V.profil = function () {
-    var buka = terbuka();
+    var buka = terbuka(), waRef = TKA.hasilTes ? TKA.hasilTes.waRef() : '';
     tampil('<div class="merek"><img src="img/logo.svg" alt="">Dokter TKA <span class="lencana">SMP</span></div>' + kartuDalamApp(false) +
       '<h1>' + (buka ? 'Mulai pemeriksaan' : 'Cek nilai TKA, gratis') + '</h1>' +
-      '<ol class="alur"><li><b>Periksa</b>' + (buka ? '30 soal, boleh dicicil' : '12 soal, ±15 menit') + '</li><li><b>Lihat hasil</b>perkiraan nilai dan materi yang kurang</li><li><b>Latihan</b>15 menit sehari</li></ol>' +
-      '<div class="kartu"><label for="p-nama">Nama panggilan anak</label><input id="p-nama" maxlength="30" autocomplete="off" enterkeyhint="go">' +
+      '<ol class="alur"><li><b>Periksa</b>' + (buka ? '30 soal, boleh dicicil' : '12 soal, ±15 menit') + '</li><li><b>Lihat hasil</b>perkiraan nilai + sertifikat sementara</li><li><b>Latihan</b>15 menit sehari</li></ol>' +
+      '<div class="kartu">' +
+      '<label for="p-wa">No. WA Ayah/Bunda' + (waRef ? ' (terisi otomatis)' : '') + '</label>' +
+      '<input id="p-wa" type="tel" inputmode="numeric" maxlength="16" placeholder="08xxxxxxxxxx" value="' + esc(waRef) + '"' + (waRef ? ' readonly style="background:#f1f5f9;color:#475569"' : '') + '>' +
+      '<label for="p-nama" style="margin-top:10px;display:block">Nama siswa</label><input id="p-nama" maxlength="40" placeholder="Contoh: Aditya" autocomplete="off">' +
+      '<label for="p-kota" style="margin-top:10px;display:block">Kota asal</label><input id="p-kota" maxlength="40" placeholder="Contoh: Surabaya" autocomplete="off" enterkeyhint="go">' +
       '<button class="utama besar" data-act="simpanProfil">' + (buka ? 'Mulai pemeriksaan' : 'Mulai cek gratis') + '</button>' +
-      '<p class="kecil">Nama anak hanya disimpan di perangkat ini. Hasil tes tanpa nama dikirim ke admin Dokter TKA. Tanggal TKA otomatis ' + E.tglIndo(TKA.KONFIG.tkaTgl) + ', bisa diubah nanti di Pengaturan.</p></div>' +
+      '<p class="kecil">Data dipakai untuk menerbitkan sertifikat sementara dan membantu admin mengirimkan laporan hasil. Tanggal TKA otomatis ' + E.tglIndo(TKA.KONFIG.tkaTgl) + ', bisa diubah nanti di Pengaturan.</p></div>' +
       (buka ? '' : '<p class="tengah kecil"><button class="tautan" data-go="kunci">Sudah punya kode akses?</button></p>') +
       '<p class="tengah kecil">Anak kelas 6 SD? <button class="tautan" data-act="gantiJenjang">Pindah ke SD</button></p>');
-    var inp = el('p-nama'); if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') aksi.simpanProfil(); });
+    var inp = el('p-kota'); if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') aksi.simpanProfil(); });
   };
 
   // ---------- beranda (untuk siswa) ----------
@@ -655,10 +659,23 @@
   // ---------- hasil cek gratis: simpan tanpa nama dan kirim ke admin ----------
   function lemahTes(t) { return TKA.URUT_MATERI.filter(function (m) { var pm = t.perMateri[m]; return pm && pm.n && pm.b / pm.n < 0.5; }).map(function (m) { return TKA.MATERI[m].nama; }); }
   function dataHasil(t) {
-    var p = t.pred || {};
+    var p = t.pred || {}, P = S.profil || {};
+    var wa = (TKA.hasilTes && TKA.hasilTes.waRef()) || P.wa || '';
     return { kode: t.kodeHasil, jenjang: 'smp', nilaiMat: p.mat ? p.mat.nilai : null, nilaiBi: p.bi ? p.bi.nilai : null,
-      benarMat: t.skor.mat.b, soalMat: t.skor.mat.n, benarBi: t.skor.bi.b, soalBi: t.skor.bi.n, lemah: lemahTes(t) };
+      benarMat: t.skor.mat.b, soalMat: t.skor.mat.n, benarBi: t.skor.bi.b, soalBi: t.skor.bi.n, lemah: lemahTes(t),
+      nama: P.nama || '', kota: P.kota || '', wa: wa };
   }
+  function infoSertifikat(t, idx) {
+    var p = t.pred || {}, P = S.profil || {};
+    var noLap = 'TKA-' + String(t.tgl || '').replace(/-/g, '').slice(2) + '-' + ('0' + (idx + 1)).slice(-2);
+    return {
+      jenjang: 'smp', nama: P.nama || 'Siswa', kota: P.kota || 'Indonesia',
+      nilaiMat: p.mat ? p.mat.nilai : null, nilaiBi: p.bi ? p.bi.nilai : null,
+      rataMat: Math.round(E.RATA_NASIONAL.mat), rataBi: Math.round(E.RATA_NASIONAL.bi),
+      tgl: E.tglIndo(t.tgl), noLap: noLap
+    };
+  }
+  var sertifikatAktif = null;
   function catatHasil(t) {
     if (!TKA.hasilTes || t.jenis !== 'diag' || !t.kilat) return;
     if (!t.kodeHasil) { t.kodeHasil = TKA.hasilTes.kodeBaru(); E.simpan(); }
@@ -666,13 +683,13 @@
   }
   function kuatTes(t) { return TKA.URUT_MATERI.filter(function (m) { var pm = t.perMateri[m]; return pm && pm.n && pm.b / pm.n >= 0.75; }).map(function (m) { return TKA.MATERI[m].nama; }); }
   function pesanAdmin(t) {
-    var kuat = kuatTes(t), lemah = lemahTes(t), x = "Halo Kak Zahra, ini hasil tes awal anak saya (SMP).";
+    var kuat = kuatTes(t), lemah = lemahTes(t), P = S.profil || {}, x = "Halo Kak Zahra, ini hasil tes awal " + (P.nama || "anak saya") + (P.kota ? " dari " + P.kota : "") + " (SMP).";
     if (kuat.length) x += "\nSudah bagus: " + kuat.join("; ");
     if (lemah.length) x += "\nPerlu dilatih: " + lemah.join("; ");
     return x + "\nKode hasil: " + t.kodeHasil + "\n\nRef: DTK-SMP-C";
   }
   function pesanOrtuHasil(t) {
-    var nama = (S.profil || {}).nama || 'Ananda', x = 'Hasil Cek Kilat TKA SMP — ' + nama + ':\n';
+    var P = S.profil || {}, nama = P.nama || 'Ananda', x = 'Hasil Cek Kilat TKA SMP — Ananda ' + nama + (P.kota ? ' (' + P.kota + ')' : '') + ':\n';
     ['mat', 'bi'].forEach(function (m) {
       var st = E.statusMapel(m);
       if (st && st.p) x += '• ' + TKA.MAPEL[m].nama + ': ' + st.p.nilai + ' (rata-rata nasional ' + Math.round(st.rata) + ')\n';
@@ -692,19 +709,21 @@
   V.hasil = function (i) {
     var idx = i == null ? S.tes.length - 1 : i, t = S.tes[idx]; if (!t) return APP.ke('beranda');
     catatHasil(t);
+    sertifikatAktif = infoSertifikat(t, idx);
     var z = zonaTerburuk(), merahM = ['mat', 'bi'].filter(function (m) { var s = E.statusMapel(m); return s && s.zona === 'merah'; }).map(function (m) { return TKA.MAPEL[m].nama; });
     var JUDUL = { merah: [ikon('stetoskop'), 'Ini titik awalmu, ayo mulai!', '<b>' + merahM.join(' dan ') + '</b> masih perlu dilatih (di bawah rata-rata). Penyebabnya sudah ketemu, jadi latihannya bisa tepat sasaran.'],
       kuning: [ikon('perisai'), 'Cukup, tapi belum aman', 'Sudah di atas rata-rata, tapi masih bisa turun. Ayo naikkan lagi!'],
       hijau: [ikon('bintang'), 'Hasil yang bagus!', 'Jauh di atas rata-rata. Pertahankan!'] }[z] || [ikon('stetoskop'), 'Hasil pemeriksaan', ''];
     var noLap = 'TKA-' + String(t.tgl || '').replace(/-/g, '').slice(2) + '-' + ('0' + (idx + 1)).slice(-2);
     var h = '<div class="vonis zona-' + z + (z === 'merah' ? ' lembut' : '') + '"><div class="v-kop"><span>Laporan ' + esc(t.nama).toLowerCase() + '</span><span>No. ' + noLap + '</span></div>' +
-      '<div class="v-ikon">' + JUDUL[0] + '</div><div class="kecil">' + esc(S.profil.nama) + ' · ' + E.tglIndo(t.tgl) + '</div><h1>' + JUDUL[1] + '</h1><p>' + JUDUL[2] + '</p></div>';
+      '<div class="v-ikon">' + JUDUL[0] + '</div><div class="kecil">' + esc(S.profil.nama) + (S.profil.kota ? ' · ' + esc(S.profil.kota) : '') + ' · ' + E.tglIndo(t.tgl) + '</div><h1>' + JUDUL[1] + '</h1><p>' + JUDUL[2] + '</p></div>';
     var adaPred = t.pred && (t.pred.mat || t.pred.bi);
     if (adaPred) h += '<div class="kartu gauge-kartu"><div class="m-label">Perkiraan nilai TKA</div><div class="gauge-baris">' + ['mat', 'bi'].map(function (m) {
       var s = t.skor[m]; return s.n ? meteranBulat(m, t.pred[m], s.b + ' dari ' + s.n + ' soal benar', t.jenis === 'diag') : ''; }).join('') + '</div><div class="kecil tengah">Garis tipis di busur = rata-rata nasional ' + E.RATA_NASIONAL.tahun + '</div></div>';
     else h += '<div class="skor">' + ['mat', 'bi'].map(function (m) { var s = t.skor[m]; return s.n ? '<div><span>' + TKA.MAPEL[m].ikon + ' ' + TKA.MAPEL[m].nama + '</span><b>' + s.b + '/' + s.n + '</b><span>soal benar</span></div>' : ''; }).join('') + '</div>';
     if (t.jenis === 'diag') h += kartuDalamApp(true) + '<div class="info">' + (t.kilat ? '📌 <b>Ini baru sebagian hasil (12 dari 30 soal diagnosa lengkap).</b> Materi yang merah sudah menunjukkan kelemahan paling mendesak—18 soal lanjutan dan peta kelemahan penuh terbuka di paket lengkap.'
       : 'Pemeriksaan lengkap selesai. Semua kelemahan sudah dipetakan untuk latihan harianmu.') + '</div>';
+    if (t.jenis === 'diag' && TKA.hasilTes && TKA.hasilTes.kartuSertifikat) h += TKA.hasilTes.kartuSertifikat(sertifikatAktif);
     var sebelum = S.tes.slice(0, idx).filter(function (x) { return x.pred; }).pop();
     if (sebelum && t.pred) {
       var naik = ['mat', 'bi'].map(function (m) { return t.pred[m] && sebelum.pred[m] ? { m: m, d: t.pred[m].nilai - sebelum.pred[m].nilai } : null; }).filter(Boolean);
@@ -1036,9 +1055,47 @@
     simTutup: function () { toast('Simulasi TKA penuh terbuka mulai ' + E.tglIndo(E.tambah(S.tkaTgl, -28)) + '.'); },
     keKunci: function () { APP.ke('kunci'); },
     simpanProfil: function () {
-      var n = el('p-nama').value.trim(); if (!n) { toast('Nama panggilan belum diisi.'); return; }
-      S.profil = { nama: n, sekolah: '' }; E.simpan();
+      var waRef = TKA.hasilTes ? TKA.hasilTes.waRef() : '';
+      var waRaw = waRef || (el('p-wa') ? el('p-wa').value.trim() : '');
+      var wa = TKA.hasilTes ? TKA.hasilTes.bersihWA(waRaw) : waRaw.replace(/[^0-9]/g, '');
+      if (TKA.hasilTes && !TKA.hasilTes.validWA(wa)) { toast('Isi No. WA Ayah/Bunda yang valid (contoh: 081234567890).'); if (el('p-wa')) el('p-wa').focus(); return; }
+      var n = el('p-nama') ? el('p-nama').value.trim() : ''; if (n.length < 2) { toast('Nama siswa belum diisi.'); if (el('p-nama')) el('p-nama').focus(); return; }
+      var k = el('p-kota') ? el('p-kota').value.trim() : ''; if (k.length < 2) { toast('Kota asal belum diisi.'); if (el('p-kota')) el('p-kota').focus(); return; }
+      if (TKA.hasilTes) TKA.hasilTes.simpanWA(wa);
+      S.profil = { nama: n, kota: k, wa: wa, sekolah: '' }; E.simpan();
       if (!S.berjalan && !E.diagSelesai()) mulaiTes(E.buatDiag(terbuka() ? null : 'kilat')); else APP.ke('beranda');
+    },
+    unduhSertifikat: function () {
+      if (!sertifikatAktif || !TKA.hasilTes || !TKA.hasilTes.buatCanvasSertifikat) return;
+      TKA.hasilTes.buatCanvasSertifikat(sertifikatAktif, function (cv) {
+        var a = document.createElement('a');
+        a.download = 'sertifikat-tka-smp-' + (sertifikatAktif.nama || 'siswa').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
+        a.href = cv.toDataURL('image/png');
+        a.click();
+        toast('📥 Sertifikat berhasil disimpan!');
+      });
+    },
+    bagiSertifikat: function () {
+      if (!sertifikatAktif || !TKA.hasilTes || !TKA.hasilTes.buatCanvasSertifikat) return;
+      var teks = 'Sertifikat Sementara Cek Kilat TKA SMP — Ananda ' + sertifikatAktif.nama + ' (' + sertifikatAktif.kota + ')\n' +
+        '• Matematika: ' + (sertifikatAktif.nilaiMat != null ? sertifikatAktif.nilaiMat : '-') + '\n' +
+        '• B. Indonesia: ' + (sertifikatAktif.nilaiBi != null ? sertifikatAktif.nilaiBi : '-') + '\n' +
+        'Cek persiapan TKA di: https://tka.imamupayanto.web.id/landing/';
+      TKA.hasilTes.buatCanvasSertifikat(sertifikatAktif, function (cv) {
+        if (navigator.share && cv.toBlob) {
+          cv.toBlob(function (blob) {
+            if (!blob) return;
+            var file = new File([blob], 'sertifikat-dokter-tka.png', { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: 'Sertifikat Sementara Dokter TKA', text: teks }).catch(function () {});
+              return;
+            }
+            window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank', 'noopener');
+          }, 'image/png');
+        } else {
+          window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank', 'noopener');
+        }
+      });
     },
     mulaiDiag: function () { mulaiTes(E.buatDiag(terbuka() ? null : 'kilat')); },
     mulaiLanjutan: function () { var go = function () { mulaiTes(E.buatDiag('lanjutan')); }; if (S.berjalan) tanya('Ada tes yang belum selesai. Ganti dengan pemeriksaan lengkap? Kemajuan tes itu akan hilang.', go, 'Ya, ganti'); else go(); },

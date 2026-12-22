@@ -13,24 +13,26 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 h1 { font-size: 1.3rem; margin: 0 0 4px; }
 .kecil { font-size: .85rem; color: var(--abu); }
 .kartu { background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 16px; margin-top: 14px; }
-input[type=password], input[type=search] { width: 100%; font-size: 1rem; padding: 12px; border: 1px solid var(--garis); border-radius: 10px; }
-button { font-size: 1rem; font-weight: 700; padding: 12px 16px; border: 0; border-radius: 10px; background: var(--biru); color: #fff; cursor: pointer; margin-top: 10px; }
-button.tipis { background: #fff; color: var(--biru); border: 1px solid var(--garis); }
+input[type=password], input[type=search], input[type=tel] { width: 100%; font-size: 1rem; padding: 12px; border: 1px solid var(--garis); border-radius: 10px; }
+button, a.btn { display: inline-block; font-size: .95rem; font-weight: 700; padding: 10px 14px; border: 0; border-radius: 10px; background: var(--biru); color: #fff; cursor: pointer; margin-top: 8px; text-decoration: none; }
+button.tipis, a.btn.tipis { background: #fff; color: var(--biru); border: 1px solid var(--garis); }
+a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12px; }
 .merah { color: #dc2626; font-weight: 600; }
 .baris { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.baris input[type=search] { flex: 1; min-width: 160px; }
+.baris input[type=search], .baris input[type=tel] { flex: 1; min-width: 160px; }
 .hasil { border-top: 1px solid var(--garis); padding: 12px 0; }
 .hasil:first-child { border-top: 0; }
 .kode { font-family: ui-monospace, monospace; font-weight: 800; font-size: 1.05rem; }
 .lenc { display: inline-block; color: #fff; font-size: .72rem; font-weight: 900; padding: 2px 8px; border-radius: 6px; margin-left: 6px; vertical-align: middle; }
 .sd { background: #dc2626; } .smp { background: #2563eb; } .uji { background: #94a3b8; }
 .nilai { display: flex; gap: 16px; margin-top: 6px; }
+.identitas { font-weight: 700; margin-top: 4px; font-size: .95rem; }
 </style>
 </head>
 <body>
 <div class="wadah">
   <h1>Hasil cek gratis</h1>
-  <div class="kecil">Hasil tes awal anak (tanpa nama), terbaru di atas. Cocokkan dengan kode hasil di pesan WA orang tua.</div>
+  <div class="kecil">Hasil tes awal siswa beserta Nama, Kota, dan No. WA Orang Tua (terbaru di atas).</div>
 
   <div class="kartu" id="masuk">
     <label for="pin"><b>PIN admin</b></label>
@@ -41,8 +43,19 @@ button.tipis { background: #fff; color: var(--biru); border: 1px solid var(--gar
 
   <div id="isi" hidden>
     <div class="kartu">
+      <b>🔗 Buat Link Cek Gratis (No. WA Nempel)</b>
+      <div class="kecil" style="margin:2px 0 8px">Masukkan No. WA customer dari chat, lalu salin link SD atau SMP. No. WA akan terisi otomatis &amp; terkunci saat dibuka.</div>
       <div class="baris">
-        <input id="cari" type="search" placeholder="Cari kode hasil, misal H7K3QW" autocapitalize="characters">
+        <input id="gen-wa" type="tel" inputmode="numeric" placeholder="081234567890">
+        <button id="salin-sd" type="button" style="margin-top:0">Salin Link SD</button>
+        <button id="salin-smp" type="button" class="tipis" style="margin-top:0">Salin Link SMP</button>
+      </div>
+      <div id="gen-info" class="kecil" style="margin-top:6px;color:#16a34a;font-weight:700"></div>
+    </div>
+
+    <div class="kartu">
+      <div class="baris">
+        <input id="cari" type="search" placeholder="Cari kode, nama, kota, atau No. WA">
         <button id="tombol-cari" style="margin-top:0">Cari</button>
       </div>
       <label class="kecil"><input type="checkbox" id="uji"> Tampilkan juga hasil uji dari pratinjau</label>
@@ -56,9 +69,26 @@ button.tipis { background: #fff; color: var(--biru); border: 1px solid var(--gar
 (function () {
   var pin = '', $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function bersihWA(s) {
+    var d = String(s || '').replace(/[^0-9]/g, '');
+    if (/^628\d{7,12}$/.test(d)) return '0' + d.slice(2);
+    if (/^8\d{8,12}$/.test(d)) return '0' + d;
+    return d;
+  }
+  function ke62(s) { var w = bersihWA(s); return /^08/.test(w) ? '62' + w.slice(1) : w; }
   function waktu(s) {
     try { return new Date(s).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB'; }
     catch (e) { return s; }
+  }
+  function pesanFU(r) {
+    var nama = r.nama ? 'Ananda ' + r.nama : 'ananda';
+    var jj = r.jenjang === 'smp' ? 'SMP' : 'SD';
+    var t = 'Halo Ayah/Bunda 😊 Saya Kak Zahra dari Dokter TKA.\n\nSaya lihat ' + nama + ' baru saja menyelesaikan Cek Kilat TKA ' + jj + ':\n' +
+      '• Matematika: ' + (r.nilai_mat == null ? '-' : r.nilai_mat) + '\n' +
+      '• B. Indonesia: ' + (r.nilai_bi == null ? '-' : r.nilai_bi);
+    if (r.materi_lemah && r.materi_lemah.length) t += '\n• Perlu dilatih: ' + r.materi_lemah.slice(0, 3).join(', ');
+    t += '\n\nIni baru 12 dari 30 soal diagnosa lengkap. Mumpung promo Rp97.000 (sekali bayar sampai hari TKA + garansi 30 hari) masih aktif, mau saya bantu jelaskan cara memperbaiki materi lemahnya? 🙏';
+    return t;
   }
   function ambil() {
     var c = window.TKA && TKA.SUPABASE, h = { apikey: c.KUNCI, 'Content-Type': 'application/json' };
@@ -72,11 +102,22 @@ button.tipis { background: #fff; color: var(--biru); border: 1px solid var(--gar
     $('jumlah').textContent = rows.length ? rows.length + ' hasil' + (rows.length >= 300 ? ' (300 terbaru)' : '') : 'Belum ada hasil.';
     $('daftar').innerHTML = rows.map(function (r) {
       function mapel(nama, nilai, b, n) { return n ? '<div><b>' + nama + ': ' + (nilai == null ? '-' : nilai) + '</b><div class="kecil">' + b + ' dari ' + n + ' benar</div></div>' : ''; }
+      var idInfo = [r.nama ? 'Ananda ' + r.nama : '', r.kota || '', r.wa ? 'WA: ' + r.wa : ''].filter(Boolean).join(' · ');
+      var waLink = r.wa ? '<div style="margin-top:6px"><a class="btn wa" href="https://wa.me/' + ke62(r.wa) + '?text=' + encodeURIComponent(pesanFU(r)) + '" target="_blank" rel="noopener">💬 Follow-up WA</a></div>' : '';
       return '<div class="hasil"><span class="kode">' + esc(r.kode) + '</span><span class="lenc ' + (r.jenjang === 'smp' ? 'smp">SMP' : 'sd">SD') + '</span>' +
         (r.asal === 'pratinjau' ? '<span class="lenc uji">uji</span>' : '') + '<div class="kecil">' + esc(waktu(r.dibuat)) + '</div>' +
+        (idInfo ? '<div class="identitas">' + esc(idInfo) + '</div>' : '') +
         '<div class="nilai">' + mapel('Matematika', r.nilai_mat, r.benar_mat, r.soal_mat) + mapel('B. Indonesia', r.nilai_bi, r.benar_bi, r.soal_bi) + '</div>' +
-        (r.materi_lemah && r.materi_lemah.length ? '<div class="kecil" style="margin-top:6px">Perlu dilatih: ' + esc(r.materi_lemah.join('; ')) + '</div>' : '') + '</div>';
+        (r.materi_lemah && r.materi_lemah.length ? '<div class="kecil" style="margin-top:6px">Perlu dilatih: ' + esc(r.materi_lemah.join('; ')) + '</div>' : '') + waLink + '</div>';
     }).join('');
+  }
+  function salinLink(jenjang) {
+    var w = bersihWA($('gen-wa').value);
+    if (!/^08\d{8,12}$/.test(w)) { $('gen-info').style.color = '#dc2626'; $('gen-info').textContent = 'Masukkan No. WA yang valid dulu (contoh: 081234567890).'; return; }
+    var url = 'https://tka.imamupayanto.web.id/' + (jenjang === 'smp' ? 'smp/' : '') + '?pembeli&wa=' + w;
+    try { navigator.clipboard.writeText(url); } catch (e) {}
+    $('gen-info').style.color = '#16a34a';
+    $('gen-info').textContent = 'Tersalin ✓ ' + url;
   }
   function muat() {
     return ambil().then(function (j) {
@@ -89,6 +130,8 @@ button.tipis { background: #fff; color: var(--biru); border: 1px solid var(--gar
   $('pin').onkeydown = function (e) { if (e.key === 'Enter') $('tombol-masuk').onclick(); };
   $('tombol-cari').onclick = muat; $('segarkan').onclick = muat; $('uji').onchange = muat;
   $('cari').onkeydown = function (e) { if (e.key === 'Enter') muat(); };
+  $('salin-sd').onclick = function () { salinLink('sd'); };
+  $('salin-smp').onclick = function () { salinLink('smp'); };
   $('keluar').onclick = function () { pin = ''; $('daftar').innerHTML = ''; $('isi').hidden = true; $('masuk').hidden = false; };
 })();
 </script>
