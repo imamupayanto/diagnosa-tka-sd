@@ -263,6 +263,9 @@ footer { padding: 24px 0 110px; text-align: center; }
 .kontras .k-item.kami { background: #f0fdf4; border-left-color: #16a34a; }
 .kontras b { display: block; margin-bottom: 3px; font-size: 1rem; }
 .kontras p { margin: 0; font-size: .93rem; color: #4a3b31; }
+.b2b-kotak { background: #eff6ff; border: 2px solid #93c5fd; border-radius: 20px; padding: 20px 18px; margin: 16px 0 6px; box-shadow: var(--bayang); }
+.b2b-kotak h2 { font-size: 1.25rem; color: #1e3a8a; margin: 0 0 6px; }
+.b2b-kotak p { margin: 6px 0 12px; font-size: .95rem; color: #1e293b; }
 </style>
 </head>
 <body>
@@ -454,6 +457,12 @@ footer { padding: 24px 0 110px; text-align: center; }
   <details><summary>Apakah ini produk resmi pemerintah?</summary><p>Bukan. Ini aplikasi latihan mandiri yang disusun mengikuti kisi-kisi resmi TKA SD dan SMP dari Pusmendik, bukan produk resmi Kemendikdasmen.</p></details>
 </section>
 
+<section class="b2b-kotak" id="b2b">
+  <h2>🏫 Khusus Sekolah, Guru, atau Lembaga Bimbel</h2>
+  <p>Ingin memakai <b>Dokter TKA</b> untuk 1 kelas atau 1 angkatan (SD / SMP) dengan <b>harga khusus rombongan</b>? Hubungi tim kami untuk penawaran khusus sekolah &amp; lembaga bimbel.</p>
+  <a class="cta biru j-wa-b2b" href="https://wa.me/6285925777271?text=Halo%20Kak%20Zahra%2C%20saya%20dari%20sekolah%20%2F%20lembaga%20bimbel.%20Saya%20tertarik%20info%20paket%20rombongan%20%2F%20kerja%20sama%20Dokter%20TKA%20untuk%20siswa%20kami.%0A%0ARef%3A%20DTK-B2B" target="_blank" rel="noopener">💬 Hubungi Tim Kerja Sama (Sekolah / Bimbel)</a>
+</section>
+
 <section class="akhir">
   <h2>Makin cepat tahu, makin banyak waktu memperbaiki</h2>
   <div class="hitung" aria-label="Hitung mundur TKA"><div><b id="h-hari">–</b><span>hari lagi TKA SMP</span></div><div><b id="h-minggu">–</b><span>hari lagi TKA SD</span></div></div>
@@ -636,6 +645,11 @@ function jalan(isi) {
   if (window.TKA && TKA.JUAL) semua('.j-wa', function (a) {
     a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanTombol(a));
     a.addEventListener('click', function (e) { a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanTombol(a)); TKA.bukaWA(e, a, function () { TKA.lacak('Contact', { jalur: 'promo' }); }); });
+  });
+  var pesanB2B = 'Halo Kak Zahra, saya dari sekolah / lembaga bimbel. Saya tertarik info paket rombongan / kerja sama Dokter TKA untuk siswa kami.\n\nRef: DTK-B2B';
+  if (window.TKA && TKA.JUAL) semua('.j-wa-b2b', function (a) {
+    a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanB2B);
+    a.addEventListener('click', function (e) { a.href = 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanB2B); TKA.bukaWA(e, a, function () { TKA.lacak('Contact', { jalur: 'b2b' }); }); });
   });
   // Tanggal akhir promo di pita atas, diambil dari setelan supaya selalu sama.
   if (window.TKA && TKA.promo) { var pb = TKA.promo().batas, bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
