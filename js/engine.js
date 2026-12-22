@@ -239,7 +239,7 @@
 
   // Tes diagnosa awal: sengaja sedikit lebih sulit dari TKA, dan aplikasi mengatakannya terus terang
   // mode: tanpa argumen = lengkap 30 soal; 'kilat' = 12 soal gratis (±15 menit); 'lanjutan' = 18 soal sisanya setelah membeli
-  var KILAT_MAT = [0, 2, 4, 5, 7, 9, 12, 14], KILAT_BI = ['t02-1', 't02-2', 't02-3', 't02-4'];
+  var KILAT_MAT = [0, 2, 4, 5, 7, 9, 12, 14], KILAT_BI = ['t03-2', 't03-3', 't03-4', 't03-5'];
   E.buatDiag = function (mode) {
     var r = U.rng(20270405), items = [];
     var rencana = [['pecahan', 3, 2], ['pecahan', 2, 1], ['operasi', 3, 1], ['operasi', 2, 1], ['kpk', 3, 1], ['kpk', 2, 1],
