@@ -57,7 +57,7 @@
       '<div style="font-size:.75rem;color:#64748b">Hasil Pemeriksaan Awal (12 dari 30 soal) · ' + escH(o.tgl || '') + ' · No. ' + escH(o.noLap || '') + '</div>' +
       '<div style="margin-top:10px;display:flex;flex-direction:column;align-items:center">' +
       '<img src="img/ttd-imam.png" alt="Tanda tangan Imam Upayanto" style="height:46px;width:auto;display:block;margin-bottom:2px" onerror="this.style.display=\'none\'">' +
-      '<div style="font-size:.85rem;font-weight:900;color:#1e293b">Imam Upayanto</div>' +
+      '<div style="font-size:.85rem;font-weight:900;color:#1e293b">Imam Upayanto, M.Pd.</div>' +
       '<div style="font-size:.72rem;color:#64748b">Penyusun Dokter TKA</div>' +
       '</div></div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' +
@@ -111,7 +111,7 @@
     ctx.fillText('Tanggal: ' + (o.tgl || '') + '  ·  No. ' + (o.noLap || ''), 540, 935);
     // Footer & signature
     function selesai() {
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 32px sans-serif'; ctx.fillText('Imam Upayanto', 540, 1145);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 32px sans-serif'; ctx.fillText('Imam Upayanto, M.Pd.', 540, 1145);
       ctx.fillStyle = '#64748b'; ctx.font = '24px sans-serif'; ctx.fillText('Penyusun Dokter TKA', 540, 1182);
       ctx.fillStyle = '#1d4ed8'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('tka.imamupayanto.web.id', 540, 1238);
       cb(cv);
