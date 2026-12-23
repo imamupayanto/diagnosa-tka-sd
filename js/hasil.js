@@ -169,4 +169,65 @@
         return fetch(endpoint, { method: 'POST', headers: h, body: JSON.stringify(base) }).then(function (r2) { return r2.ok; });
       }).catch(function () { return false; });
   };
+  var _lastSync = '';
+  H.syncProgres = function (S, E, jenjang) {
+    if (!S || !S.akses || !S.akses.h || !E) return;
+    var c = TKA.SUPABASE || {}; if (!c.URL || !c.KUNCI || typeof fetch !== 'function') return;
+    try {
+      var harian = S.harian || {};
+      var totalMisi = Object.keys(harian).filter(function (d) { return harian[d] && harian[d].dosis; }).length;
+      var streak = typeof E.runtutan === 'function' ? E.runtutan() : 0;
+      var tesList = (S.tes || []).slice();
+      function ringkasMapel(m) {
+        var st = typeof E.statusMapel === 'function' ? E.statusMapel(m) : null;
+        var kini = st && st.p ? st.p.nilai : null;
+        var awal = null;
+        for (var i = 0; i < tesList.length; i++) {
+          var t = tesList[i];
+          if (t && t.skor && t.skor[m] != null) { awal = Math.round(t.skor[m]); break; }
+        }
+        if (awal == null) awal = kini;
+        var kuat = 0, cukup = 0, lemah = 0, daftar = [];
+        var M = (TKA.MATERI || []).filter(function (x) { return x.mapel === m; });
+        M.forEach(function (x) {
+          var s = typeof E.statusMateri === 'function' ? E.statusMateri(x.id) : null;
+          var z = s && s.zona ? s.zona : 'belum';
+          if (z === 'hijau') kuat++; else if (z === 'kuning') cukup++; else if (z === 'merah') lemah++;
+          if (z !== 'belum') daftar.push({ nama: x.nama, z: z });
+        });
+        return { awal: awal, kini: kini, kuat: kuat, cukup: cukup, lemah: lemah, total: M.length, daftar: daftar };
+      }
+      var mat = ringkasMapel('mat'), bi = ringkasMapel('bi');
+      var fokus = [];
+      ['mat', 'bi'].forEach(function (m) {
+        var nm = m === 'mat' ? 'Matematika' : 'B. Indonesia';
+        (m === 'mat' ? mat : bi).daftar.forEach(function (x) {
+          if (x.z === 'merah' && fokus.length < 3) fokus.push({ mapel: nm, nama: x.nama });
+        });
+      });
+      var riwayat = tesList.slice(-5).reverse().map(function (t) {
+        var jenis = t.jenis === 'diag' ? 'Diagnosa' : (t.jenis === 'tryout' ? 'Try Out' : (t.jenis === 'dosis' ? 'Misi Harian' : 'Latihan'));
+        return { tgl: t.tgl || '', jenis: jenis, benar: t.benar || 0, total: t.total || 0 };
+      });
+      var payload = {
+        nama: (S.profil || {}).nama || 'Ananda',
+        tglAktif: typeof E.hariIni === 'function' ? E.hariIni() : '',
+        streak: streak,
+        totalMisi: totalMisi,
+        mat: mat,
+        bi: bi,
+        fokus: fokus,
+        riwayat: riwayat
+      };
+      var sig = jenjang + '|' + JSON.stringify(payload);
+      if (sig === _lastSync) return;
+      _lastSync = sig;
+      var h = { apikey: c.KUNCI, 'Content-Type': 'application/json' };
+      if (/^eyJ/.test(c.KUNCI)) h.Authorization = 'Bearer ' + c.KUNCI;
+      fetch(c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/simpan_progres_anak', {
+        method: 'POST', headers: h,
+        body: JSON.stringify({ p_hash: S.akses.h, p_jenjang: jenjang, p_data: payload })
+      }).catch(function () {});
+    } catch (e) {}
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

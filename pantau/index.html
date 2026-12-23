@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pantau Orang Tua · Dokter TKA</title>
+<style>
+:root { --biru: #2563eb; --hijau: #16a34a; --kuning: #d97706; --merah: #dc2626; --teks: #0f172a; --abu: #64748b; --garis: #e2e8f0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--teks); background: #f8fafc; line-height: 1.5; }
+.wadah { max-width: 600px; margin: 0 auto; padding: 20px 16px 48px; }
+.header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.header img { width: 38px; height: 38px; }
+h1 { font-size: 1.25rem; margin: 0; }
+h2 { font-size: 1.02rem; margin: 0 0 10px; }
+.kecil { font-size: .84rem; color: var(--abu); }
+.kartu { background: #fff; border: 1px solid var(--garis); border-radius: 16px; padding: 16px; margin-top: 14px; box-shadow: 0 1px 2px rgba(15,23,42,.03); }
+input[type=text] { width: 100%; font-size: 1.05rem; font-family: ui-monospace, monospace; letter-spacing: 1px; padding: 12px; border: 1px solid var(--garis); border-radius: 12px; text-transform: uppercase; }
+button, a.btn { display: inline-block; font-size: .92rem; font-weight: 700; padding: 11px 16px; border: 0; border-radius: 12px; background: var(--biru); color: #fff; cursor: pointer; text-decoration: none; text-align: center; }
+button.penuh, a.btn.penuh { width: 100%; }
+button.tipis, a.btn.tipis { background: #fff; color: var(--teks); border: 1px solid var(--garis); }
+a.btn.wa { background: var(--hijau); color: #fff; }
+.baris { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lenc { display: inline-block; color: #fff; font-size: .72rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; vertical-align: middle; margin-left: 6px; }
+.sd { background: var(--merah); } .smp { background: var(--biru); }
+.status-pill { display: inline-block; font-size: .85rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; margin-top: 8px; }
+.st-ok { background: #dcfce7; color: #166534; }
+.st-wait { background: #fef3c7; color: #92400e; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+@media (max-width: 460px) { .grid3 { grid-template-columns: 1fr; } }
+.kotak { background: #f8fafc; border: 1px solid var(--garis); border-radius: 12px; padding: 12px; }
+.angka { font-size: 1.5rem; font-weight: 900; line-height: 1.1; margin: 4px 0; }
+.naik { color: var(--hijau); font-size: .82rem; font-weight: 700; }
+.turun { color: var(--merah); font-size: .82rem; font-weight: 700; }
+.fokus-item { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+.saran { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .86rem; color: #1e3a8a; }
+.bar-peta { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #e2e8f0; margin: 8px 0; }
+.seg-h { background: var(--hijau); } .seg-k { background: var(--kuning); } .seg-m { background: var(--merah); }
+.chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { font-size: .78rem; padding: 3px 9px; border-radius: 999px; font-weight: 600; }
+.ch-h { background: #dcfce7; color: #166534; }
+.ch-k { background: #fef3c7; color: #92400e; }
+.ch-m { background: #fee2e2; color: #991b1b; }
+.riw { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-top: 1px solid var(--garis); font-size: .9rem; }
+.riw:first-child { border-top: 0; }
+.merah-t { color: var(--merah); font-weight: 600; margin-top: 8px; }
+details summary { cursor: pointer; font-size: .84rem; font-weight: 700; color: var(--biru); margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wadah">
+  <div class="header">
+    <img src="../img/logo.svg" alt="Dokter TKA">
+    <div>
+      <h1>Pantau Orang Tua</h1>
+      <div class="kecil">Laporan perkembangan belajar anak · Dokter TKA</div>
+    </div>
+  </div>
+
+  <div class="kartu" id="layar-masuk">
+    <h2>Masukkan Kode Akses Anak</h2>
+    <div class="kecil" style="margin-bottom:10px">Cukup masukkan 1 kali. Pantau dari HP Ayah/Bunda kapan saja tanpa mengurangi jatah perangkat anak.</div>
+    <input id="kode" type="text" placeholder="XXXX-XXXX" autocomplete="off" maxlength="12">
+    <button id="btn-masuk" class="penuh" style="margin-top:10px">Lihat Perkembangan Anak</button>
+    <div id="pesan" class="kecil merah-t"></div>
+  </div>
+
+  <div id="layar-utama" hidden>
+    <div id="konten"></div>
+    <div class="kartu" style="text-align:center">
+      <div class="kecil" style="margin-bottom:10px">Ada kendala atau ingin konsultasi perkembangan ananda?</div>
+      <a id="btn-wa" class="btn wa penuh" target="_blank" rel="noopener">💬 Hubungi Admin Kak Zahra</a>
+      <div class="baris" style="margin-top:10px;justify-content:center">
+        <button type="button" class="tipis" id="btn-segarkan">🔄 Segarkan Data</button>
+        <button type="button" class="tipis" id="btn-ganti">Ganti Kode</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/setelan.js"></script>
+<script src="../js/sha256.js"></script>
+<script src="../js/kode.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var LS_KEY = 'tka_pantau_kode';
+  var kodeAktif = '';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function hariIniWIB() {
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      return p;
+    } catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function waktuIndo(s) {
+    try { return new Date(s).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB'; }
+    catch (e) { return s || '-'; }
+  }
+  function kartuMapel(judul, m) {
+    if (!m || m.kini == null) return '<div class="kotak"><div class="kecil">' + judul + '</div><div class="angka">-</div><div class="kecil">Belum diagnosa</div></div>';
+    var diff = (m.awal != null) ? (m.kini - m.awal) : 0;
+    var delta = (m.awal != null && diff !== 0)
+      ? '<div class="' + (diff > 0 ? 'naik' : 'turun') + '">' + m.awal + ' → ' + m.kini + ' (' + (diff > 0 ? '+' : '') + diff + ')</div>'
+      : '<div class="kecil">Skor terbaru</div>';
+    return '<div class="kotak"><div class="kecil">' + judul + '</div><div class="angka">' + m.kini + '</div>' + delta + '</div>';
+  }
+  function blokPeta(judul, m) {
+    if (!m || !m.total) return '';
+    var h = m.kuat || 0, k = m.cukup || 0, me = m.lemah || 0, tot = Math.max(m.total, h + k + me, 1);
+    var chips = (m.daftar || []).map(function (x) {
+      var cls = x.z === 'hijau' ? 'ch-h' : (x.z === 'kuning' ? 'ch-k' : 'ch-m');
+      return '<span class="chip ' + cls + '">' + esc(x.nama) + '</span>';
+    }).join('');
+    return '<div style="margin-top:12px"><b>' + judul + '</b>' +
+      '<div class="bar-peta"><div class="seg-h" style="width:' + (h * 100 / tot) + '%"></div><div class="seg-k" style="width:' + (k * 100 / tot) + '%"></div><div class="seg-m" style="width:' + (me * 100 / tot) + '%"></div></div>' +
+      '<div class="kecil">🟢 Kuat: <b>' + h + '</b> · 🟡 Cukup: <b>' + k + '</b> · 🔴 Perlu latihan: <b>' + me + '</b></div>' +
+      (chips ? '<details><summary>Lihat rincian materi</summary><div class="chip-list">' + chips + '</div></details>' : '') +
+      '</div>';
+  }
+  function renderItem(row) {
+    var d = row.data || {}, jj = row.jenjang === 'smp' ? 'SMP' : 'SD';
+    var sudahHariIni = d.tglAktif === hariIniWIB();
+    var pill = sudahHariIni
+      ? '<div class="status-pill st-ok">🟢 Sudah belajar hari ini</div>'
+      : '<div class="status-pill st-wait">🟡 Belum belajar hari ini</div>';
+    var fokusHtml = (d.fokus && d.fokus.length)
+      ? d.fokus.map(function (f) { return '<div class="fokus-item"><b>' + esc(f.nama) + '</b><div class="kecil">' + esc(f.mapel) + ' · masih perlu latihan rutin</div></div>'; }).join('') +
+        '<div class="saran">💡 <b>Saran untuk Ayah/Bunda:</b> Ingatkan ananda buka <b>Ruang Belajar</b> untuk materi di atas 5 menit sebelum mengerjakan Misi Harian.</div>'
+      : '<div class="kecil">Belum ada materi merah atau diagnosa lengkap belum diselesaikan.</div>';
+    var riwHtml = (d.riwayat && d.riwayat.length)
+      ? d.riwayat.map(function (r) {
+          return '<div class="riw"><div><b>' + esc(r.jenis) + '</b><div class="kecil">' + esc(r.tgl) + '</div></div><div><b>' + r.benar + '/' + r.total + ' benar</b></div></div>';
+        }).join('')
+      : '<div class="kecil">Belum ada riwayat tes/misi yang tercatat.</div>';
+
+    return '<div class="kartu">' +
+      '<div style="font-size:1.15rem;font-weight:800">' + esc(d.nama || 'Ananda') + '<span class="lenc ' + (jj === 'SMP' ? 'smp' : 'sd') + '">' + jj + '</span></div>' +
+      pill +
+      '<div class="kecil" style="margin-top:6px">Terakhir sinkron: ' + esc(waktuIndo(row.diperbarui)) + '</div>' +
+      '<div class="grid3">' +
+        kartuMapel('Matematika', d.mat) +
+        kartuMapel('B. Indonesia', d.bi) +
+        '<div class="kotak"><div class="kecil">Konsistensi</div><div class="angka">🔥 ' + (d.streak || 0) + ' hari</div><div class="kecil">' + (d.totalMisi || 0) + ' misi selesai</div></div>' +
+      '</div></div>' +
+      '<div class="kartu"><h2>🎯 Fokus Minggu Ini</h2>' + fokusHtml + '</div>' +
+      '<div class="kartu"><h2>🗺️ Peta Penguasaan Materi</h2>' + blokPeta('Matematika', d.mat) + blokPeta('B. Indonesia', d.bi) + '</div>' +
+      '<div class="kartu"><h2>📋 Riwayat Belajar Terbaru</h2>' + riwHtml + '</div>';
+  }
+  function muat(kode) {
+    var h = TKA.cekKode(kode);
+    if (!h) {
+      $('pesan').textContent = 'Kode akses tidak cocok. Periksa kembali huruf dan angkanya (contoh: A45X-7PMH).';
+      $('layar-masuk').hidden = false; $('layar-utama').hidden = true;
+      return;
+    }
+    kodeAktif = kode.toUpperCase().trim();
+    try { localStorage.setItem(LS_KEY, kodeAktif); } catch (e) {}
+    $('pesan').textContent = 'Memuat perkembangan ananda...';
+    var c = TKA.SUPABASE || {}, hdr = { apikey: c.KUNCI, 'Content-Type': 'application/json' };
+    if (/^eyJ/.test(c.KUNCI)) hdr.Authorization = 'Bearer ' + c.KUNCI;
+    fetch(c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/lihat_progres_anak', {
+      method: 'POST', headers: hdr, body: JSON.stringify({ p_hash: h })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      $('layar-masuk').hidden = true; $('layar-utama').hidden = false; $('pesan').textContent = '';
+      var waNum = (TKA.JUAL && TKA.JUAL.WA) || '6285925777271';
+      $('btn-wa').href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent('Halo Kak Zahra, saya orang tua pengguna Dokter TKA (kode ' + kodeAktif + '), ingin konsultasi perkembangan ananda.');
+      if (!j || !j.ok || !j.data || !j.data.length) {
+        $('konten').innerHTML = '<div class="kartu"><h2>Belum Ada Data Belajar</h2><p class="kecil">Kode <b>' + esc(kodeAktif) + '</b> valid, tetapi ananda belum membuka atau menyelesaikan latihan di HP-nya saat tersambung internet.</p><p class="kecil">Begitu ananda masuk ke aplikasi dan mulai belajar, laporan perkembangan otomatis tampil di sini.</p></div>';
+        return;
+      }
+      $('konten').innerHTML = j.data.map(renderItem).join('');
+    }).catch(function () {
+      $('pesan').textContent = 'Gagal memuat data. Cek koneksi internet lalu coba lagi.';
+    });
+  }
+  $('btn-masuk').onclick = function () { muat($('kode').value); };
+  $('kode').onkeydown = function (e) { if (e.key === 'Enter') muat($('kode').value); };
+  $('btn-segarkan').onclick = function () { if (kodeAktif) muat(kodeAktif); };
+  $('btn-ganti').onclick = function () {
+    kodeAktif = ''; try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    $('kode').value = ''; $('layar-utama').hidden = true; $('layar-masuk').hidden = false; $('kode').focus();
+  };
+  var qp = '';
+  try { qp = new URLSearchParams(location.search).get('kode') || ''; } catch (e) {}
+  var saved = '';
+  try { saved = localStorage.getItem(LS_KEY) || ''; } catch (e) {}
+  if (qp) { $('kode').value = qp; muat(qp); }
+  else if (saved) { $('kode').value = saved; muat(saved); }
+})();
+</script>
+</body>
+</html>

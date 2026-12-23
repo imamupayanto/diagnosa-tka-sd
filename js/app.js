@@ -241,6 +241,7 @@
     el('kode').addEventListener('keydown', function (e) { if (e.key === 'Enter') aksi.masuk(); });
   };
   V.panduanAwal = function () {
+    if (TKA.hasilTes && TKA.hasilTes.syncProgres) TKA.hasilTes.syncProgres(S, E, 'sd');
     var nama = esc((S.profil || {}).nama || 'Ananda');
     tampil('<div class="tengah"><div style="font-size:2.4rem">🎉</div><h1>Akses Penuh Aktif!</h1>' +
       '<p>Selamat datang, <b>' + nama + '</b>. Program 100 hari <b>Dokter TKA SD</b> sudah terbuka (berlaku juga untuk SMP, maks. 2 perangkat).</p></div>' +
@@ -410,6 +411,7 @@
 
   // ---------- beranda (untuk siswa) ----------
   V.beranda = function () {
+    if (TKA.hasilTes && TKA.hasilTes.syncProgres) TKA.hasilTes.syncProgres(S, E, 'sd');
     if (S.akses && !S.akses.panduan && !S.berjalan) { S.akses.panduan = 1; E.simpan(); layar = 'panduan'; return V.panduan(); }
     var s = E.sisaHari(), f = E.fase(), rt = E.runtutan(), h = '';
     if (TKA.TANPA_KODE) h += '<div class="mode-uji">🧪 Mode uji: ' + (PRATINJAU ? 'tampilan calon pembeli' : 'tanpa kode akses') + '</div>';
