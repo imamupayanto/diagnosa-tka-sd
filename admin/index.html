@@ -27,12 +27,22 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
 .sd { background: #dc2626; } .smp { background: #2563eb; } .uji { background: #94a3b8; }
 .nilai { display: flex; gap: 16px; margin-top: 6px; }
 .identitas { font-weight: 700; margin-top: 4px; font-size: .95rem; }
+.tabs { display: flex; gap: 8px; margin-top: 14px; }
+.tabs button { flex: 1; margin-top: 0; background: #fff; color: var(--teks); border: 1px solid var(--garis); }
+.tabs button.aktif { background: var(--biru); color: #fff; border-color: var(--biru); }
+.st-belum { background: #64748b; } .st-aktif { background: #16a34a; } .st-penuh { background: #d97706; }
+.aksi-kode { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.aksi-kode button { font-size: .8rem; padding: 6px 10px; margin-top: 0; }
+.ringkas { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; font-size: .85rem; }
+.ringkas span { background: #f1f5f9; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
+.filter-btn { font-size: .82rem; padding: 6px 12px; margin-top: 0; background: #fff; color: var(--teks); border: 1px solid var(--garis); }
+.filter-btn.aktif { background: #0f172a; color: #fff; border-color: #0f172a; }
 </style>
 </head>
 <body>
 <div class="wadah">
-  <h1>Hasil cek gratis</h1>
-  <div class="kecil">Hasil tes awal siswa beserta Nama, Kota, dan No. WA Orang Tua (terbaru di atas).</div>
+  <h1>Admin Dokter TKA</h1>
+  <div class="kecil">Pantau hasil cek gratis &amp; kelola daftar kode akses pembeli.</div>
 
   <div class="kartu" id="masuk">
     <label for="pin"><b>PIN admin</b></label>
@@ -42,26 +52,50 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
   </div>
 
   <div id="isi" hidden>
-    <div class="kartu">
-      <b>🔗 Buat Link Cek Gratis (No. WA Nempel)</b>
-      <div class="kecil" style="margin:2px 0 8px">Masukkan No. WA customer dari chat, lalu salin link SD atau SMP. No. WA akan terisi otomatis &amp; terkunci saat dibuka.</div>
-      <div class="baris">
-        <input id="gen-wa" type="tel" inputmode="numeric" placeholder="081234567890">
-        <button id="salin-sd" type="button" style="margin-top:0">Salin Link SD</button>
-        <button id="salin-smp" type="button" class="tipis" style="margin-top:0">Salin Link SMP</button>
-      </div>
-      <div id="gen-info" class="kecil" style="margin-top:6px;color:#16a34a;font-weight:700"></div>
+    <div class="tabs">
+      <button id="tab-hasil" class="aktif" type="button">📊 Hasil Cek Gratis</button>
+      <button id="tab-kode" type="button">🔑 Kode Akses</button>
     </div>
 
-    <div class="kartu">
-      <div class="baris">
-        <input id="cari" type="search" placeholder="Cari kode, nama, kota, atau No. WA">
-        <button id="tombol-cari" style="margin-top:0">Cari</button>
+    <div id="panel-hasil">
+      <div class="kartu">
+        <b>🔗 Buat Link Cek Gratis (No. WA Nempel)</b>
+        <div class="kecil" style="margin:2px 0 8px">Masukkan No. WA customer dari chat, lalu salin link SD atau SMP. No. WA akan terisi otomatis &amp; terkunci saat dibuka.</div>
+        <div class="baris">
+          <input id="gen-wa" type="tel" inputmode="numeric" placeholder="081234567890">
+          <button id="salin-sd" type="button" style="margin-top:0">Salin Link SD</button>
+          <button id="salin-smp" type="button" class="tipis" style="margin-top:0">Salin Link SMP</button>
+        </div>
+        <div id="gen-info" class="kecil" style="margin-top:6px;color:#16a34a;font-weight:700"></div>
       </div>
-      <label class="kecil"><input type="checkbox" id="uji"> Tampilkan juga hasil uji dari pratinjau</label>
-      <div class="baris"><button class="tipis" id="segarkan">Muat ulang</button><button class="tipis" id="keluar">Keluar</button></div>
+
+      <div class="kartu">
+        <div class="baris">
+          <input id="cari" type="search" placeholder="Cari kode, nama, kota, atau No. WA">
+          <button id="tombol-cari" style="margin-top:0">Cari</button>
+        </div>
+        <label class="kecil"><input type="checkbox" id="uji"> Tampilkan juga hasil uji dari pratinjau</label>
+        <div class="baris"><button class="tipis" id="segarkan">Muat ulang</button><button class="tipis" id="keluar">Keluar</button></div>
+      </div>
+      <div class="kartu"><div id="jumlah" class="kecil"></div><div id="daftar"></div></div>
     </div>
-    <div class="kartu"><div id="jumlah" class="kecil"></div><div id="daftar"></div></div>
+
+    <div id="panel-kode" hidden>
+      <div class="kartu">
+        <div id="ringkas-kode" class="ringkas"></div>
+        <div class="baris" style="margin-bottom:8px">
+          <button type="button" class="filter-btn aktif" data-f="semua">Semua</button>
+          <button type="button" class="filter-btn" data-f="belum">Belum Aktif</button>
+          <button type="button" class="filter-btn" data-f="aktif">Sudah Aktif</button>
+          <button type="button" class="tipis" id="segarkan-kode" style="margin-top:0;font-size:.82rem;padding:6px 12px">Muat ulang</button>
+        </div>
+        <div class="baris">
+          <input id="cari-kode" type="search" placeholder="Cari kode akses atau nama pembeli...">
+        </div>
+        <div id="info-kode" class="kecil" style="margin-top:6px;color:#16a34a;font-weight:700"></div>
+      </div>
+      <div class="kartu"><div id="jumlah-kode" class="kecil"></div><div id="daftar-kode"></div></div>
+    </div>
   </div>
 </div>
 <script src="../js/setelan.js"></script>
@@ -90,13 +124,15 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
     t += '\n\nIni baru 12 dari 30 soal diagnosa lengkap. Mumpung promo Rp97.000 (sekali bayar sampai hari TKA + garansi 30 hari) masih aktif, mau saya bantu jelaskan cara memperbaiki materi lemahnya? 🙏';
     return t;
   }
-  function ambil() {
+  function rpc(nama, body) {
     var c = window.TKA && TKA.SUPABASE, h = { apikey: c.KUNCI, 'Content-Type': 'application/json' };
     if (/^eyJ/.test(c.KUNCI)) h.Authorization = 'Bearer ' + c.KUNCI;
-    $('pesan').textContent = '';
-    return fetch(c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/lihat_hasil_tes', { method: 'POST', headers: h,
-      body: JSON.stringify({ p_pin: pin, p_cari: $('cari').value.trim() || null, p_pratinjau: $('uji').checked }) })
+    return fetch(c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/' + nama, { method: 'POST', headers: h, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); });
+  }
+  function ambil() {
+    $('pesan').textContent = '';
+    return rpc('lihat_hasil_tes', { p_pin: pin, p_cari: $('cari').value.trim() || null, p_pratinjau: $('uji').checked });
   }
   function tampil(rows) {
     $('jumlah').textContent = rows.length ? rows.length + ' hasil' + (rows.length >= 300 ? ' (300 terbaru)' : '') : 'Belum ada hasil.';
@@ -119,6 +155,99 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
     $('gen-info').style.color = '#16a34a';
     $('gen-info').textContent = 'Tersalin ✓ ' + url;
   }
+  function pesanTutorial(kode) {
+    return 'Alhamdulillah, terima kasih Ayah/Bunda 🙏\nBerikut akses penuh *Dokter TKA*:\n\n' +
+      '🔑 *Kode Akses:* ' + kode + '\n' +
+      '🌐 *Link SD:* https://tka.imamupayanto.web.id\n' +
+      '🌐 *Link SMP:* https://tka.imamupayanto.web.id/smp/\n' +
+      '_(1 kode berlaku untuk SD & SMP, maks. 2 perangkat)_\n\n' +
+      '*Cara Mulai (2 menit):*\n' +
+      '1. Buka link di *Chrome* (Android) atau *Safari* (iPhone).\n' +
+      '2. Klik *"Sudah punya kode akses?"* lalu masukkan kode di atas.\n' +
+      '3. Lanjutkan *Diagnosa Lengkap* (18 soal lagi) supaya peta materi anak akurat 100%.\n' +
+      '4. Kerjakan *Misi Harian 15 menit/hari* + baca *Ruang Belajar* untuk materi yang masih merah.\n\n' +
+      '*Tips Praktis:*\n' +
+      '• *Tambah ke Layar Utama* biar jadi ikon aplikasi & bisa dipakai offline.\n' +
+      '• *Dashboard Orang Tua* (pojok kanan atas): buat PIN 4 angka untuk pantau progres anak.\n' +
+      '• *Pindah HP:* simpan *"Kode Simpan Progres"* di menu Pengaturan.\n\n' +
+      'Jika ada kendala aktivasi, langsung chat saya ya Ayah/Bunda 😊';
+  }
+  var semuaKode = [], filterKode = 'semua', kodeDimuat = false;
+  function tampilKode() {
+    var q = $('cari-kode').value.trim().toLowerCase();
+    var tot = semuaKode.length, aktif = 0, penuh = 0;
+    semuaKode.forEach(function (k) { if (k.jumlah_perangkat >= 2) penuh++; if (k.jumlah_perangkat > 0) aktif++; });
+    $('ringkas-kode').innerHTML = '<span>Total: ' + tot + '</span><span>Belum aktif: ' + (tot - aktif) + '</span><span style="color:#16a34a">Aktif: ' + aktif + '</span><span style="color:#d97706">Penuh (2/2): ' + penuh + '</span>';
+    var list = semuaKode.filter(function (k) {
+      if (filterKode === 'belum' && k.jumlah_perangkat > 0) return false;
+      if (filterKode === 'aktif' && k.jumlah_perangkat === 0) return false;
+      if (q && k.kode.toLowerCase().indexOf(q) < 0 && (k.catatan || '').toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    $('jumlah-kode').textContent = list.length ? 'Menampilkan ' + list.length + ' kode' : 'Tidak ada kode yang cocok.';
+    $('daftar-kode').innerHTML = list.map(function (k) {
+      var stCls = k.jumlah_perangkat >= 2 ? 'st-penuh' : (k.jumlah_perangkat > 0 ? 'st-aktif' : 'st-belum');
+      var stTxt = k.jumlah_perangkat >= 2 ? 'Penuh (2/2)' : (k.jumlah_perangkat > 0 ? 'Aktif (' + k.jumlah_perangkat + '/2)' : 'Belum aktif (0/2)');
+      var wkt = k.aktif_pertama ? '<div class="kecil">Aktif: ' + esc(waktu(k.aktif_pertama)) + (k.jumlah_perangkat > 1 && k.aktif_terakhir ? ' · Terakhir: ' + esc(waktu(k.aktif_terakhir)) : '') + '</div>' : '';
+      var cat = k.catatan ? '<div class="identitas">📝 ' + esc(k.catatan) + '</div>' : '';
+      var rst = k.jumlah_perangkat > 0 ? '<button type="button" class="tipis" data-aksi="reset" data-h="' + esc(k.kode_hash) + '" data-k="' + esc(k.kode) + '">Reset HP</button>' : '';
+      return '<div class="hasil"><span class="kode">' + esc(k.kode) + '</span><span class="lenc ' + stCls + '">' + stTxt + '</span>' + wkt + cat +
+        '<div class="aksi-kode">' +
+        '<button type="button" data-aksi="salin" data-k="' + esc(k.kode) + '">Salin Kode</button>' +
+        '<button type="button" class="tipis" data-aksi="wa" data-k="' + esc(k.kode) + '">Salin Tutorial WA</button>' +
+        '<button type="button" class="tipis" data-aksi="catat" data-h="' + esc(k.kode_hash) + '" data-k="' + esc(k.kode) + '">Catat Pembeli</button>' +
+        rst + '</div></div>';
+    }).join('');
+  }
+  function muatKode() {
+    $('info-kode').style.color = '#64748b'; $('info-kode').textContent = 'Memuat daftar kode...';
+    return rpc('daftar_kode_admin', { p_pin: pin }).then(function (j) {
+      if (j && j.galat) { $('info-kode').style.color = '#dc2626'; $('info-kode').textContent = j.galat; return; }
+      if (!j || !j.data) { $('info-kode').style.color = '#dc2626'; $('info-kode').textContent = 'Tabel kode belum dibuat. Jalankan SQL kode-admin-supabase-300.sql di Supabase.'; return; }
+      semuaKode = j.data; kodeDimuat = true; $('info-kode').textContent = ''; tampilKode();
+    }).catch(function () { $('info-kode').style.color = '#dc2626'; $('info-kode').textContent = 'Gagal memuat daftar kode.'; });
+  }
+  $('daftar-kode').onclick = function (e) {
+    var b = e.target.closest('button[data-aksi]'); if (!b) return;
+    var aksi = b.getAttribute('data-aksi'), k = b.getAttribute('data-k'), h = b.getAttribute('data-h');
+    if (aksi === 'salin') {
+      try { navigator.clipboard.writeText(k); } catch (er) {}
+      $('info-kode').style.color = '#16a34a'; $('info-kode').textContent = 'Kode tersalin ✓ ' + k;
+    } else if (aksi === 'wa') {
+      try { navigator.clipboard.writeText(pesanTutorial(k)); } catch (er) {}
+      $('info-kode').style.color = '#16a34a'; $('info-kode').textContent = 'Pesan tutorial WA tersalin ✓ (' + k + ')';
+    } else if (aksi === 'catat') {
+      var cur = (semuaKode.find(function (x) { return x.kode_hash === h; }) || {}).catatan || '';
+      var baru = prompt('Catatan pembeli untuk ' + k + ' (misal: Ibu Rina - 0812xxx - SD):', cur);
+      if (baru === null) return;
+      rpc('simpan_catatan_kode_admin', { p_pin: pin, p_hash: h, p_catatan: baru.trim() }).then(function (j) {
+        if (j && j.ok) { $('info-kode').style.color = '#16a34a'; $('info-kode').textContent = 'Catatan disimpan ✓'; muatKode(); }
+      });
+    } else if (aksi === 'reset') {
+      if (!confirm('Reset batas perangkat untuk kode ' + k + '? Pembeli bisa aktivasi ulang di HP baru.')) return;
+      rpc('reset_kode_admin', { p_pin: pin, p_hash: h }).then(function (j) {
+        if (j && j.ok) { $('info-kode').style.color = '#16a34a'; $('info-kode').textContent = 'Batas HP di-reset ✓ (' + k + ')'; muatKode(); }
+      });
+    }
+  };
+  document.querySelectorAll('.filter-btn').forEach(function (b) {
+    b.onclick = function () {
+      filterKode = b.getAttribute('data-f');
+      document.querySelectorAll('.filter-btn').forEach(function (x) { x.classList.toggle('aktif', x === b); });
+      tampilKode();
+    };
+  });
+  $('cari-kode').oninput = tampilKode;
+  $('segarkan-kode').onclick = muatKode;
+  $('tab-hasil').onclick = function () {
+    $('tab-hasil').classList.add('aktif'); $('tab-kode').classList.remove('aktif');
+    $('panel-hasil').hidden = false; $('panel-kode').hidden = true;
+  };
+  $('tab-kode').onclick = function () {
+    $('tab-kode').classList.add('aktif'); $('tab-hasil').classList.remove('aktif');
+    $('panel-kode').hidden = false; $('panel-hasil').hidden = true;
+    if (!kodeDimuat) muatKode();
+  };
   function muat() {
     return ambil().then(function (j) {
       if (j && j.galat) { pin = ''; $('isi').hidden = true; $('masuk').hidden = false; $('pesan').textContent = j.galat; return; }
@@ -132,7 +261,7 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
   $('cari').onkeydown = function (e) { if (e.key === 'Enter') muat(); };
   $('salin-sd').onclick = function () { salinLink('sd'); };
   $('salin-smp').onclick = function () { salinLink('smp'); };
-  $('keluar').onclick = function () { pin = ''; $('daftar').innerHTML = ''; $('isi').hidden = true; $('masuk').hidden = false; };
+  $('keluar').onclick = function () { pin = ''; kodeDimuat = false; semuaKode = []; $('daftar').innerHTML = ''; $('daftar-kode').innerHTML = ''; $('isi').hidden = true; $('masuk').hidden = false; };
 })();
 </script>
 </body>
