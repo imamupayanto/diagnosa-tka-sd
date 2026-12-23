@@ -115,7 +115,7 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
       <option value="SD & SMP">SD &amp; SMP</option>
     </select>
     <label for="m-nama">Nama (Orang Tua / Anak)</label>
-    <input id="m-nama" type="text" placeholder="Contoh: Ibu Rina / Ananda Bima">
+    <input id="m-nama" type="text" placeholder="Contoh: Ibu Rina / Bima">
     <label for="m-wa">No. WA</label>
     <input id="m-wa" type="tel" inputmode="numeric" placeholder="081234567890">
     <label for="m-kota">Daerah Asal (Kota/Kab)</label>
@@ -144,7 +144,7 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
     catch (e) { return s; }
   }
   function pesanFU(r) {
-    var nama = r.nama ? 'Ananda ' + r.nama : 'ananda';
+    var nama = r.nama ? r.nama : 'putra/putri Ayah/Bunda';
     var jj = r.jenjang === 'smp' ? 'SMP' : 'SD';
     var t = 'Halo Ayah/Bunda 😊 Saya Kak Zahra dari Dokter TKA.\n\nSaya lihat ' + nama + ' baru saja menyelesaikan Cek Kilat TKA ' + jj + ':\n' +
       '• Matematika: ' + (r.nilai_mat == null ? '-' : r.nilai_mat) + '\n' +
@@ -167,7 +167,7 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
     $('jumlah').textContent = rows.length ? rows.length + ' hasil' + (rows.length >= 300 ? ' (300 terbaru)' : '') : 'Belum ada hasil.';
     $('daftar').innerHTML = rows.map(function (r) {
       function mapel(nama, nilai, b, n) { return n ? '<div><b>' + nama + ': ' + (nilai == null ? '-' : nilai) + '</b><div class="kecil">' + b + ' dari ' + n + ' benar</div></div>' : ''; }
-      var idInfo = [r.nama ? 'Ananda ' + r.nama : '', r.kota || '', r.wa ? 'WA: ' + r.wa : ''].filter(Boolean).join(' · ');
+      var idInfo = [r.nama || '', r.kota || '', r.wa ? 'WA: ' + r.wa : ''].filter(Boolean).join(' · ');
       var waLink = r.wa ? '<div style="margin-top:6px"><a class="btn wa" href="https://wa.me/' + ke62(r.wa) + '?text=' + encodeURIComponent(pesanFU(r)) + '" target="_blank" rel="noopener">💬 Follow-up WA</a></div>' : '';
       return '<div class="hasil"><span class="kode">' + esc(r.kode) + '</span><span class="lenc ' + (r.jenjang === 'smp' ? 'smp">SMP' : 'sd">SD') + '</span>' +
         (r.asal === 'pratinjau' ? '<span class="lenc uji">uji</span>' : '') + '<div class="kecil">' + esc(waktu(r.dibuat)) + '</div>' +

@@ -714,7 +714,7 @@
     return x + "\nKode hasil: " + t.kodeHasil + "\n\nRef: DTK-C";
   }
   function pesanOrtuHasil(t) {
-    var P = S.profil || {}, nama = P.nama || 'Ananda', x = 'Hasil Cek Kilat TKA SD — Ananda ' + nama + (P.kota ? ' (' + P.kota + ')' : '') + ':\n';
+    var P = S.profil || {}, nama = P.nama || 'Siswa', x = 'Hasil Cek Kilat TKA SD — ' + nama + (P.kota ? ' (' + P.kota + ')' : '') + ':\n';
     ['mat', 'bi'].forEach(function (m) {
       var st = E.statusMapel(m);
       if (st && st.p) x += '• ' + TKA.MAPEL[m].nama + ': ' + st.p.nilai + ' (rata-rata nasional ' + Math.round(st.rata) + ')\n';
@@ -1117,7 +1117,7 @@
     },
     bagiSertifikat: function () {
       if (!sertifikatAktif || !TKA.hasilTes || !TKA.hasilTes.buatCanvasSertifikat) return;
-      var teks = 'Sertifikat Sementara Cek Kilat TKA SD — Ananda ' + sertifikatAktif.nama + ' (' + sertifikatAktif.kota + ')\n' +
+      var teks = 'Sertifikat Sementara Cek Kilat TKA SD — ' + sertifikatAktif.nama + ' (' + sertifikatAktif.kota + ')\n' +
         '• Matematika: ' + (sertifikatAktif.nilaiMat != null ? sertifikatAktif.nilaiMat : '-') + '\n' +
         '• B. Indonesia: ' + (sertifikatAktif.nilaiBi != null ? sertifikatAktif.nilaiBi : '-') + '\n' +
         'Cek persiapan TKA di: https://tka.imamupayanto.web.id/landing/';

@@ -48,7 +48,7 @@
       '<div style="text-align:center;border:1.5px dashed #d97706;border-radius:14px;padding:16px 14px;background:rgba(255,255,255,.86)">' +
       '<div style="font-size:.75rem;font-weight:900;letter-spacing:1.2px;color:#b45309;text-transform:uppercase">🏅 Sertifikat Sementara · Cek Kilat TKA ' + jenjang + '</div>' +
       '<div style="font-size:.82rem;color:#64748b;margin-top:8px">Diberikan kepada</div>' +
-      '<div style="font-size:1.35rem;font-weight:900;color:#1e293b;margin-top:2px">Ananda ' + nama + '</div>' +
+      '<div style="font-size:1.35rem;font-weight:900;color:#1e293b;margin-top:2px">' + nama + '</div>' +
       '<div style="font-size:.86rem;font-weight:700;color:#475569">Asal: ' + kota + '</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0">' +
       '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px"><div style="font-size:.75rem;color:#64748b">Matematika</div><div style="font-size:1.35rem;font-weight:900;color:#1d4ed8">' + mat + '</div></div>' +
@@ -91,7 +91,7 @@
     ctx.fillStyle = '#64748b'; ctx.font = '26px sans-serif';
     ctx.fillText('Diberikan kepada:', 540, 430);
     ctx.fillStyle = '#0f172a'; ctx.font = 'bold 58px sans-serif';
-    ctx.fillText('Ananda ' + (o.nama || 'Siswa'), 540, 505);
+    ctx.fillText(o.nama || 'Siswa', 540, 505);
     ctx.fillStyle = '#334155'; ctx.font = 'bold 32px sans-serif';
     ctx.fillText('Asal: ' + (o.kota || 'Indonesia'), 540, 560);
     // Score cards
