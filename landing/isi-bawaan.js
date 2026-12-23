@@ -13,9 +13,9 @@ window.ISI_BAWAAN_LANDING = {
  "wa": {
   "nomor": "6285925777271",
   "pesan": "Halo Kak Zahra, saya mau tanya info & promo Dokter TKA untuk anak saya.",
-  "label": "💬 Ambil Promo / Cek Gratis",
-  "label_harga": "💬 Ambil Promo Rp97rb",
-  "label_melayang": "Tanya di WA"
+  "label": "💬 Hubungi Kami",
+  "label_harga": "💬 Hubungi Kami",
+  "label_melayang": "Hubungi Kami"
  },
  "teks": {
   "kait": "🎓 Nilai TKA kini dipakai untuk jalur prestasi masuk SMP dan SMA",
@@ -56,7 +56,7 @@ window.ISI_BAWAAN_LANDING = {
   },
   {
    "tanya": "Bagaimana cara membayar?",
-   "jawab": "Tekan tombol Ambil Promo Sekarang untuk chat WhatsApp. Anda transfer, lalu menerima kode akses yang membuka program SD dan SMP."
+   "jawab": "Tekan tombol Hubungi Kami untuk chat WhatsApp. Anda transfer, lalu menerima kode akses yang membuka program SD dan SMP."
   },
   {
    "tanya": "Apakah nilainya dijamin naik?",
