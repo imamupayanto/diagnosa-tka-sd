@@ -137,16 +137,21 @@
     }
     return id;
   };
-  H.aktivasiKode = function (hash) {
+  H.aktivasiKode = function (hash, info) {
     var c = TKA.SUPABASE || {}; if (!c.URL || !c.KUNCI || typeof fetch !== 'function') return Promise.resolve({ ok: true, offline: true });
     var h = { apikey: c.KUNCI, 'Content-Type': 'application/json' };
     if (/^eyJ/.test(c.KUNCI)) h.Authorization = 'Bearer ' + c.KUNCI;
-    return fetch(c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/aktivasi_kode', {
-      method: 'POST', headers: h, body: JSON.stringify({ p_hash: hash, p_perangkat: H.idPerangkat() })
-    }).then(function (r) {
-      if (!r.ok) return { ok: true, offline: true };
-      return r.json();
-    }).catch(function () { return { ok: true, offline: true }; });
+    var endpoint = c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/aktivasi_kode';
+    var base = { p_hash: hash, p_perangkat: H.idPerangkat() };
+    var full = info ? Object.assign({}, base, {
+      p_jenjang: info.jenjang || null, p_nama: info.nama || null, p_wa: info.wa || null, p_kota: info.kota || null
+    }) : base;
+    return fetch(endpoint, { method: 'POST', headers: h, body: JSON.stringify(full) })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        if (info) return fetch(endpoint, { method: 'POST', headers: h, body: JSON.stringify(base) }).then(function (r2) { return r2.ok ? r2.json() : { ok: true, offline: true }; });
+        return { ok: true, offline: true };
+      }).catch(function () { return { ok: true, offline: true }; });
   };
   H.simpan = function (d) {
     var c = TKA.SUPABASE || {}; if (!c.URL || !c.KUNCI || typeof fetch !== 'function') return Promise.resolve(false);

@@ -227,14 +227,29 @@
 
   // ---------- kunci akses ----------
   V.kunci = function () {
-    tampil('<div class="tengah"><img class="logo-ikon" src="img/logo.svg" alt=""><h1>Dokter TKA <span class="lencana">SD</span></h1><p>Persiapan 100 hari menuju TKA. Periksa dulu, lalu latihan tepat di bagian yang lemah.</p>' +
-      '<div class="kartu"><label for="kode">Masukkan kode akses</label><input id="kode" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="12">' +
-      '<button class="utama besar" data-act="masuk">Masuk</button><div id="pesan" class="kecil merah-t"></div></div>' +
-      '<p class="kecil">Kode akses didapat setelah pembelian. Satu kode untuk satu anak.</p>' +
+    var P = S.profil || {}, waInit = (TKA.hasilTes && TKA.hasilTes.waRef()) || P.wa || '';
+    tampil('<div class="tengah"><img class="logo-ikon" src="img/logo.svg" alt=""><h1>Dokter TKA <span class="lencana">SD</span></h1><p>Aktifkan kode akses untuk membuka program 100 hari TKA SD.</p>' +
+      '<div class="kartu" style="text-align:left"><label for="kode">Kode akses</label><input id="kode" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" maxlength="12">' +
+      '<label for="k-nama" style="margin-top:10px;display:block">Nama siswa</label><input id="k-nama" placeholder="Contoh: Bima" value="' + esc(P.nama || '') + '">' +
+      '<label for="k-wa" style="margin-top:10px;display:block">No. WA Orang Tua</label><input id="k-wa" type="tel" inputmode="numeric" placeholder="081234567890" value="' + esc(waInit) + '">' +
+      '<label for="k-kota" style="margin-top:10px;display:block">Kota / Daerah asal</label><input id="k-kota" placeholder="Contoh: Surabaya" value="' + esc(P.kota || '') + '">' +
+      '<button class="utama besar" data-act="masuk" style="margin-top:14px">Aktifkan &amp; Masuk</button><div id="pesan" class="kecil merah-t"></div></div>' +
+      '<p class="kecil">1 kode berlaku untuk SD &amp; SMP, maksimal 2 perangkat.</p>' +
       '<p><button class="tipis" data-go="beli">Belum punya kode? Lihat cara membeli</button> <button class="tipis" data-go="beranda">‹ Kembali</button></p>' +
       '<details class="kecil"><summary>Pindah dari perangkat lain?</summary><p>Masukkan kode akses dulu, lalu buka Pengaturan dan tempel kode simpan progres.</p></details>' +
       kartuPembuat() + '<p class="kecil">Bukan produk resmi Kemendikdasmen.</p></div>', false);
     el('kode').addEventListener('keydown', function (e) { if (e.key === 'Enter') aksi.masuk(); });
+  };
+  V.panduanAwal = function () {
+    var nama = esc((S.profil || {}).nama || 'Ananda');
+    tampil('<div class="tengah"><div style="font-size:2.4rem">🎉</div><h1>Akses Penuh Aktif!</h1>' +
+      '<p>Selamat datang, <b>' + nama + '</b>. Program 100 hari <b>Dokter TKA SD</b> sudah terbuka (berlaku juga untuk SMP, maks. 2 perangkat).</p></div>' +
+      '<div class="kartu"><h3>Panduan Singkat Mulai Belajar</h3>' +
+      '<p><b>1. Selesaikan Diagnosa Lengkap (18 soal)</b><br><span class="kecil">Supaya peta materi yang lemah dan kuat keluar 100% akurat.</span></p>' +
+      '<p><b>2. Kerjakan Misi Harian 15 Menit/Hari</b><br><span class="kecil">Sistem otomatis memilihkan latihan dari materi yang paling perlu diperbaiki.</span></p>' +
+      '<p><b>3. Ruang Belajar &amp; Try Out Cetak PDF</b><br><span class="kecil">Pelajari ringkasan materi yang masih merah, dan cetak Try Out jika ingin latihan di kertas.</span></p>' +
+      '<p><b>4. Tips Praktis untuk Ayah/Bunda</b><br><span class="kecil">• <b>Tambah ke Layar Utama</b> (menu Chrome/Safari) biar jadi ikon aplikasi &amp; bisa dipakai offline.<br>• <b>Dashboard Orang Tua</b> (pojok kanan atas): buat PIN 4 angka untuk pantau progres anak.<br>• <b>Pindah HP:</b> simpan <i>Kode Simpan Progres</i> di menu Pengaturan.</span></p>' +
+      '<button class="utama besar" data-go="beranda" style="margin-top:10px">Mulai Belajar Sekarang →</button></div>', false);
   };
 
   // ---------- halaman untuk orang tua calon pembeli ----------
@@ -1056,14 +1071,23 @@
     masuk: function () {
       var k = el('kode').value, h = TKA.cekKode(k), ps = el('pesan');
       if (!h) { if (ps) ps.textContent = 'Kode belum cocok. Periksa lagi huruf dan angkanya (contoh: AB3K-7QXZ).'; return; }
+      var nama = el('k-nama') ? el('k-nama').value.trim() : '';
+      var waRaw = el('k-wa') ? el('k-wa').value.trim() : '';
+      var wa = TKA.hasilTes ? TKA.hasilTes.bersihWA(waRaw) : waRaw.replace(/[^0-9]/g, '');
+      var kota = el('k-kota') ? el('k-kota').value.trim() : '';
+      if (nama.length < 2) { if (ps) ps.textContent = 'Isi nama siswa dulu ya.'; if (el('k-nama')) el('k-nama').focus(); return; }
+      if (TKA.hasilTes && !TKA.hasilTes.validWA(wa)) { if (ps) ps.textContent = 'Isi No. WA Orang Tua yang valid (contoh: 081234567890).'; if (el('k-wa')) el('k-wa').focus(); return; }
+      if (kota.length < 2) { if (ps) ps.textContent = 'Isi kota / daerah asal dulu ya.'; if (el('k-kota')) el('k-kota').focus(); return; }
       if (ps) ps.textContent = 'Memeriksa kode akses...';
       var lanjut = function (res) {
         if (res && res.ok === false) { if (ps) ps.textContent = res.galat || 'Kode ini sudah mencapai batas maksimal 2 perangkat. Hubungi Admin jika ganti HP.'; return; }
+        if (TKA.hasilTes) TKA.hasilTes.simpanWA(wa);
+        S.profil = { nama: nama, kota: kota, wa: wa, sekolah: (S.profil || {}).sekolah || '' };
         S.akses = { h: h, tgl: E.hariIni() }; E.simpan(); TKA.aksesBersama.simpan(h); TKA.lacakOrtu('Purchase', { value: TKA.JUAL.HARGA, currency: 'IDR' }, 'beli-' + String(h).slice(0, 16));
-        try { sessionStorage.removeItem('tka-pembeli'); } catch (e) {} PRATINJAU = false; APP.ke('beranda');
-        konfeti(); bunyi('selesai'); toast('🎉 Program 100 hari terbuka! Selamat belajar, ' + esc((S.profil || {}).nama || 'Ananda') + '.');
+        try { sessionStorage.removeItem('tka-pembeli'); } catch (e) {} PRATINJAU = false; APP.ke('panduanAwal');
+        konfeti(); bunyi('selesai');
       };
-      if (TKA.hasilTes && TKA.hasilTes.aktivasiKode) TKA.hasilTes.aktivasiKode(h).then(lanjut); else lanjut({ ok: true });
+      if (TKA.hasilTes && TKA.hasilTes.aktivasiKode) TKA.hasilTes.aktivasiKode(h, { jenjang: 'SD', nama: nama, wa: wa, kota: kota }).then(lanjut); else lanjut({ ok: true });
     },
     suara: function () { S.bisu = !S.bisu; E.simpan(); var b = el('t-suara'); if (b) b.textContent = S.bisu ? '🔇 Suara mati, ketuk untuk menyalakan' : '🔊 Suara nyala, ketuk untuk mematikan'; if (!S.bisu) bunyi('benar'); },
     simTutup: function () { toast('Simulasi TKA penuh terbuka mulai ' + E.tglIndo(E.tambah(S.tkaTgl, -28)) + '.'); },
