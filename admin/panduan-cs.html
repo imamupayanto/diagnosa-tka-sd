@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panduan &amp; Simulasi CS · Dokter TKA</title>
+<style>
+:root { --biru: #2563eb; --hijau: #16a34a; --kuning: #d97706; --merah: #dc2626; --teks: #0f172a; --abu: #64748b; --garis: #e2e8f0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--teks); background: #f8fafc; line-height: 1.55; }
+.wadah { max-width: 780px; margin: 0 auto; padding: 20px 16px 56px; }
+.hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+h1 { font-size: 1.35rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; }
+h3 { font-size: .95rem; margin: 12px 0 6px; }
+.kecil { font-size: .84rem; color: var(--abu); }
+.kartu { background: #fff; border: 1px solid var(--garis); border-radius: 16px; padding: 16px; margin-top: 14px; box-shadow: 0 1px 2px rgba(15,23,42,.03); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.tabs button { flex: 1; min-width: 120px; font-size: .86rem; font-weight: 700; padding: 10px 10px; border-radius: 12px; border: 1px solid var(--garis); background: #fff; color: var(--teks); cursor: pointer; }
+.tabs button.aktif { background: var(--biru); color: #fff; border-color: var(--biru); }
+.btn, button.aksi { display: inline-block; font-size: .85rem; font-weight: 700; padding: 8px 13px; border-radius: 10px; border: 0; background: var(--biru); color: #fff; cursor: pointer; text-decoration: none; }
+.btn.tipis, button.aksi.tipis { background: #fff; color: var(--teks); border: 1px solid var(--garis); }
+.btn.wa, button.aksi.wa { background: var(--hijau); color: #fff; }
+.promo-box { background: linear-gradient(135deg, #eff6ff, #f0fdf4); border: 1px solid #bfdbfe; border-radius: 14px; padding: 14px; margin-top: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+.step { background: #f8fafc; border: 1px solid var(--garis); border-radius: 12px; padding: 12px; }
+.step b { display: block; margin-bottom: 4px; }
+.tpl { background: #f8fafc; border: 1px solid var(--garis); border-radius: 12px; padding: 12px; margin-top: 10px; }
+.tpl pre { white-space: pre-wrap; font-family: inherit; font-size: .88rem; margin: 6px 0 10px; background: #fff; border: 1px solid var(--garis); border-radius: 10px; padding: 10px 12px; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: .85rem; font-weight: 700; z-index: 99; }
+/* Simulasi Chat WA */
+.sim-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.sim-nav button { font-size: .82rem; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--garis); background: #fff; cursor: pointer; }
+.sim-nav button.aktif { background: #0f172a; color: #fff; border-color: #0f172a; }
+.wa-room { background: #efeae2; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.bub { max-width: 85%; padding: 9px 12px; border-radius: 12px; font-size: .88rem; white-space: pre-wrap; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+.bub.ortu { align-self: flex-start; background: #fff; border-top-left-radius: 4px; }
+.bub.cs { align-self: flex-end; background: #d9fdd3; border-top-right-radius: 4px; }
+.bub small { display: block; font-size: .72rem; color: #64748b; margin-bottom: 2px; font-weight: 700; }
+.catatan-sim { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: .85rem; color: #1e3a8a; }
+details { border-top: 1px solid var(--garis); padding: 10px 0; }
+details:first-of-type { border-top: 0; }
+details summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
+details p { margin: 6px 0 0; font-size: .88rem; color: #334155; }
+.kuis-opsi { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.kuis-opsi button { text-align: left; font-size: .88rem; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--garis); background: #fff; cursor: pointer; }
+.kuis-opsi button.benar { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 700; }
+.kuis-opsi button.salah { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+</style>
+</head>
+<body>
+<div class="wadah">
+  <div class="hdr">
+    <div>
+      <h1>📖 Panduan &amp; Simulasi CS · Dokter TKA</h1>
+      <div class="kecil">Otomatis sinkron dengan harga &amp; promo aktif di sistem.</div>
+    </div>
+    <a class="btn tipis" href="./">← Kembali ke Admin</a>
+  </div>
+
+  <div class="promo-box" id="ringkas-promo">Memuat info promo aktif...</div>
+
+  <div class="tabs">
+    <button type="button" class="aktif" data-tab="sop">📌 SOP &amp; Link</button>
+    <button type="button" data-tab="tpl">💬 Template Chat</button>
+    <button type="button" data-tab="sim">🎭 Simulasi Chat</button>
+    <button type="button" data-tab="faq">🛡️ FAQ &amp; Keberatan</button>
+    <button type="button" data-tab="kuis">✅ Latihan CS</button>
+  </div>
+
+  <div id="p-sop">
+    <div class="kartu">
+      <h2>🔗 Link Penting (1-Klik)</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn" href="./" target="_blank">🔐 Web Admin</a>
+        <a class="btn tipis" href="../landing/" target="_blank">🌐 Landing Page</a>
+        <a class="btn tipis" href="../" target="_blank">🎒 Aplikasi SD</a>
+        <a class="btn tipis" href="../smp/" target="_blank">🎓 Aplikasi SMP</a>
+        <a class="btn tipis" href="../pantau/" target="_blank">👨‍👩‍👧 Portal Pantau Ortu</a>
+      </div>
+    </div>
+
+    <div class="kartu">
+      <h2>🧭 Alur Kerja CS (4 Langkah)</h2>
+      <div class="grid2">
+        <div class="step"><b>1. Balas Chat Pertama (Maks. 5 Menit)</b>Tanyakan anak kelas 6 SD atau 9 SMP, lalu tawarkan <b>Cek Kilat Gratis 12 soal</b> dulu (atau langsung ambil promo). Buat link cek gratis di Web Admin (<i>No. WA Nempel</i>) supaya nomor ortu otomatis tercatat.</div>
+        <div class="step"><b>2. Follow-up Pasca-Tes / Chat Putus</b>Cek tab <b>Hasil Cek Gratis</b> di Web Admin → klik <b>💬 Follow-up WA</b> (nilai &amp; materi lemah otomatis terisi). Tekankan: <i>"ini baru 12 dari 30 soal diagnosa lengkap"</i>.</div>
+        <div class="step"><b>3. Closing &amp; Kirim Kode Akses</b>Setelah transfer masuk, buka Web Admin → tab <b>🔑 Kode Akses</b> → filter <b>Belum Aktif</b> → klik <b>Salin Tutorial WA</b> pada 1 kode teratas → kirim ke pembeli. <b>CS tidak perlu input data pembeli manual</b>, karena pembeli akan isi sendiri saat aktivasi!</div>
+        <div class="step"><b>4. Monitoring, Reset HP &amp; H+7</b>Cek status di tab Kode Akses (<b>Aktif 1/2</b> / <b>Penuh 2/2</b>). Jika pembeli ganti HP &amp; mentok 2 perangkat, klik <b>Reset HP</b>. Di <b>H+7</b>, klik tombol <b>💬 Cek H+7</b> untuk tanya perkembangan &amp; minta testimoni.</div>
+      </div>
+    </div>
+
+    <div class="kartu">
+      <h2>📋 Aturan Utama yang Wajib CS Hafal</h2>
+      <ul style="margin:6px 0 0;padding-left:18px;font-size:.9rem">
+        <li><b>1 Kode = SD &amp; SMP:</b> Pembeli cukup bayar sekali, berlaku sampai hari TKA (tanpa biaya bulanan).</li>
+        <li><b>Maksimal 2 perangkat anak:</b> Misal HP anak + tablet/laptop. <b>Link Pantau Orang Tua (`/pantau/`) tidak mengurangi jatah 2 perangkat.</b></li>
+        <li><b>Bisa dipakai offline:</b> Cukup internet saat buka pertama &amp; aktivasi. Disarankan <i>Tambah ke Layar Utama</i> (Chrome/Safari).</li>
+        <li><b>Garansi 30 hari uang kembali penuh:</b> Jika anak rutin latihan 30 hari dan perkiraan nilai tidak naik.</li>
+        <li><b>Bukan produk resmi pemerintah:</b> Disusun mengikuti kisi-kisi resmi TKA Pusmendik oleh Imam Upayanto, M.Pd.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="p-tpl" hidden>
+    <div class="kartu">
+      <h2>💬 Bank Template Chat WA (Harga Otomatis Update)</h2>
+      <div class="kecil">Klik <b>Salin Pesan</b> lalu paste ke WhatsApp. Ganti bagian di dalam tanda <code>[...]</code>.</div>
+      <div id="daftar-tpl"></div>
+    </div>
+  </div>
+
+  <div id="p-sim" hidden>
+    <div class="kartu">
+      <h2>🎭 Simulasi Percakapan Nyata (5 Skenario)</h2>
+      <div class="kecil" style="margin-bottom:10px">Pelajari cara menjawab yang ramah, singkat, dan mengarahkan ke cek gratis / closing.</div>
+      <div class="sim-nav" id="sim-nav"></div>
+      <div id="sim-isi"></div>
+    </div>
+  </div>
+
+  <div id="p-faq" hidden>
+    <div class="kartu">
+      <h2>🛡️ Penanganan Keberatan &amp; FAQ CS</h2>
+      <div id="daftar-faq"></div>
+    </div>
+  </div>
+
+  <div id="p-kuis" hidden>
+    <div class="kartu">
+      <h2>✅ Latihan CS Baru (5 Skenario)</h2>
+      <div class="kecil">Uji pemahaman sebelum pegang chat customer langsung.</div>
+      <div id="daftar-kuis"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden>Tersalin ✓</div>
+<script src="../js/setelan.js?v=64"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function rp(n) { return 'Rp' + Number(n || 0).toLocaleString('id-ID'); }
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg || 'Tersalin ✓'; t.hidden = false;
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, 1800);
+  }
+  function salin(teks) {
+    try { navigator.clipboard.writeText(teks); } catch (e) {}
+    toast('Pesan tersalin ✓');
+  }
+
+  var p = (window.TKA && TKA.promo) ? TKA.promo() : { harga: 78000, normal: 197000, label: 'Sabtu, 26 Desember 2026 pukul 23.59 WIB', aktif: true };
+  var hrg = rp(p.harga), norm = rp(p.normal), tgl = p.label || '26 Desember 2026';
+  var diskon = p.normal > 0 ? Math.round((1 - p.harga / p.normal) * 100) : 60;
+
+  $('ringkas-promo').innerHTML =
+    '<b>🔥 Info Promo Aktif (Otomatis dari Sistem):</b><br>' +
+    'Harga Promo: <b style="color:#dc2626;font-size:1.05rem">' + hrg + '</b> (Normal <s>' + norm + '</s> · Diskon ' + diskon + '%) · Berlaku s/d <b>' + tgl + '</b><br>' +
+    '<span class="kecil">Sekali bayar sampai hari TKA · 1 kode untuk SD &amp; SMP (maks. 2 perangkat anak) + Link Pantau Orang Tua real-time + Garansi 30 hari.</span>';
+
+  // Tabs
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.onclick = function () {
+      var tab = b.getAttribute('data-tab');
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('aktif', x === b); });
+      ['sop', 'tpl', 'sim', 'faq', 'kuis'].forEach(function (id) { $('p-' + id).hidden = (id !== tab); });
+    };
+  });
+
+  // Templates
+  var templates = [
+    {
+      judul: '1. Balas Chat Pertama (Lead Baru Masuk)',
+      isi: 'Halo Ayah/Bunda 😊 Saya Kak Zahra dari Dokter TKA.\n\nUntuk ananda saat ini kelas 6 SD atau kelas 9 SMP ya?\n\nAyah/Bunda bisa langsung ambil promo ' + hrg + ' (sekali bayar sampai hari TKA + garansi 30 hari), atau mau anak coba Cek Kilat Gratis 12 soal dulu biar tahu kelemahannya? 🙏'
+    },
+    {
+      judul: '2. Kirim Link Cek Gratis (Setelah Tahu SD/SMP)',
+      isi: 'Siap Ayah/Bunda 😊 Ini link Cek Kilat Gratis 12 soal (Matematika + B. Indonesia):\n\n👉 [TEMPEL LINK WA NEMPEL DARI WEB ADMIN]\n\nCukup buka di Chrome/Safari ya (10–15 menit). Nanti hasilnya langsung keluar beserta peta materi yang perlu diperbaiki. Kalau sudah selesai, kabari saya ya 🙏'
+    },
+    {
+      judul: '3. Penawaran Setelah Anak Selesai Tes (Closing)',
+      isi: 'Alhamdulillah hasilnya sudah keluar ya Ayah/Bunda 🙏\n\nYang barusan dikerjakan baru 12 dari 30 soal diagnosa lengkap. Di program penuh Dokter TKA:\n• Diagnosa lengkap 30 soal + peta materi detail\n• Latihan harian 15 menit/hari tepat di materi lemah\n• Ruang Belajar & Try Out cetak PDF\n• Link Pantau Orang Tua real-time dari HP sendiri\n\nMumpung promo ' + hrg + ' (normal ' + norm + ', sekali bayar sampai hari TKA + garansi 30 hari) masih berlaku sampai ' + tgl + ', mau langsung saya bantu aktifkan? 😊'
+    },
+    {
+      judul: '4A. Follow-up H+2 — Cuma WA Awal Belum Jawab',
+      isi: 'Halo Ayah/Bunda 😊 Kemarin sempat tanya info Dokter TKA. Ananda kelas 6 SD atau 9 SMP ya? Kalau mau coba Cek Gratis 12 soal dulu biar kelihatan materi lemahnya, nanti saya kirimkan link-nya 🙏'
+    },
+    {
+      judul: '4B. Follow-up H+2 — Sudah Tes Tapi Belum Balas Lagi',
+      isi: 'Halo Ayah/Bunda 😊 Kemarin ananda sudah sempat coba Cek Kilat TKA ya. Mumpung promo ' + hrg + ' (sekali bayar sampai hari TKA + garansi 30 hari) masih aktif sampai ' + tgl + ', mau dilanjut ke program lengkap supaya materi lemahnya bisa dikejar dari sekarang? 🙏'
+    },
+    {
+      judul: '4C. Follow-up H+2 — Sempat Ngobrol Lalu Putus',
+      isi: 'Halo Ayah/Bunda 😊 Izin follow-up obrolan kita kemarin soal Dokter TKA. Promo ' + hrg + ' (sekali bayar, dapat SD & SMP + Pantau Orang Tua real-time) tinggal sampai ' + tgl + '. Kalau ada yang masih ingin ditanyakan, silakan ya 🙏'
+    },
+    {
+      judul: '5. Kirim Akses Setelah Transfer (Atau Pakai Tombol "Salin Tutorial WA" di Admin)',
+      isi: 'Alhamdulillah, terima kasih Ayah/Bunda 🙏\nBerikut akses penuh *Dokter TKA*:\n\n🔑 *Kode Akses:* [KODE-AKSES]\n🌐 *Link Anak (SD):* https://tka.imamupayanto.web.id\n🌐 *Link Anak (SMP):* https://tka.imamupayanto.web.id/smp/\n👨‍👩‍👧 *Link Pantau Orang Tua:* https://tka.imamupayanto.web.id/pantau/?kode=[KODE-AKSES]\n\n*Cara Mulai:*\n1. Di HP anak, buka link SD/SMP lewat *Chrome/Safari* → klik *"Sudah punya kode akses?"* → masukkan kode & data singkat anak.\n2. Di HP Ayah/Bunda, cukup simpan *Link Pantau Orang Tua* di atas untuk memantau perkembangan anak kapan saja tanpa pinjam HP anak.\n\nJika ada kendala, langsung chat saya ya Ayah/Bunda 😊'
+    },
+    {
+      judul: '6. Follow-up H+7 (Tanya Perkembangan + Minta Testimoni)',
+      isi: 'Halo Ayah/Bunda 😊 Saya Kak Zahra dari Dokter TKA.\n\nGimana perkembangan belajar ananda seminggu ini pakai Dokter TKA? Ada materi yang masih sulit?\n\nKalau dirasa bermanfaat, boleh minta testimoni singkatnya ya Ayah/Bunda untuk semangat kami 🙏'
+    }
+  ];
+  $('daftar-tpl').innerHTML = templates.map(function (t, i) {
+    return '<div class="tpl"><b>' + t.judul + '</b><pre>' + t.isi + '</pre><button type="button" class="aksi wa" data-copy="' + i + '">📋 Salin Pesan</button></div>';
+  }).join('');
+  $('daftar-tpl').onclick = function (e) {
+    var b = e.target.closest('button[data-copy]');
+    if (b) salin(templates[Number(b.getAttribute('data-copy'))].isi);
+  };
+
+  // Simulasi Chat
+  var sims = [
+    {
+      nama: '1. Lead Baru → Cek Gratis',
+      catatan: 'Kunci: Jangan langsung kirim teks panjang. Tanya dulu SD/SMP, lalu tawarkan Cek Gratis pakai Link WA Nempel dari Web Admin.',
+      chat: [
+        { p: 'ortu', t: 'Halo Kak Zahra, saya mau tanya info & promo Dokter TKA untuk anak saya.' },
+        { p: 'cs', t: 'Halo Ayah/Bunda 😊 Untuk ananda saat ini kelas 6 SD atau kelas 9 SMP ya?\n\nAyah/Bunda bisa langsung ambil promo ' + hrg + ' (sekali bayar sampai hari TKA), atau mau anak coba Cek Kilat Gratis 12 soal dulu biar tahu kelemahannya? 🙏' },
+        { p: 'ortu', t: 'Kelas 6 SD kak. Boleh coba cek gratis dulu ya' },
+        { p: 'cs', t: 'Siap Bunda 😊 Ini link Cek Kilat Gratis TKA SD:\nhttps://tka.imamupayanto.web.id/?pembeli&wa=0812xxx\n\nBuka di Chrome/Safari ya (10–15 menit). Nanti hasilnya langsung keluar beserta materi yang masih lemah. Kalau sudah selesai kabari saya ya 🙏' }
+      ]
+    },
+    {
+      nama: '2. Pasca-Tes → Closing',
+      catatan: 'Kunci: Sebutkan hasil nyata anak, tekankan bahwa 12 soal baru permulaan (dari 30 soal diagnosa lengkap), lalu arahkan ke promo + garansi 30 hari.',
+      chat: [
+        { p: 'ortu', t: 'Sudah selesai kak, nilai Mat 58, B. Indo 75. Ternyata pecahan & soal cerita masih lemah.' },
+        { p: 'cs', t: 'Alhamdulillah cepat ketahuan ya Bunda 😊 Itu baru 12 dari 30 soal diagnosa lengkap.\n\nDi program penuh Dokter TKA, sistem langsung buatkan Misi Harian 15 menit khusus memperbaiki pecahan & soal cerita, plus Bunda dapat Link Pantau real-time dari HP sendiri.' },
+        { p: 'ortu', t: 'Biayanya berapa ya kak? Bulanan?' },
+        { p: 'cs', t: 'Bukan bulanan Bunda, cukup SEKALI BAYAR ' + hrg + ' (normal ' + norm + ') sampai hari TKA, sudah dapat SD & SMP + garansi 30 hari uang kembali jika nilai tidak naik.\n\nMau saya kirimkan nomor rekeningnya untuk aktivasi sekarang? 😊' }
+      ]
+    },
+    {
+      nama: '3. Keberatan: App Gratis',
+      catatan: 'Kunci: Jangan menjelekkan app lain secara emosional. Fokus pada 3 pembeda nyata: bebas iklan, diagnosa + resep latihan personal, dan Pantau Orang Tua real-time.',
+      chat: [
+        { p: 'ortu', t: 'Bedanya apa kak sama web/app soal gratis di Google?' },
+        { p: 'cs', t: 'Pertanyaan bagus Bunda 😊 Bedanya di 3 hal:\n1. App gratis biasanya full iklan & cuma lempar soal acak—anak gak tahu kenapa salah.\n2. Dokter TKA bebas iklan, mendeteksi pola kesalahan anak, lalu mengulang soal lemahnya 15 menit/hari sampai paham + ada Ruang Belajar.\n3. Bunda dapat Link Pantau real-time dari HP sendiri.\n\nCukup sekali bayar ' + hrg + ' (lebih murah dari 1x les privat) + garansi 30 hari. Mau coba cek gratis 12 soal dulu Bunda? 🙏' }
+      ]
+    },
+    {
+      nama: '4. Keberatan: Anak Sudah Les',
+      catatan: 'Kunci: Posisikan Dokter TKA sebagai pelengkap latihan harian 15 menit di rumah (hari tanpa les) + bahan evaluasi untuk guru les.',
+      chat: [
+        { p: 'ortu', t: 'Anak saya sudah ikut les privat seminggu 2x kak, masih perlu?' },
+        { p: 'cs', t: 'Justru cocok banget Bunda 😊 Dokter TKA bukan pengganti guru les, tapi pelengkap 15 menit/hari di hari tanpa les supaya materi nggak lupa.\n\nPeta materi lemahnya juga bisa ditunjukkan ke guru les supaya fokus ngajarnya makin tepat sasaran. Sekali bayar ' + hrg + ' saja sampai hari TKA 🙏' }
+      ]
+    },
+    {
+      nama: '5. After-Sales: Ganti HP / Pantau Ortu',
+      catatan: 'Kunci: Untuk ganti HP mentok 2 perangkat, CS tinggal klik "Reset HP" di Web Admin → tab Kode Akses. Untuk pantau ortu, kirim link /pantau/?kode=...',
+      chat: [
+        { p: 'ortu', t: 'Kak, HP anak kemarin rusak jadi pindah HP baru. Pas masukin kode muncul batas maksimal 2 perangkat.' },
+        { p: 'cs', t: 'Baik Bunda, tenang saja 😊 Boleh infokan kode aksesnya? Langsung saya reset batas perangkatnya sekarang.' },
+        { p: 'ortu', t: 'A45X-7PMH kak' },
+        { p: 'cs', t: 'Sudah saya reset ya Bunda 👍 Silakan langsung masukkan ulang kode A45X-7PMH di HP barunya.\n\nOh ya, untuk pantau dari HP Bunda sendiri tetap pakai link khusus ini ya (tidak mengurangi jatah perangkat anak):\nhttps://tka.imamupayanto.web.id/pantau/?kode=A45X-7PMH 😊' }
+      ]
+    }
+  ];
+  function tampilSim(idx) {
+    document.querySelectorAll('#sim-nav button').forEach(function (b, i) { b.classList.toggle('aktif', i === idx); });
+    var s = sims[idx];
+    $('sim-isi').innerHTML = '<div class="wa-room">' + s.chat.map(function (m) {
+      return '<div class="bub ' + m.p + '"><small>' + (m.p === 'ortu' ? 'Orang Tua' : 'CS (Kak Zahra)') + '</small>' + m.t + '</div>';
+    }).join('') + '</div><div class="catatan-sim">💡 <b>Pelajaran Skenario:</b> ' + s.catatan + '</div>';
+  }
+  $('sim-nav').innerHTML = sims.map(function (s, i) { return '<button type="button" data-i="' + i + '">' + s.nama + '</button>'; }).join('');
+  $('sim-nav').onclick = function (e) { var b = e.target.closest('button[data-i]'); if (b) tampilSim(Number(b.getAttribute('data-i'))); };
+  tampilSim(0);
+
+  // FAQ
+  var faqs = [
+    ['Bagaimana cara orang tua memantau anak?', 'Ada 2 cara: (1) Dari HP orang tua sendiri lewat Link Pantau Orang Tua (/pantau/?kode=...) — real-time, tanpa pinjam HP anak, dan tidak mengurangi jatah 2 perangkat. (2) Dari HP anak lewat menu Dashboard Orang Tua (PIN 4 angka).'],
+    ['Pembeli lupa PIN Dashboard Orang Tua di HP anak?', 'Minta pembeli masukkan ulang kode aksesnya, PIN akan bisa dibuat ulang tanpa menghapus progres belajar.'],
+    ['Apakah butuh internet / kuota terus?', 'Hanya saat pertama buka, aktivasi kode, dan sinkronisasi laporan ke HP orang tua. Latihan harian & try out tetap bisa dipakai offline.'],
+    ['Bisa dipakai untuk kakak-adik (SD & SMP)?', '1 kode memang membuka akses SD & SMP sekaligus (maks. 2 perangkat), tapi untuk hasil diagnosa & laporan pantau yang rapi disarankan 1 kode untuk 1 anak.'],
+    ['Bagaimana cara klaim garansi 30 hari?', 'Jika anak rutin mengerjakan Misi Harian minimal 30 hari dan perkiraan nilai di tes kemajuan tidak naik, pembeli cukup kirim tangkapan layar laporan perkembangan — uang kembali 100%.']
+  ];
+  $('daftar-faq').innerHTML = faqs.map(function (f) { return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'; }).join('');
+
+  // Kuis Mini CS
+  var kuis = [
+    {
+      t: '1. Ada pembeli baru saja transfer. Apa yang harus CS lakukan di Web Admin?',
+      o: [
+        { k: 'Input manual nama, kota, dan WA pembeli dulu baru kasih kode', b: false },
+        { k: 'Ambil 1 kode Belum Aktif → klik "Salin Tutorial WA" → kirim ke pembeli (pembeli isi data sendiri saat aktivasi)', b: true },
+        { k: 'Kirim link Landing Page saja', b: false }
+      ],
+      j: 'Benar! Sistem sudah otomatis: pembeli mengisi data saat aktivasi dan otomatis muncul di Web Admin.'
+    },
+    {
+      t: '2. Orang tua membuka Link Pantau (/pantau/?kode=...) di HP sendiri. Apakah itu mengurangi jatah 2 perangkat anak?',
+      o: [
+        { k: 'Ya, jadi anak tinggal sisa 1 perangkat', b: false },
+        { k: 'Tidak, Link Pantau khusus mode baca di HP orang tua dan tidak mengurangi jatah perangkat anak', b: true }
+      ],
+      j: 'Tepat! Link Pantau Orang Tua tidak memakan kuota 2 perangkat anak.'
+    },
+    {
+      t: '3. Pembeli jujur ganti HP baru dan muncul pesan "maksimal 2 perangkat". Apa tindakan CS?',
+      o: [
+        { k: 'Minta pembeli beli kode baru lagi', b: false },
+        { k: 'Buka Web Admin → tab Kode Akses → cari kodenya → klik "Reset HP"', b: true }
+      ],
+      j: 'Benar! Klik Reset HP di Web Admin agar pembeli bisa aktivasi ulang di HP barunya.'
+    },
+    {
+      t: '4. Orang tua bertanya: "Kenapa harus bayar ' + hrg + ' kalau ada app soal gratis?" Jawaban terbaik?',
+      o: [
+        { k: 'Jelaskan 3 pembeda: bebas iklan, diagnosa + resep latihan personal 15 menit/hari, dan Pantau Orang Tua real-time + garansi 30 hari', b: true },
+        { k: 'Bilang saja app gratis semuanya jelek', b: false }
+      ],
+      j: 'Mantap! Selalu jawab sopan & fokus pada manfaat nyata bagi anak dan orang tua.'
+    },
+    {
+      t: '5. Kapan CS perlu follow-up pembeli yang sudah aktif untuk minta testimoni?',
+      o: [
+        { k: 'Langsung 5 menit setelah transfer', b: false },
+        { k: 'Di H+7 setelah aktivasi (bisa 1-klik tombol "Cek H+7" di Web Admin)', b: true }
+      ],
+      j: 'Tepat! Di H+7 anak sudah merasakan manfaatnya sehingga testimoni lebih jujur & kuat.'
+    }
+  ];
+  $('daftar-kuis').innerHTML = kuis.map(function (q, qi) {
+    return '<div class="tpl"><b>' + q.t + '</b><div class="kuis-opsi">' +
+      q.o.map(function (op, oi) { return '<button type="button" data-q="' + qi + '" data-o="' + oi + '">' + op.k + '</button>'; }).join('') +
+      '</div><div class="kecil" id="kj-' + qi + '" style="margin-top:6px"></div></div>';
+  }).join('');
+  $('daftar-kuis').onclick = function (e) {
+    var b = e.target.closest('button[data-q]'); if (!b) return;
+    var qi = Number(b.getAttribute('data-q')), oi = Number(b.getAttribute('data-o')), q = kuis[qi];
+    var parent = b.parentElement;
+    parent.querySelectorAll('button').forEach(function (x) { x.classList.remove('benar', 'salah'); });
+    if (q.o[oi].b) { b.classList.add('benar'); $('kj-' + qi).style.color = '#16a34a'; $('kj-' + qi).textContent = '✅ ' + q.j; }
+    else { b.classList.add('salah'); $('kj-' + qi).style.color = '#dc2626'; $('kj-' + qi).textContent = '❌ Kurang tepat, coba pilih jawaban lain.'; }
+  };
+})();
+</script>
+</body>
+</html>
