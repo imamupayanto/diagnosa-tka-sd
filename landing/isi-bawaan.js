@@ -2,7 +2,7 @@
    Dipakai halaman admin landing saat isi di Supabase masih kosong. */
 window.ISI_BAWAAN_LANDING = {
  "promo": {
-  "harga": 97000,
+  "harga": 78000,
   "normal": 197000,
   "kuota": 100,
   "terjual": 0,
