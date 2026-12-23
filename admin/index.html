@@ -37,6 +37,12 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
 .ringkas span { background: #f1f5f9; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
 .filter-btn { font-size: .82rem; padding: 6px 12px; margin-top: 0; background: #fff; color: var(--teks); border: 1px solid var(--garis); }
 .filter-btn.aktif { background: #0f172a; color: #fff; border-color: #0f172a; }
+.sdsmp { background: #7c3aed; }
+.modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.modal-bg[hidden] { display: none; }
+.modal-box { background: #fff; border-radius: 14px; padding: 18px; width: 100%; max-width: 420px; }
+.modal-box label { display: block; font-size: .85rem; font-weight: 700; margin-top: 10px; margin-bottom: 4px; }
+.modal-box input, .modal-box select { width: 100%; font-size: .95rem; padding: 10px 12px; border: 1px solid var(--garis); border-radius: 10px; }
 </style>
 </head>
 <body>
@@ -98,6 +104,29 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
     </div>
   </div>
 </div>
+
+<div class="modal-bg" id="modal-catat" hidden>
+  <div class="modal-box">
+    <b id="modal-judul">Catat Pembeli</b>
+    <label for="m-jenjang">Jenjang</label>
+    <select id="m-jenjang">
+      <option value="SD">SD</option>
+      <option value="SMP">SMP</option>
+      <option value="SD & SMP">SD &amp; SMP</option>
+    </select>
+    <label for="m-nama">Nama (Orang Tua / Anak)</label>
+    <input id="m-nama" type="text" placeholder="Contoh: Ibu Rina / Ananda Bima">
+    <label for="m-wa">No. WA</label>
+    <input id="m-wa" type="tel" inputmode="numeric" placeholder="081234567890">
+    <label for="m-kota">Daerah Asal (Kota/Kab)</label>
+    <input id="m-kota" type="text" placeholder="Contoh: Surabaya">
+    <div class="baris" style="margin-top:14px;justify-content:flex-end">
+      <button type="button" class="tipis" id="m-batal" style="margin-top:0">Batal</button>
+      <button type="button" id="m-simpan" style="margin-top:0">Simpan</button>
+    </div>
+  </div>
+</div>
+
 <script src="../js/setelan.js"></script>
 <script>
 (function () {
@@ -172,7 +201,18 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
       '• *Pindah HP:* simpan *"Kode Simpan Progres"* di menu Pengaturan.\n\n' +
       'Jika ada kendala aktivasi, langsung chat saya ya Ayah/Bunda 😊';
   }
-  var semuaKode = [], filterKode = 'semua', kodeDimuat = false;
+  function parseCatatan(s) {
+    if (!s) return { jenjang: '', nama: '', wa: '', kota: '' };
+    try {
+      var o = JSON.parse(s);
+      if (o && typeof o === 'object') return { jenjang: o.jenjang || '', nama: o.nama || '', wa: o.wa || '', kota: o.kota || '' };
+    } catch (e) {}
+    return { jenjang: '', nama: String(s), wa: '', kota: '' };
+  }
+  function pesanH7(nama) {
+    return 'Halo Ayah/Bunda' + (nama ? ' ' + nama : '') + ' 😊 Saya Kak Zahra dari Dokter TKA.\n\nGimana perkembangan belajar ananda seminggu ini pakai Dokter TKA? Ada materi yang masih sulit?\n\nKalau dirasa bermanfaat, boleh minta testimoni singkatnya ya Ayah/Bunda untuk semangat kami 🙏';
+  }
+  var semuaKode = [], filterKode = 'semua', kodeDimuat = false, editHash = '', editKode = '';
   function tampilKode() {
     var q = $('cari-kode').value.trim().toLowerCase();
     var tot = semuaKode.length, aktif = 0, penuh = 0;
@@ -181,22 +221,31 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
     var list = semuaKode.filter(function (k) {
       if (filterKode === 'belum' && k.jumlah_perangkat > 0) return false;
       if (filterKode === 'aktif' && k.jumlah_perangkat === 0) return false;
-      if (q && k.kode.toLowerCase().indexOf(q) < 0 && (k.catatan || '').toLowerCase().indexOf(q) < 0) return false;
+      if (q) {
+        var c = parseCatatan(k.catatan);
+        var hay = (k.kode + ' ' + c.jenjang + ' ' + c.nama + ' ' + c.wa + ' ' + c.kota).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
       return true;
     });
     $('jumlah-kode').textContent = list.length ? 'Menampilkan ' + list.length + ' kode' : 'Tidak ada kode yang cocok.';
     $('daftar-kode').innerHTML = list.map(function (k) {
+      var c = parseCatatan(k.catatan);
       var stCls = k.jumlah_perangkat >= 2 ? 'st-penuh' : (k.jumlah_perangkat > 0 ? 'st-aktif' : 'st-belum');
       var stTxt = k.jumlah_perangkat >= 2 ? 'Penuh (2/2)' : (k.jumlah_perangkat > 0 ? 'Aktif (' + k.jumlah_perangkat + '/2)' : 'Belum aktif (0/2)');
+      var jjBadge = c.jenjang ? '<span class="lenc ' + (c.jenjang === 'SMP' ? 'smp' : (c.jenjang === 'SD' ? 'sd' : 'sdsmp')) + '">' + esc(c.jenjang) + '</span>' : '';
       var wkt = k.aktif_pertama ? '<div class="kecil">Aktif: ' + esc(waktu(k.aktif_pertama)) + (k.jumlah_perangkat > 1 && k.aktif_terakhir ? ' · Terakhir: ' + esc(waktu(k.aktif_terakhir)) : '') + '</div>' : '';
-      var cat = k.catatan ? '<div class="identitas">📝 ' + esc(k.catatan) + '</div>' : '';
+      var idInfo = [c.nama, c.kota, c.wa ? 'WA: ' + c.wa : ''].filter(Boolean).join(' · ');
+      var cat = idInfo ? '<div class="identitas">👤 ' + esc(idInfo) + '</div>' : '';
+      var waBtns = c.wa ? '<a class="btn wa" style="margin-top:0;font-size:.8rem;padding:6px 10px" href="https://wa.me/' + ke62(c.wa) + '?text=' + encodeURIComponent(pesanTutorial(k.kode)) + '" target="_blank" rel="noopener">💬 Kirim Tutorial WA</a>' +
+        '<a class="btn tipis" style="margin-top:0;font-size:.8rem;padding:6px 10px" href="https://wa.me/' + ke62(c.wa) + '?text=' + encodeURIComponent(pesanH7(c.nama)) + '" target="_blank" rel="noopener">💬 Cek H+7</a>' : '';
       var rst = k.jumlah_perangkat > 0 ? '<button type="button" class="tipis" data-aksi="reset" data-h="' + esc(k.kode_hash) + '" data-k="' + esc(k.kode) + '">Reset HP</button>' : '';
-      return '<div class="hasil"><span class="kode">' + esc(k.kode) + '</span><span class="lenc ' + stCls + '">' + stTxt + '</span>' + wkt + cat +
+      return '<div class="hasil"><span class="kode">' + esc(k.kode) + '</span>' + jjBadge + '<span class="lenc ' + stCls + '">' + stTxt + '</span>' + wkt + cat +
         '<div class="aksi-kode">' +
         '<button type="button" data-aksi="salin" data-k="' + esc(k.kode) + '">Salin Kode</button>' +
         '<button type="button" class="tipis" data-aksi="wa" data-k="' + esc(k.kode) + '">Salin Tutorial WA</button>' +
         '<button type="button" class="tipis" data-aksi="catat" data-h="' + esc(k.kode_hash) + '" data-k="' + esc(k.kode) + '">Catat Pembeli</button>' +
-        rst + '</div></div>';
+        waBtns + rst + '</div></div>';
     }).join('');
   }
   function muatKode() {
@@ -217,18 +266,36 @@ a.btn.wa { background: #16a34a; color: #fff; font-size: .85rem; padding: 8px 12p
       try { navigator.clipboard.writeText(pesanTutorial(k)); } catch (er) {}
       $('info-kode').style.color = '#16a34a'; $('info-kode').textContent = 'Pesan tutorial WA tersalin ✓ (' + k + ')';
     } else if (aksi === 'catat') {
-      var cur = (semuaKode.find(function (x) { return x.kode_hash === h; }) || {}).catatan || '';
-      var baru = prompt('Catatan pembeli untuk ' + k + ' (misal: Ibu Rina - 0812xxx - SD):', cur);
-      if (baru === null) return;
-      rpc('simpan_catatan_kode_admin', { p_pin: pin, p_hash: h, p_catatan: baru.trim() }).then(function (j) {
-        if (j && j.ok) { $('info-kode').style.color = '#16a34a'; $('info-kode').textContent = 'Catatan disimpan ✓'; muatKode(); }
-      });
+      var cur = parseCatatan((semuaKode.find(function (x) { return x.kode_hash === h; }) || {}).catatan || '');
+      editHash = h; editKode = k;
+      $('modal-judul').textContent = 'Catat Pembeli · ' + k;
+      $('m-jenjang').value = cur.jenjang || 'SD';
+      $('m-nama').value = cur.nama || '';
+      $('m-wa').value = cur.wa || '';
+      $('m-kota').value = cur.kota || '';
+      $('modal-catat').hidden = false;
+      $('m-nama').focus();
     } else if (aksi === 'reset') {
       if (!confirm('Reset batas perangkat untuk kode ' + k + '? Pembeli bisa aktivasi ulang di HP baru.')) return;
       rpc('reset_kode_admin', { p_pin: pin, p_hash: h }).then(function (j) {
         if (j && j.ok) { $('info-kode').style.color = '#16a34a'; $('info-kode').textContent = 'Batas HP di-reset ✓ (' + k + ')'; muatKode(); }
       });
     }
+  };
+  $('m-batal').onclick = function () { $('modal-catat').hidden = true; };
+  $('modal-catat').onclick = function (e) { if (e.target === $('modal-catat')) $('modal-catat').hidden = true; };
+  $('m-simpan').onclick = function () {
+    var payload = {
+      jenjang: $('m-jenjang').value,
+      nama: $('m-nama').value.trim(),
+      wa: bersihWA($('m-wa').value),
+      kota: $('m-kota').value.trim()
+    };
+    var teks = (!payload.nama && !payload.wa && !payload.kota) ? '' : JSON.stringify(payload);
+    $('modal-catat').hidden = true;
+    rpc('simpan_catatan_kode_admin', { p_pin: pin, p_hash: editHash, p_catatan: teks }).then(function (j) {
+      if (j && j.ok) { $('info-kode').style.color = '#16a34a'; $('info-kode').textContent = 'Data pembeli disimpan ✓ (' + editKode + ')'; muatKode(); }
+    });
   };
   document.querySelectorAll('.filter-btn').forEach(function (b) {
     b.onclick = function () {
