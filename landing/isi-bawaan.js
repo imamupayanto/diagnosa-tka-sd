@@ -15,7 +15,7 @@ window.ISI_BAWAAN_LANDING = {
   "pesan": "Halo Kak Zahra, saya mau tanya info & promo Dokter TKA untuk anak saya.",
   "label": "💬 Hubungi Kami",
   "label_harga": "💬 Hubungi Kami",
-  "label_melayang": "Hubungi Kami"
+  "label_melayang": "Tanya di WA"
  },
  "teks": {
   "kait": "🎓 Nilai TKA kini dipakai untuk jalur prestasi masuk SMP dan SMA",
