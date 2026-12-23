@@ -521,11 +521,11 @@ footer { padding: 24px 0 110px; text-align: center; }
     var pr = isi.promo || {}, wa = isi.wa || {}, tk = isi.teks || {}, tp = isi.tampil || {}, gb = isi.gambar || {};
     if (J) {
       if (angka(pr.normal) && pr.normal > 0) J.HARGA_NORMAL = pr.normal;
-      if (angka(pr.harga) && pr.harga > 0) J.PROMO.HARGA = pr.harga;
-      if (angka(pr.kuota)) J.PROMO.KUOTA = pr.kuota;
-      if (angka(pr.terjual)) J.PROMO.TERJUAL = pr.terjual;
       var tPr = ada(pr.sampai) ? Date.parse(pr.sampai) : NaN, tDef = Date.parse(J.PROMO.SAMPAI);
       if (!isNaN(tPr) && (isNaN(tDef) || tPr >= tDef)) {
+        if (angka(pr.harga) && pr.harga > 0) J.PROMO.HARGA = pr.harga;
+        if (angka(pr.kuota)) J.PROMO.KUOTA = pr.kuota;
+        if (angka(pr.terjual)) J.PROMO.TERJUAL = pr.terjual;
         J.PROMO.SAMPAI = pr.sampai;
         if (ada(pr.label)) J.PROMO.LABEL = pr.label;
       }
