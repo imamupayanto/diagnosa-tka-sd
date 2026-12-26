@@ -15,7 +15,7 @@ Aplikasi berjalan sebagai web statis (HTML, CSS, JavaScript) di GitHub Pages den
 | **Web Admin** | `/admin/` | Dashboard terlindungi PIN: hasil cek gratis, link generator WA, & kelola kode akses |
 | **Panduan & Simulasi CS** | `/admin/panduan-cs.html` | SOP CS, bank template WA (auto-update harga), 5 simulasi chat, FAQ, & kuis CS baru |
 
-## Perkembangan & Fitur Saat Ini (`sw.js` versi `tkasd-64`)
+## Perkembangan & Fitur Saat Ini (`sw.js` versi `tkasd-65`)
 
 - **Cek Kilat Gratis & Sertifikat Sementara:**
   - 12 soal awal (Matematika + B. Indonesia HOTS) dengan 1 pelajaran contoh gratis.

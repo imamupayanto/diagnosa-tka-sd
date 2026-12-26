@@ -69,7 +69,7 @@ details summary { cursor: pointer; font-size: .84rem; font-weight: 700; color: v
   <div id="layar-utama" hidden>
     <div id="konten"></div>
     <div class="kartu" style="text-align:center">
-      <div class="kecil" style="margin-bottom:10px">Ada kendala atau ingin konsultasi perkembangan ananda?</div>
+      <div class="kecil" style="margin-bottom:10px">Ada kendala atau ingin konsultasi perkembangan anak?</div>
       <a id="btn-wa" class="btn wa penuh" target="_blank" rel="noopener">💬 Hubungi Admin Kak Zahra</a>
       <div class="baris" style="margin-top:10px;justify-content:center">
         <button type="button" class="tipis" id="btn-segarkan">🔄 Segarkan Data</button>
@@ -127,7 +127,7 @@ details summary { cursor: pointer; font-size: .84rem; font-weight: 700; color: v
       : '<div class="status-pill st-wait">🟡 Belum belajar hari ini</div>';
     var fokusHtml = (d.fokus && d.fokus.length)
       ? d.fokus.map(function (f) { return '<div class="fokus-item"><b>' + esc(f.nama) + '</b><div class="kecil">' + esc(f.mapel) + ' · masih perlu latihan rutin</div></div>'; }).join('') +
-        '<div class="saran">💡 <b>Saran untuk Ayah/Bunda:</b> Ingatkan ananda buka <b>Ruang Belajar</b> untuk materi di atas 5 menit sebelum mengerjakan Misi Harian.</div>'
+        '<div class="saran">💡 <b>Saran untuk Ayah/Bunda:</b> Ingatkan anak buka <b>Ruang Belajar</b> untuk materi di atas 5 menit sebelum mengerjakan Misi Harian.</div>'
       : '<div class="kecil">Belum ada materi merah atau diagnosa lengkap belum diselesaikan.</div>';
     var riwHtml = (d.riwayat && d.riwayat.length)
       ? d.riwayat.map(function (r) {
@@ -136,7 +136,7 @@ details summary { cursor: pointer; font-size: .84rem; font-weight: 700; color: v
       : '<div class="kecil">Belum ada riwayat tes/misi yang tercatat.</div>';
 
     return '<div class="kartu">' +
-      '<div style="font-size:1.15rem;font-weight:800">' + esc(d.nama || 'Ananda') + '<span class="lenc ' + (jj === 'SMP' ? 'smp' : 'sd') + '">' + jj + '</span></div>' +
+      '<div style="font-size:1.15rem;font-weight:800">' + esc(d.nama || 'Siswa') + '<span class="lenc ' + (jj === 'SMP' ? 'smp' : 'sd') + '">' + jj + '</span></div>' +
       pill +
       '<div class="kecil" style="margin-top:6px">Terakhir sinkron: ' + esc(waktuIndo(row.diperbarui)) + '</div>' +
       '<div class="grid3">' +
@@ -157,7 +157,7 @@ details summary { cursor: pointer; font-size: .84rem; font-weight: 700; color: v
     }
     kodeAktif = kode.toUpperCase().trim();
     try { localStorage.setItem(LS_KEY, kodeAktif); } catch (e) {}
-    $('pesan').textContent = 'Memuat perkembangan ananda...';
+    $('pesan').textContent = 'Memuat perkembangan belajar...';
     var c = TKA.SUPABASE || {}, hdr = { apikey: c.KUNCI, 'Content-Type': 'application/json' };
     if (/^eyJ/.test(c.KUNCI)) hdr.Authorization = 'Bearer ' + c.KUNCI;
     fetch(c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/lihat_progres_anak', {
@@ -165,9 +165,9 @@ details summary { cursor: pointer; font-size: .84rem; font-weight: 700; color: v
     }).then(function (r) { return r.json(); }).then(function (j) {
       $('layar-masuk').hidden = true; $('layar-utama').hidden = false; $('pesan').textContent = '';
       var waNum = (TKA.JUAL && TKA.JUAL.WA) || '6285925777271';
-      $('btn-wa').href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent('Halo Kak Zahra, saya orang tua pengguna Dokter TKA (kode ' + kodeAktif + '), ingin konsultasi perkembangan ananda.');
+      $('btn-wa').href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent('Halo Kak Zahra, saya orang tua pengguna Dokter TKA (kode ' + kodeAktif + '), ingin konsultasi perkembangan anak.');
       if (!j || !j.ok || !j.data || !j.data.length) {
-        $('konten').innerHTML = '<div class="kartu"><h2>Belum Ada Data Belajar</h2><p class="kecil">Kode <b>' + esc(kodeAktif) + '</b> valid, tetapi ananda belum membuka atau menyelesaikan latihan di HP-nya saat tersambung internet.</p><p class="kecil">Begitu ananda masuk ke aplikasi dan mulai belajar, laporan perkembangan otomatis tampil di sini.</p></div>';
+        $('konten').innerHTML = '<div class="kartu"><h2>Belum Ada Data Belajar</h2><p class="kecil">Kode <b>' + esc(kodeAktif) + '</b> valid, tetapi anak belum membuka atau menyelesaikan latihan di HP-nya saat tersambung internet.</p><p class="kecil">Begitu anak masuk ke aplikasi dan mulai belajar, laporan perkembangan otomatis tampil di sini.</p></div>';
         return;
       }
       $('konten').innerHTML = j.data.map(renderItem).join('');

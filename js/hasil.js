@@ -184,14 +184,19 @@
         var awal = null;
         for (var i = 0; i < tesList.length; i++) {
           var t = tesList[i];
-          if (t && t.skor && t.skor[m] != null) { awal = Math.round(t.skor[m]); break; }
+          var sm = t && t.skor ? t.skor[m] : null;
+          if (sm && sm.n > 0) { awal = Math.round(sm.b * 100 / sm.n); break; }
         }
         if (awal == null) awal = kini;
         var kuat = 0, cukup = 0, lemah = 0, daftar = [];
-        var M = (TKA.MATERI || []).filter(function (x) { return x.mapel === m; });
+        var urut = TKA.URUT_MATERI || Object.keys(TKA.MATERI || {});
+        var M = urut.map(function (id) {
+          var info = (TKA.MATERI || {})[id];
+          return info ? { id: id, mapel: info.mapel, nama: info.nama } : null;
+        }).filter(function (x) { return x && x.mapel === m; });
         M.forEach(function (x) {
-          var s = typeof E.statusMateri === 'function' ? E.statusMateri(x.id) : null;
-          var z = s && s.zona ? s.zona : 'belum';
+          var s = typeof E.kesehatan === 'function' ? E.kesehatan(x.id) : null;
+          var z = s && s.status && s.status !== 'abu' ? s.status : 'belum';
           if (z === 'hijau') kuat++; else if (z === 'kuning') cukup++; else if (z === 'merah') lemah++;
           if (z !== 'belum') daftar.push({ nama: x.nama, z: z });
         });
@@ -206,11 +211,15 @@
         });
       });
       var riwayat = tesList.slice(-5).reverse().map(function (t) {
-        var jenis = t.jenis === 'diag' ? 'Diagnosa' : (t.jenis === 'tryout' ? 'Try Out' : (t.jenis === 'dosis' ? 'Misi Harian' : 'Latihan'));
-        return { tgl: t.tgl || '', jenis: jenis, benar: t.benar || 0, total: t.total || 0 };
+        var jenis = t.nama || (t.jenis === 'diag' ? 'Diagnosa' : (t.jenis === 'tryout' ? 'Try Out' : (t.jenis === 'dosis' ? 'Misi Harian' : 'Latihan')));
+        var sm = t.skor && t.skor.mat ? t.skor.mat : { b: 0, n: 0 };
+        var sb = t.skor && t.skor.bi ? t.skor.bi : { b: 0, n: 0 };
+        var benar = t.benar != null ? t.benar : ((sm.b || 0) + (sb.b || 0));
+        var total = t.total != null ? t.total : ((sm.n || 0) + (sb.n || 0));
+        return { tgl: t.tgl || '', jenis: jenis, benar: benar, total: total };
       });
       var payload = {
-        nama: (S.profil || {}).nama || 'Ananda',
+        nama: (S.profil || {}).nama || 'Siswa',
         tglAktif: typeof E.hariIni === 'function' ? E.hariIni() : '',
         streak: streak,
         totalMisi: totalMisi,
