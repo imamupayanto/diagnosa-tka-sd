@@ -330,12 +330,27 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
     rpc('simpan_isi_landing', { p_pin: pin, p_isi: x }).then(function (j) {
       $('simpan').disabled = false;
       if (!j || !j.ok) { status((j && j.galat) || 'Gagal menyimpan.', 'merah'); return; }
-      berubah = false; isiForm(x); status('Tersimpan. Buka landing untuk melihat hasilnya.', 'hijau');
+      berubah = false; isiForm(x); status('Tersimpan. Preview otomatis diperbarui.', 'hijau');
+      try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'tka-lp-saved' }, location.origin); } catch (e) {}
       rpc('buka_admin_landing', { p_pin: pin }).then(function (k) { if (k && k.riwayat) isiRiwayat(k.riwayat); });
     }).catch(function () { $('simpan').disabled = false; status('Server belum bisa dihubungi. Belum tersimpan.', 'merah'); });
   };
   $('keluar').onclick = function () { if (berubah && !confirm('Perubahan belum disimpan. Tetap keluar?')) return; pin = ''; token = null; isi = null; $('form').hidden = true; $('bawah').hidden = true; $('masuk').hidden = false; };
   window.addEventListener('beforeunload', function (e) { if (berubah && pin) { e.preventDefault(); e.returnValue = ''; } });
+  if (/[?&]embed=1/.test(location.search)) {
+    var h1 = document.querySelector('.wadah > h1'), sub = document.querySelector('.wadah > .kecil');
+    if (h1) h1.style.display = 'none';
+    if (sub) sub.style.display = 'none';
+    var wd = document.querySelector('.wadah'); if (wd) wd.style.paddingTop = '8px';
+    if ($('keluar')) $('keluar').style.display = 'none';
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin || !e.data) return;
+      if (e.data.type === 'tka-admin-pin' && e.data.pin) {
+        pin = e.data.pin; masuk();
+      }
+    });
+    try { window.parent.postMessage({ type: 'tka-lp-ready' }, location.origin); } catch (e) {}
+  }
 })();
 </script>
 </body>
