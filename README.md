@@ -13,6 +13,7 @@ Aplikasi berjalan sebagai web statis (HTML, CSS, JavaScript) di GitHub Pages den
 | **Landing Page** | `/landing/` | Halaman penawaran, pratinjau pelajaran, perbandingan, & funnel CTWA |
 | **Pantau Orang Tua** | `/pantau/` | Portal real-time di HP orang tua (`?kode=XXXX-XXXX`, read-only) |
 | **Web Admin** | `/admin/` | Dashboard terlindungi PIN: hasil cek gratis, link generator WA, & kelola kode akses |
+| **Editor Landing Page** | `/admin/landing.html` | Edit manual teks, harga promo, kuota, WA, FAQ, gambar, & testimoni LP (tersimpan di Supabase) |
 | **Panduan & Simulasi CS** | `/admin/panduan-cs.html` | SOP CS, bank template WA (auto-update harga), 5 simulasi chat, FAQ, & kuis CS baru |
 
 ## Perkembangan & Fitur Saat Ini (`sw.js` versi `tkasd-65`)
