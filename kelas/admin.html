@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Pantau Kelas Khusus · Dokter TKA SD</title>
+<style>
+:root { --biru: #2563eb; --hijau: #16a34a; --kuning: #d97706; --merah: #dc2626; --teks: #0f172a; --abu: #64748b; --garis: #e2e8f0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--teks); background: #f8fafc; line-height: 1.45; }
+.wadah { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 1.35rem; margin: 0 0 4px; }
+.kecil { font-size: .84rem; color: var(--abu); }
+.kartu { background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 16px; margin-top: 14px; }
+input[type=password], input[type=search] { width: 100%; font-size: 1rem; padding: 11px 12px; border: 1px solid var(--garis); border-radius: 10px; }
+button, a.btn { display: inline-block; font-size: .88rem; font-weight: 700; padding: 9px 14px; border: 0; border-radius: 10px; background: var(--biru); color: #fff; cursor: pointer; text-decoration: none; }
+button.tipis, a.btn.tipis { background: #fff; color: var(--teks); border: 1px solid var(--garis); }
+button.hijau { background: var(--hijau); }
+.merah { color: var(--merah); font-weight: 700; }
+.baris { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ringkas { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+.stat { background: #fff; border: 1px solid var(--garis); border-radius: 12px; padding: 12px 14px; }
+.stat b { display: block; font-size: 1.4rem; line-height: 1.1; margin-top: 4px; }
+.filter-btn { font-size: .82rem; padding: 6px 12px; background: #fff; color: var(--teks); border: 1px solid var(--garis); }
+.filter-btn.aktif { background: #0f172a; color: #fff; border-color: #0f172a; }
+.tabel-wrap { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--garis); vertical-align: middle; }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .3px; color: var(--abu); background: #f8fafc; white-space: nowrap; }
+tr:hover td { background: #f8fafc; }
+.pill { display: inline-block; font-size: .75rem; font-weight: 800; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+.p-ok { background: #dcfce7; color: #166534; }
+.p-wait { background: #fef3c7; color: #92400e; }
+.p-off { background: #f1f5f9; color: #64748b; }
+.naik { color: var(--hijau); font-weight: 700; font-size: .78rem; }
+.turun { color: var(--merah); font-weight: 700; font-size: .78rem; }
+.chip { display: inline-block; font-size: .74rem; padding: 2px 8px; border-radius: 99px; font-weight: 700; margin: 2px 4px 2px 0; }
+.ch-h { background: #dcfce7; color: #166534; }
+.ch-k { background: #fef3c7; color: #92400e; }
+.ch-m { background: #fee2e2; color: #991b1b; }
+.modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
+.modal-bg[hidden] { display: none; }
+.modal-box { background: #fff; border-radius: 16px; padding: 20px; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; }
+.riw { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--garis); font-size: .86rem; }
+.riw:first-child { border-top: 0; }
+</style>
+</head>
+<body>
+<div class="wadah">
+  <div class="baris" style="justify-content:space-between">
+    <div>
+      <h1>Admin Pantau Kelas Khusus (SD)</h1>
+      <div class="kecil">Pantau perkembangan belajar seluruh 33 siswa kelas khusus secara real-time.</div>
+    </div>
+    <div class="baris">
+      <a class="btn tipis" href="./" target="_blank">🎒 Buka App Siswa</a>
+      <a class="btn tipis" href="../admin/">⚙️ Admin Utama</a>
+      <button type="button" class="tipis" id="btn-keluar" hidden>Keluar</button>
+    </div>
+  </div>
+
+  <div class="kartu" id="layar-masuk" style="max-width:420px">
+    <label for="pin"><b>PIN Admin</b></label>
+    <div class="kecil" style="margin:2px 0 8px">Gunakan PIN admin yang sama dengan Web Admin utama.</div>
+    <input id="pin" type="password" autocomplete="current-password">
+    <button id="btn-masuk" style="margin-top:10px;width:100%">Masuk Dashboard Kelas</button>
+    <div id="pesan" class="kecil merah" style="margin-top:8px" role="alert"></div>
+  </div>
+
+  <div id="layar-utama" hidden>
+    <div class="ringkas" id="ringkas"></div>
+
+    <div class="kartu">
+      <div class="baris" style="justify-content:space-between">
+        <div class="baris">
+          <button type="button" class="filter-btn aktif" data-f="semua">Semua (33)</button>
+          <button type="button" class="filter-btn" data-f="hari_ini">🟢 Belajar Hari Ini</button>
+          <button type="button" class="filter-btn" data-f="aktif">🟡 Pernah Login</button>
+          <button type="button" class="filter-btn" data-f="belum">⚪ Belum Login</button>
+        </div>
+        <div class="baris">
+          <button type="button" class="tipis" id="btn-reload">🔄 Muat Ulang</button>
+          <button type="button" class="hijau" id="btn-csv">📥 Unduh CSV (Excel)</button>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <input id="cari" type="search" placeholder="Cari nama siswa...">
+      </div>
+      <div class="tabel-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Siswa</th>
+              <th>Status</th>
+              <th>Matematika</th>
+              <th>B. Indonesia</th>
+              <th>Streak &amp; Misi</th>
+              <th>Materi Perlu Dilatih</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal" hidden>
+  <div class="modal-box">
+    <div class="baris" style="justify-content:space-between;margin-bottom:10px">
+      <b id="m-judul" style="font-size:1.1rem">Detail Siswa</b>
+      <button type="button" class="tipis" id="m-tutup" style="padding:5px 10px">Tutup ✕</button>
+    </div>
+    <div id="m-isi"></div>
+  </div>
+</div>
+
+<script src="../js/setelan.js"></script>
+<script src="siswa.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var pin = '', filterAktif = 'semua', petaProgres = {};
+  var daftarSiswa = window.TKA.KELAS_SISWA || [];
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function hariIniWIB() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function waktuIndo(s) {
+    try { return new Date(s).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' WIB'; }
+    catch (e) { return '-'; }
+  }
+  function rpc(nama, body) {
+    var c = TKA.SUPABASE || {}, h = { apikey: c.KUNCI, 'Content-Type': 'application/json' };
+    if (/^eyJ/.test(c.KUNCI)) h.Authorization = 'Bearer ' + c.KUNCI;
+    return fetch(c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/' + nama, { method: 'POST', headers: h, body: JSON.stringify(body || {}) }).then(function (r) { return r.json(); });
+  }
+
+  function selSkor(m) {
+    if (!m || m.kini == null) return '<span class="kecil">-</span>';
+    var diff = m.awal != null ? (m.kini - m.awal) : 0;
+    var dHtml = (m.awal != null && diff !== 0)
+      ? '<div class="' + (diff > 0 ? 'naik' : 'turun') + '">' + m.awal + ' → ' + m.kini + ' (' + (diff > 0 ? '+' : '') + diff + ')</div>'
+      : '';
+    return '<b>' + m.kini + '</b>' + dHtml;
+  }
+
+  function gabungData() {
+    var hari = hariIniWIB();
+    return daftarSiswa.map(function (s) {
+      var row = petaProgres[s.id] || null;
+      var d = row ? (row.data || {}) : null;
+      var status = !row ? 'belum' : (d.tglAktif === hari ? 'hari_ini' : 'aktif');
+      return { id: s.id, nama: s.nama, row: row, d: d, status: status };
+    });
+  }
+
+  function renderRingkas(list) {
+    var nHari = 0, nAktif = 0, nBelum = 0, sMat = 0, cMat = 0, sBi = 0, cBi = 0;
+    list.forEach(function (x) {
+      if (x.status === 'hari_ini') nHari++;
+      if (x.status !== 'belum') nAktif++; else nBelum++;
+      if (x.d && x.d.mat && x.d.mat.kini != null) { sMat += x.d.mat.kini; cMat++; }
+      if (x.d && x.d.bi && x.d.bi.kini != null) { sBi += x.d.bi.kini; cBi++; }
+    });
+    $('ringkas').innerHTML =
+      '<div class="stat"><span class="kecil">Total Siswa</span><b>' + list.length + '</b></div>' +
+      '<div class="stat"><span class="kecil">🟢 Belajar Hari Ini</span><b style="color:#16a34a">' + nHari + '</b></div>' +
+      '<div class="stat"><span class="kecil">Sudah Pernah Login</span><b>' + nAktif + '</b></div>' +
+      '<div class="stat"><span class="kecil">⚪ Belum Login</span><b style="color:#64748b">' + nBelum + '</b></div>' +
+      '<div class="stat"><span class="kecil">Rata-rata Matematika</span><b>' + (cMat ? Math.round(sMat / cMat) : '-') + '</b></div>' +
+      '<div class="stat"><span class="kecil">Rata-rata B. Indonesia</span><b>' + (cBi ? Math.round(sBi / cBi) : '-') + '</b></div>';
+  }
+
+  function renderTabel() {
+    var list = gabungData();
+    renderRingkas(list);
+    var q = ($('cari').value || '').toLowerCase().trim();
+    var filtered = list.filter(function (x) {
+      if (q && x.nama.toLowerCase().indexOf(q) < 0) return false;
+      if (filterAktif === 'hari_ini') return x.status === 'hari_ini';
+      if (filterAktif === 'aktif') return x.status !== 'belum';
+      if (filterAktif === 'belum') return x.status === 'belum';
+      return true;
+    });
+    $('tbody').innerHTML = filtered.map(function (x) {
+      var d = x.d;
+      var pill = x.status === 'hari_ini'
+        ? '<span class="pill p-ok">🟢 Hari ini</span>'
+        : (x.status === 'aktif' ? '<span class="pill p-wait">🟡 ' + esc(waktuIndo(x.row.diperbarui)) + '</span>' : '<span class="pill p-off">⚪ Belum login</span>');
+      var fokus = (d && d.fokus && d.fokus.length)
+        ? d.fokus.map(function (f) { return '<span class="chip ch-m">' + esc(f.nama) + '</span>'; }).join('')
+        : '<span class="kecil">-</span>';
+      var streak = d ? ('🔥 ' + (d.streak || 0) + ' hr · ' + (d.totalMisi || 0) + ' misi') : '-';
+      var aksi = d ? '<button type="button" class="tipis" style="padding:5px 10px;font-size:.78rem" data-det="' + x.id + '">Detail</button>' : '<span class="kecil">-</span>';
+      return '<tr><td>' + x.id + '</td><td><b>' + esc(x.nama) + '</b></td><td>' + pill + '</td><td>' + selSkor(d && d.mat) + '</td><td>' + selSkor(d && d.bi) + '</td><td>' + streak + '</td><td>' + fokus + '</td><td>' + aksi + '</td></tr>';
+    }).join('') || '<tr><td colspan="8" class="kecil">Tidak ada siswa yang cocok dengan filter.</td></tr>';
+  }
+
+  function bukaDetail(id) {
+    var s = daftarSiswa.find(function (x) { return x.id === id; });
+    var row = petaProgres[id];
+    if (!s || !row) return;
+    var d = row.data || {};
+    $('m-judul').textContent = s.id + '. ' + s.nama;
+    function blokPeta(j, m) {
+      if (!m || !m.daftar || !m.daftar.length) return '<div class="kecil">' + j + ': Belum ada data materi.</div>';
+      return '<div style="margin-top:8px"><b>' + j + '</b> (🟢 ' + (m.kuat || 0) + ' · 🟡 ' + (m.cukup || 0) + ' · 🔴 ' + (m.lemah || 0) + ')<div>' +
+        m.daftar.map(function (x) { var c = x.z === 'hijau' ? 'ch-h' : (x.z === 'kuning' ? 'ch-k' : 'ch-m'); return '<span class="chip ' + c + '">' + esc(x.nama) + '</span>'; }).join('') + '</div></div>';
+    }
+    var riw = (d.riwayat && d.riwayat.length)
+      ? d.riwayat.map(function (r) { return '<div class="riw"><div><b>' + esc(r.jenis) + '</b> <span class="kecil">(' + esc(r.tgl) + ')</span></div><div><b>' + r.benar + '/' + r.total + ' benar</b></div></div>'; }).join('')
+      : '<div class="kecil">Belum ada riwayat tes.</div>';
+    $('m-isi').innerHTML =
+      '<div class="kecil">Terakhir sinkron: ' + esc(waktuIndo(row.diperbarui)) + '</div>' +
+      '<div class="baris" style="margin-top:10px">' +
+        '<div class="stat" style="flex:1"><span class="kecil">Matematika</span>' + selSkor(d.mat) + '</div>' +
+        '<div class="stat" style="flex:1"><span class="kecil">B. Indonesia</span>' + selSkor(d.bi) + '</div>' +
+        '<div class="stat" style="flex:1"><span class="kecil">Konsistensi</span><b>🔥 ' + (d.streak || 0) + ' hr</b><div class="kecil">' + (d.totalMisi || 0) + ' misi</div></div>' +
+      '</div>' +
+      '<div style="margin-top:12px"><b>Peta Penguasaan Materi</b>' + blokPeta('Matematika', d.mat) + blokPeta('B. Indonesia', d.bi) + '</div>' +
+      '<div style="margin-top:12px"><b>Riwayat Terbaru</b>' + riw + '</div>';
+    $('modal').hidden = false;
+  }
+
+  function unduhCSV() {
+    var rows = [['No', 'Nama Siswa', 'Status', 'Terakhir Sinkron', 'Mat Awal', 'Mat Kini', 'BI Awal', 'BI Kini', 'Streak (Hari)', 'Total Misi', 'Materi Perlu Dilatih']];
+    gabungData().forEach(function (x) {
+      var d = x.d || {};
+      var st = x.status === 'hari_ini' ? 'Belajar Hari Ini' : (x.status === 'aktif' ? 'Pernah Login' : 'Belum Login');
+      var fk = (d.fokus || []).map(function (f) { return f.nama; }).join('; ');
+      rows.push([
+        x.id, x.nama, st, x.row ? waktuIndo(x.row.diperbarui) : '-',
+        d.mat && d.mat.awal != null ? d.mat.awal : '', d.mat && d.mat.kini != null ? d.mat.kini : '',
+        d.bi && d.bi.awal != null ? d.bi.awal : '', d.bi && d.bi.kini != null ? d.bi.kini : '',
+        d.streak || 0, d.totalMisi || 0, fk
+      ]);
+    });
+    var csv = '\uFEFF' + rows.map(function (r) {
+      return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'rekap-kelas-khusus-tka-' + hariIniWIB() + '.csv';
+    a.click();
+  }
+
+  function muat() {
+    $('pesan').textContent = 'Memuat data kelas...';
+    rpc('lihat_semua_progres_kelas', { p_pin: pin }).then(function (j) {
+      if (!j || j.galat) { pin = ''; $('layar-utama').hidden = true; $('btn-keluar').hidden = true; $('layar-masuk').hidden = false; $('pesan').textContent = (j && j.galat) || 'PIN salah.'; return; }
+      $('pesan').textContent = '';
+      petaProgres = {};
+      (j.data || []).forEach(function (r) { petaProgres[r.siswa_id] = r; });
+      $('layar-masuk').hidden = true; $('layar-utama').hidden = false; $('btn-keluar').hidden = false;
+      renderTabel();
+    }).catch(function () { $('pesan').textContent = 'Gagal memuat data. Pastikan SQL kelas_khusus.sql sudah dijalankan di Supabase.'; });
+  }
+
+  $('btn-masuk').onclick = function () { pin = $('pin').value; $('pin').value = ''; if (pin) muat(); };
+  $('pin').onkeydown = function (e) { if (e.key === 'Enter') $('btn-masuk').onclick(); };
+  $('btn-reload').onclick = muat;
+  $('btn-csv').onclick = unduhCSV;
+  $('cari').oninput = renderTabel;
+  document.querySelectorAll('.filter-btn').forEach(function (b) {
+    b.onclick = function () {
+      filterAktif = b.getAttribute('data-f');
+      document.querySelectorAll('.filter-btn').forEach(function (x) { x.classList.toggle('aktif', x === b); });
+      renderTabel();
+    };
+  });
+  $('tbody').onclick = function (e) {
+    var b = e.target.closest('button[data-det]');
+    if (b) bukaDetail(Number(b.getAttribute('data-det')));
+  };
+  $('m-tutup').onclick = function () { $('modal').hidden = true; };
+  $('modal').onclick = function (e) { if (e.target === $('modal')) $('modal').hidden = true; };
+  $('btn-keluar').onclick = function () { pin = ''; petaProgres = {}; $('layar-utama').hidden = true; $('btn-keluar').hidden = true; $('layar-masuk').hidden = false; };
+})();
+</script>
+</body>
+</html>

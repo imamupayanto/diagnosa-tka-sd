@@ -15,6 +15,8 @@ Aplikasi berjalan sebagai web statis (HTML, CSS, JavaScript) di GitHub Pages den
 | **Web Admin** | `/admin/` | Dashboard 1 pintu ber-PIN (4 tab): Hasil Cek Gratis, Kode Akses, Edit LP (kiri–kanan + Live Preview), & Panduan CS |
 | **Editor Landing Page** | `/admin/landing.html` | Editor manual LP mandiri (juga terintegrasi langsung di tab 3 `/admin/`) |
 | **Panduan & Simulasi CS** | `/admin/panduan-cs.html` | SOP CS, bank template WA (auto-update harga), 5 simulasi chat, FAQ, & kuis CS baru |
+| **Kelas Khusus SD (Siswa)** | `/kelas/` | Versi terpisah untuk 33 siswa kelas khusus (pilih nama + kode akses pribadi, langsung akses penuh) |
+| **Admin Kelas Khusus** | `/kelas/admin.html` | Dashboard guru/admin ber-PIN untuk memantau perkembangan seluruh 33 siswa + ekspor CSV |
 
 ## Perkembangan & Fitur Saat Ini (`sw.js` versi `tkasd-65`)
 
