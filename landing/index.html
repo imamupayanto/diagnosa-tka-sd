@@ -246,9 +246,15 @@ footer { padding: 24px 0 110px; text-align: center; }
 .hitung div { background: #fff; color: #7c2d12; box-shadow: 0 2px 8px rgba(124,45,18,.08); }
 .hero .kecil { color: #7a6a5c; }
 .merek img { box-shadow: 0 2px 8px rgba(124,45,18,.18); }
-.testi .kartu { margin-top: 12px; }
+.testi-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.testi-nav { display: flex; gap: 6px; }
+.testi-nav button { width: 34px; height: 34px; border-radius: 99px; border: 1px solid #e2d5c8; background: #fff; color: #7c2d12; font-size: 1.15rem; font-weight: 800; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+#testi-isi { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 8px 2px 12px; -webkit-overflow-scrolling: touch; }
+#testi-isi::-webkit-scrollbar { height: 6px; }
+#testi-isi::-webkit-scrollbar-thumb { background: #d6c5b3; border-radius: 99px; }
+.testi .kartu { flex: 0 0 85%; max-width: 340px; scroll-snap-align: start; margin-top: 0; }
 .testi .t-foto { display: block; width: 100%; height: auto; border-radius: 12px; margin-top: 10px; }
-.cta-tautan { display: block; text-align: center; color: #7c2d12; font-weight: 800; font-size: .95rem; text-decoration: underline; margin: 4px 0 12px; }
+.cta-tautan { display: block; text-align: center; color: #7c2d12; font-weight: 800; font-size: .95rem; text-decoration: underline; margin: 12px 0; }
 .demo-vid { max-width: 300px; margin: 14px auto 8px; background: #2b211c; border-radius: 28px; padding: 8px; box-shadow: 0 18px 42px rgba(60,25,10,.3); }
 .demo-vid video { display: block; width: 100%; height: auto; border-radius: 20px; background: #000; }
 .intip-box { background: #fff; border: 2px solid #ecd3bd; border-radius: 20px; padding: 18px; margin-top: 16px; box-shadow: var(--bayang); }
@@ -278,7 +284,6 @@ footer { padding: 24px 0 110px; text-align: center; }
   <h1 data-isi>Latihan TKA 15 menit sehari, langsung di HP anak</h1>
   <p class="sub" data-isi><b>Dokter TKA</b> memeriksa dulu kelemahan anak, lalu memberi latihan harian tepat di bagian itu. Ayah/Bunda dapat laporan kemajuannya.</p>
   <div class="v2-ini"><span class="ya">✅ Aplikasi di HP</span><span class="ya">✅ Tanpa install</span><span class="bukan">✖ Bukan buku</span><span class="bukan">✖ Bukan les</span><span class="ya">🎒 Kelas 6 SD dan kelas 9 SMP</span></div>
-  <a class="cta isi j-wa" data-isi href="#" target="_blank" rel="noopener">💬 Hubungi Kami</a>
   <a class="cta-tautan" href="#intip-pelajaran">👀 Intip contoh isi aplikasi &amp; pelajarannya dulu ↓</a>
   <!-- Gambar ilustrasi (dibuat dengan AI), bukan foto anak asli. -->
   <img class="v2-foto" data-isi src="img/hero-sd-smp.webp" width="1000" height="750" alt="Kakak SMP dan adik SD berseragam latihan soal bersama di HP">
@@ -351,8 +356,6 @@ footer { padding: 24px 0 110px; text-align: center; }
     <div class="r-saran"><b>💊 Saran:</b> ikuti program latihan 15 menit sehari, mulai dari 3 materi tadi.</div>
   </div>
   <p class="kecil tengah">Ini contoh. Hasil asli anak Anda keluar setelah cek kilat.</p>
-  <a class="cta isi j-wa" data-isi href="#" target="_blank" rel="noopener">💬 Hubungi Kami</a>
-  <p class="kecil tengah">Di WhatsApp bisa langsung ambil promo atau minta link cek gratis 12 soal.</p>
 </section>
 
 <section>
@@ -441,7 +444,13 @@ footer { padding: 24px 0 110px; text-align: center; }
 
 <!-- TESTIMONI: diisi dari admin landing (/admin/landing.html). Pakai nama panggilan atau inisial, jangan nama lengkap atau foto anak. -->
 <section class="testi" id="testi" hidden>
-  <h2>Kata orang tua</h2>
+  <div class="testi-head">
+    <h2 style="margin:0">Kata orang tua</h2>
+    <div class="testi-nav">
+      <button type="button" id="testi-kiri" aria-label="Geser kiri">‹</button>
+      <button type="button" id="testi-kanan" aria-label="Geser kanan">›</button>
+    </div>
+  </div>
   <div id="testi-isi"></div>
 </section>
 
@@ -476,7 +485,6 @@ footer { padding: 24px 0 110px; text-align: center; }
   <div class="hitung" aria-label="Hitung mundur TKA"><div><b id="h-hari">–</b><span>hari lagi TKA SMP</span></div><div><b id="h-minggu">–</b><span>hari lagi TKA SD</span></div></div>
   <div class="libur"><b>Kenapa harus sebelum libur?</b><p style="margin:6px 0 0">Program 100 hari perlu mulai paling lambat <b>19 Desember</b> untuk SMP (TKA 29 Maret) dan <b>26 Desember</b> untuk SD (TKA 5 April). Tanggal itu jatuh di masa libur, saat anak longgar dan bisa mengejar materi yang lemah tanpa PR sekolah.</p></div>
   <p>Dalam 15 menit Anda tahu apa yang perlu diperbaiki.</p>
-  <a class="cta j-wa" data-isi href="#" target="_blank" rel="noopener">💬 Hubungi Kami</a>
 </section>
 </main>
 
@@ -577,7 +585,12 @@ footer { padding: 24px 0 110px; text-align: center; }
         if (ada(t.nama)) { var c = document.createElement('cite'); c.textContent = t.nama; k.appendChild(c); }
         wadah.appendChild(k);
       });
-      if (wadah.children.length) ts.hidden = false;
+      if (wadah.children.length) {
+        ts.hidden = false;
+        var tkiri = document.getElementById('testi-kiri'), tkanan = document.getElementById('testi-kanan');
+        if (tkiri) tkiri.onclick = function () { wadah.scrollBy({ left: -300, behavior: 'smooth' }); };
+        if (tkanan) tkanan.onclick = function () { wadah.scrollBy({ left: 300, behavior: 'smooth' }); };
+      }
     }
   }
   var c = window.TKA && TKA.SUPABASE;
