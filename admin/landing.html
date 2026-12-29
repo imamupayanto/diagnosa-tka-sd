@@ -39,7 +39,7 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
 <body>
 <div class="wadah">
   <h1>Isi landing</h1>
-  <div class="kecil">Ubah teks, harga promo, WhatsApp, FAQ, testimoni dan gambar landing. Tata letak dan warna tetap dari kode. Tekan <b>Simpan</b> di bawah, lalu buka landing untuk melihat hasilnya.</div>
+  <div class="kecil">Landing khusus SMP. Ubah teks, harga promo, WhatsApp, FAQ dan testimoni. Tata letak dan warna tetap dari kode. Tekan <b>Simpan</b> di bawah, lalu buka landing untuk melihat hasilnya.</div>
 
   <div class="kartu" id="masuk">
     <label for="pin"><b>PIN admin</b></label>
@@ -64,29 +64,36 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
     </div>
 
     <div class="kartu">
+      <h2>Bagian atas (judul dan tombol tes)</h2>
+      <label class="f" for="s-kait">Banner kecil di atas judul (boleh kosong)</label><input id="s-kait" type="text">
+      <label class="f" for="s-judul">Judul besar</label><textarea id="s-judul"></textarea>
+      <label class="f" for="s-sub">Kalimat di bawah judul</label><textarea id="s-sub"></textarea>
+      <label class="f" for="s-tombol-tes">Tulisan tombol tes gratis</label><input id="s-tombol-tes" type="text">
+      <label class="f" for="s-catatan-tes">Catatan kecil di bawah tombol tes</label><input id="s-catatan-tes" type="text">
+      <div class="kecil">Tombol tes membuka tes gratis 12 soal di aplikasi SMP. Tulis **kata** untuk huruf tebal.</div>
+    </div>
+    <div class="kartu">
+      <h2>Tawaran</h2>
+      <label class="f" for="s-judul-tawaran">Judul bagian tawaran</label><input id="s-judul-tawaran" type="text">
+      <label class="f" for="s-poin1">Poin 1</label><input id="s-poin1" type="text">
+      <label class="f" for="s-poin2">Poin 2</label><input id="s-poin2" type="text">
+      <label class="f" for="s-poin3">Poin 3 (kosongkan untuk menyembunyikan)</label><input id="s-poin3" type="text">
+    </div>
+    <div class="kartu">
       <h2>WhatsApp</h2>
       <label class="f" for="w-nomor">Nomor WA</label><input id="w-nomor" type="text" inputmode="numeric" placeholder="6285...">
-      <label class="f" for="w-pesan">Pesan otomatis saat tombol ditekan</label><textarea id="w-pesan"></textarea>
-      <div class="kecil">Kode "Ref: DTK-P" selalu ditambahkan otomatis di akhir pesan.</div>
-      <label class="f" for="w-label">Tulisan tombol WA (atas dan penutup)</label><input id="w-label" type="text">
-      <label class="f" for="w-label-harga">Tulisan tombol WA di kotak harga</label><input id="w-label-harga" type="text">
-      <label class="f" for="w-melayang">Tulisan tombol WA melayang</label><input id="w-melayang" type="text">
+      <h2 style="margin-top:16px">Sebelum tes (tombol di kotak harga dan tombol melayang)</h2>
+      <label class="f" for="s-label-umum">Tulisan tombol di kotak harga</label><input id="s-label-umum" type="text">
+      <label class="f" for="s-melayang">Tulisan tombol melayang</label><input id="s-melayang" type="text">
+      <label class="f" for="s-pesan-umum">Pesan otomatis</label><textarea id="s-pesan-umum"></textarea>
+      <div class="kecil">Kode "Ref: DTK-P" ditambahkan otomatis di akhir pesan.</div>
+      <h2 style="margin-top:16px">Sesudah tes (di layar hasil tes gratis)</h2>
+      <label class="f" for="s-label-promo">Tulisan tombol utama</label><input id="s-label-promo" type="text">
+      <label class="f" for="s-pesan-promo">Pesan tombol utama</label><textarea id="s-pesan-promo"></textarea>
+      <label class="f" for="s-label-tanya">Tulisan tombol kedua</label><input id="s-label-tanya" type="text">
+      <label class="f" for="s-pesan-tanya">Pesan tombol kedua</label><textarea id="s-pesan-tanya"></textarea>
+      <div class="kecil">{skor} diganti nilai anak, misal "Skornya Matematika 41, Bahasa Indonesia 68". {mapel} diganti mapel yang nilainya paling rendah. Kode hasil dan "Ref: DTK-SMP-C" ditambahkan otomatis.</div>
     </div>
-
-    <div class="kartu">
-      <h2>Teks utama</h2>
-      <label class="f" for="k-kait">Banner kecil di atas judul</label><input id="k-kait" type="text">
-      <label class="f" for="k-judul">Judul besar</label><textarea id="k-judul"></textarea>
-      <label class="f" for="k-sub">Kalimat di bawah judul</label><textarea id="k-sub"></textarea>
-      <div class="kecil">Tulis **kata** untuk huruf tebal.</div>
-    </div>
-
-    <div class="kartu">
-      <h2>Gambar</h2>
-      <div id="slot-gambar"></div>
-      <div class="kecil">Gambar otomatis diperkecil sebelum diunggah. Pakai gambar ilustrasi, jangan foto anak asli.</div>
-    </div>
-
     <div class="kartu">
       <h2>Bagian yang tampil</h2>
       <div class="cek"><input type="checkbox" id="t-garansi"><label for="t-garansi">Garansi uang kembali</label></div>
@@ -118,16 +125,12 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
 
 <div class="bawah" id="bawah" hidden><div class="isi-bawah"><div id="status" class="kecil"></div><button id="simpan">Simpan</button></div></div>
 
-<script src="../js/setelan.js"></script>
-<script src="../landing/isi-bawaan.js"></script>
+<script src="../js/setelan.js?v=66"></script>
+<script src="../landing/isi-bawaan.js?v=66"></script>
 <script>
 (function () {
   var pin = '', token = null, tokenSampai = 0, berubah = false;
   var GAMBAR = 'https://kucsnpxaihwpgntnkset.supabase.co/storage/v1/object/public/landing/';
-  var SLOT = [
-    { k: 'hero', nama: 'Gambar utama (atas)', lebar: 1200, bawaan: '../landing/img/hero-sd-smp.webp' },
-    { k: 'beranda', nama: 'Tangkapan layar aplikasi di bingkai HP', lebar: 600, bawaan: '../landing/img/beranda.webp' }
-  ];
   var $ = function (id) { return document.getElementById(id); };
   var c = window.TKA && TKA.SUPABASE, dasar = c.URL.replace(/\/+$/, '');
   function kepala(json) { var h = { apikey: c.KUNCI }; if (json) h['Content-Type'] = 'application/json'; if (/^eyJ/.test(c.KUNCI)) h.Authorization = 'Bearer ' + c.KUNCI; return h; }
@@ -224,15 +227,15 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
   var isi = null;
   function lengkapi(x) {
     var b = salin(window.ISI_BAWAAN_LANDING), o = x && typeof x === 'object' ? salin(x) : {};
-    ['promo', 'wa', 'teks', 'tampil', 'gambar'].forEach(function (k) { o[k] = Object.assign({}, b[k], o[k] || {}); });
-    if (!Array.isArray(o.faq)) o.faq = b.faq;
+    ['promo', 'wa', 'tampil', 'smp'].forEach(function (k) { o[k] = Object.assign({}, b[k], o[k] || {}); });
+    if (!Array.isArray(o.smp.faq)) o.smp.faq = salin(b.smp.faq);
     if (!Array.isArray(o.testimoni)) o.testimoni = b.testimoni;
     return o;
   }
   function daftarTesti() {
     var w = $('daftar-testi'); w.textContent = '';
     isi.testimoni.forEach(function (t, i) {
-      var teks = el('textarea', {}), nama = el('input', { type: 'text', placeholder: 'Bunda R., orang tua siswa kelas 6, Banjarnegara' });
+      var teks = el('textarea', {}), nama = el('input', { type: 'text', placeholder: 'Bunda R., orang tua siswa kelas 9, Banjarnegara' });
       teks.value = t.teks || ''; nama.value = t.nama || '';
       teks.oninput = function () { t.teks = teks.value; tandai(); }; nama.oninput = function () { t.nama = nama.value; tandai(); };
       w.appendChild(el('div', { class: 'item' }, [el('div', { class: 'judul-item', text: 'Testimoni ' + (i + 1) }),
@@ -245,30 +248,30 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
   }
   function daftarFaq() {
     var w = $('daftar-faq'); w.textContent = '';
-    isi.faq.forEach(function (f, i) {
+    isi.smp.faq.forEach(function (f, i) {
       var t = el('input', { type: 'text' }), j = el('textarea', {});
       t.value = f.tanya || ''; j.value = f.jawab || '';
       t.oninput = function () { f.tanya = t.value; tandai(); }; j.oninput = function () { f.jawab = j.value; tandai(); };
-      function geser(d) { var k = i + d; if (k < 0 || k >= isi.faq.length) return; isi.faq.splice(k, 0, isi.faq.splice(i, 1)[0]); daftarFaq(); tandai(); }
+      function geser(d) { var k = i + d; if (k < 0 || k >= isi.smp.faq.length) return; isi.smp.faq.splice(k, 0, isi.smp.faq.splice(i, 1)[0]); daftarFaq(); tandai(); }
       w.appendChild(el('div', { class: 'item' }, [el('div', { class: 'judul-item', text: 'Pertanyaan ' + (i + 1) }),
         el('label', { class: 'f', text: 'Pertanyaan' }), t, el('label', { class: 'f', text: 'Jawaban' }), j,
         el('div', { class: 'baris' }, [
           el('button', { class: 'tipis', type: 'button', text: '↑ Naik', on: function () { geser(-1); } }),
           el('button', { class: 'tipis', type: 'button', text: '↓ Turun', on: function () { geser(1); } }),
-          el('button', { class: 'hapus', type: 'button', text: 'Hapus', on: function () { isi.faq.splice(i, 1); daftarFaq(); tandai(); } })])]));
+          el('button', { class: 'hapus', type: 'button', text: 'Hapus', on: function () { isi.smp.faq.splice(i, 1); daftarFaq(); tandai(); } })])]));
     });
   }
   var MEDAN = [['p-harga', 'promo', 'harga', 'n'], ['p-normal', 'promo', 'normal', 'n'], ['p-kuota', 'promo', 'kuota', 'n'], ['p-terjual', 'promo', 'terjual', 'n'],
-    ['p-pita', 'promo', 'pita'], ['w-nomor', 'wa', 'nomor'], ['w-pesan', 'wa', 'pesan'], ['w-label', 'wa', 'label'], ['w-label-harga', 'wa', 'label_harga'], ['w-melayang', 'wa', 'label_melayang'],
-    ['k-kait', 'teks', 'kait'], ['k-judul', 'teks', 'judul'], ['k-sub', 'teks', 'sub'],
+    ['p-pita', 'promo', 'pita'], ['w-nomor', 'wa', 'nomor'],
+    ['s-kait', 'smp', 'kait'], ['s-judul', 'smp', 'judul'], ['s-sub', 'smp', 'sub'], ['s-tombol-tes', 'smp', 'tombol_tes'], ['s-catatan-tes', 'smp', 'catatan_tes'],
+    ['s-judul-tawaran', 'smp', 'judul_tawaran'], ['s-poin1', 'smp', 'poin1'], ['s-poin2', 'smp', 'poin2'], ['s-poin3', 'smp', 'poin3'],
+    ['s-label-umum', 'smp', 'label_umum'], ['s-melayang', 'smp', 'label_melayang'], ['s-pesan-umum', 'smp', 'pesan_umum'],
+    ['s-label-promo', 'smp', 'label_promo_hasil'], ['s-pesan-promo', 'smp', 'pesan_promo_hasil'], ['s-label-tanya', 'smp', 'label_tanya_hasil'], ['s-pesan-tanya', 'smp', 'pesan_tanya_hasil'],
     ['t-promo', 'tampil', 'promo', 'c'], ['t-garansi', 'tampil', 'garansi', 'c'], ['t-testimoni', 'tampil', 'testimoni', 'c'], ['t-faq', 'tampil', 'faq', 'c']];
   function isiForm(x) {
     isi = lengkapi(x);
     MEDAN.forEach(function (m) { var e = $(m[0]), v = isi[m[1]][m[2]]; if (m[3] === 'c') e.checked = v !== false; else e.value = v == null ? '' : v; });
     $('p-sampai').value = keInput(isi.promo.sampai);
-    var w = $('slot-gambar'); w.textContent = '';
-    SLOT.forEach(function (s) { w.appendChild(el('div', { class: 'item' }, [el('div', { class: 'judul-item', text: s.nama }),
-      pilihGambar(isi.gambar[s.k] || '', s.bawaan, s.lebar, function (u) { isi.gambar[s.k] = u; })])); });
     daftarTesti(); daftarFaq();
   }
   function bacaForm() {
@@ -276,7 +279,7 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
     isi.promo.sampai = dariInput($('p-sampai').value);
     isi.promo.label = labelSampai(isi.promo.sampai);
     var no = isi.wa.nomor.replace(/[^0-9]/g, ''); if (/^0/.test(no)) no = '62' + no.slice(1); isi.wa.nomor = no;
-    isi.faq = isi.faq.filter(function (f) { return (f.tanya || '').trim() && (f.jawab || '').trim(); });
+    isi.smp.faq = isi.smp.faq.filter(function (f) { return (f.tanya || '').trim() && (f.jawab || '').trim(); });
     isi.testimoni = isi.testimoni.filter(function (t) { return (t.teks || '').trim() || t.foto; });
     return isi;
   }
@@ -290,7 +293,8 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
       if (!p.sampai) return 'Tanggal promo berakhir belum diisi.';
       if (p.terjual > p.kuota) return 'Angka terjual lebih besar dari kuota.';
     }
-    if (!x.teks.judul) return 'Judul besar belum diisi.';
+    if (!x.smp.judul) return 'Judul besar belum diisi.';
+    if (!x.smp.pesan_umum || !x.smp.pesan_promo_hasil || !x.smp.pesan_tanya_hasil) return 'Pesan WhatsApp belum diisi.';
     return '';
   }
 
@@ -314,7 +318,7 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
   $('form').addEventListener('input', function (e) { if (e.target.id) tandai(); });
   $('form').addEventListener('change', function (e) { if (e.target.type === 'checkbox') tandai(); });
   $('tambah-testi').onclick = function () { isi.testimoni.push({ teks: '', nama: '', foto: '' }); daftarTesti(); tandai(); };
-  $('tambah-faq').onclick = function () { isi.faq.push({ tanya: '', jawab: '' }); daftarFaq(); tandai(); };
+  $('tambah-faq').onclick = function () { isi.smp.faq.push({ tanya: '', jawab: '' }); daftarFaq(); tandai(); };
   $('pakai-bawaan').onclick = function () { if (confirm('Isi formulir diganti dengan isi bawaan dari kode. Lanjut?')) { isiForm(null); tandai(); } };
   $('pakai-riwayat').onclick = function () {
     var id = Number($('riwayat').value); if (!id) return;

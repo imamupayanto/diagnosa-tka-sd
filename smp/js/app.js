@@ -716,8 +716,34 @@
     x += '\nIni baru sebagian hasil (12 dari 30 soal diagnosa lengkap). Lihat cara memperbaikinya (15 menit/hari):\nhttps://tka.imamupayanto.web.id/landing/';
     return x;
   }
+  // Pesan WA sesudah tes gratis (calon pembeli). Teksnya bisa diubah dari admin landing (bagian smp).
+  var ISI_SMP = {
+    label_tanya_hasil: '💬 Tanya dulu', pesan_tanya_hasil: 'Halo Kak, anak saya udah tes, saya mau tanya dulu soal aplikasinya.',
+    label_promo_hasil: '🔥 Ambil promo', pesan_promo_hasil: 'Halo Kak, anak saya udah tes. {skor}. {mapel} perlu dikejar. Saya mau ambil promonya.'
+  };
+  (function () {
+    try {
+      var c = TKA.SUPABASE; if (!c || !c.URL || !window.fetch) return;
+      var h = { apikey: c.KUNCI, 'Content-Type': 'application/json' }; if (/^eyJ/.test(c.KUNCI)) h.Authorization = 'Bearer ' + c.KUNCI;
+      fetch(c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/ambil_isi_landing', { method: 'POST', headers: h, body: '{}' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { var x = j && j.isi && j.isi.smp; if (x) for (var k in ISI_SMP) if (typeof x[k] === 'string' && x[k].trim()) ISI_SMP[k] = x[k].trim(); }, function () {});
+    } catch (e) {}
+  })();
+  function pesanHasil(t, jenis) {
+    var nilai = ['mat', 'bi'].map(function (m) { var st = E.statusMapel(m); return st && st.p ? { m: TKA.MAPEL[m].nama, n: st.p.nilai } : null; }).filter(Boolean);
+    var skor = nilai.length ? 'Skornya ' + nilai.map(function (x) { return x.m + ' ' + x.n; }).join(', ') : 'Sudah ada hasilnya';
+    var lemah = nilai.slice().sort(function (a, b) { return a.n - b.n; })[0];
+    var x = ISI_SMP[jenis === 'promo' ? 'pesan_promo_hasil' : 'pesan_tanya_hasil'].replace(/\{skor\}/g, skor).replace(/\{mapel\}/g, lemah ? lemah.m : 'Materi yang merah');
+    return x + '\nKode hasil: ' + t.kodeHasil + '\n\nRef: DTK-SMP-C';
+  }
   function kartuKirimAdmin(t) {
     if (!t.kodeHasil || !TKA.JUAL) return '';
+    if (!terbuka()) return '<div class="kartu"><h2>Mau dibantu kejar nilainya?</h2><p class="kecil">Chat Admin di WhatsApp. Kode hasil: <b>' + t.kodeHasil + '</b></p>' +
+      '<a class="utama besar tombol-wa" href="https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanHasil(t, 'promo')) + '" target="_blank" rel="noopener">' + esc(ISI_SMP.label_promo_hasil) + '</a>' +
+      '<p class="tengah" style="margin-top:8px"><a class="tombol tipis" href="https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanHasil(t, 'tanya')) + '" target="_blank" rel="noopener">' + esc(ISI_SMP.label_tanya_hasil) + '</a></p>' +
+      '<p class="tengah" style="margin-top:8px"><a class="tombol tipis" href="https://wa.me/?text=' + encodeURIComponent(pesanOrtuHasil(t)) + '" target="_blank" rel="noopener">📲 Kirim rapor ini ke WA Ayah/Bunda</a></p>' +
+      '</div>';
     return '<div class="kartu"><h2>Kirim hasil ini</h2><p class="kecil">Kirim ke Admin untuk dibantu baca hasilnya, atau teruskan ke WA Ayah/Bunda. Kode hasil: <b>' + t.kodeHasil + '</b></p>' +
       '<a class="utama besar tombol-wa" href="https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanAdmin(t)) + '" target="_blank" rel="noopener">💬 Kirim hasil ke Admin</a>' +
       (!terbuka() ? '<p class="tengah" style="margin-top:8px"><a class="tombol tipis" href="https://wa.me/?text=' + encodeURIComponent(pesanOrtuHasil(t)) + '" target="_blank" rel="noopener">📲 Kirim rapor ini ke WA Ayah/Bunda</a></p>' : '') +
