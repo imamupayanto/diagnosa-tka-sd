@@ -44,6 +44,7 @@
 - Pasang testimoni asli pembeli pertama di LP (`#testi`) setelah H+7.
 
 ## 5. Log Perubahan Terakhir
+- `landing-smp` (30 Des 2026) — `/landing/` jadi khusus SMP (tanpa kata SD): tombol "Mulai Tes Gratis" ke `/smp/?pembeli&langsung` (cek kilat 12 soal langsung mulai tanpa isi nama/kota/WA), promo/kuota/testimoni/FAQ/teks/pesan WA dari admin landing (`isi.smp` di Supabase `landing_isi`), 2 tombol WA di layar hasil tes SMP (Ambil promo dengan skor, Tanya dulu), harga aplikasi SMP ikut promo admin, `sw.js` `tkasd-66`.
 - `b09ee27` — Update `README.md` (tambah link Panduan CS, versi `tkasd-64`).
 - `20cab6f` — Buat Web Panduan & Simulasi CS (`admin/panduan-cs.html`) + tombol di header Admin.
 - `9b705aa` / `61bfcfc` / `175e23b` — Ubah harga promo jadi `Rp78.000`, guard harga lama Supabase, cache-buster `?v=64`.
