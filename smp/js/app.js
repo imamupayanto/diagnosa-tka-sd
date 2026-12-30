@@ -263,7 +263,7 @@
   // ---------- halaman untuk orang tua calon pembeli ----------
   function rupiah(n) { return 'Rp' + U.fmt(n); }
   function pesanWA() {
-    var J = TKA.JUAL, P = S.profil || {}, t = 'Halo Kak Zahra, saya orang tua ' + (P.nama || 'siswa') + (P.sekolah ? ' (' + P.sekolah + ')' : '') + '.';
+    var J = TKA.JUAL, P = S.profil || {}, t = 'Halo Kak Zahra, saya orang tua ' + (P.tanpaNama || !P.nama ? 'siswa kelas 9 SMP' : P.nama) + (P.sekolah ? ' (' + P.sekolah + ')' : '') + '.';
     if (E.diagSelesai()) {
       t += E.diagKilatSaja() ? ' Anak saya sudah ikut cek gratis. Hasilnya:' : ' Anak saya sudah ikut diagnosa. Hasilnya:';
       ['mat', 'bi'].forEach(function (m) { var st = E.statusMapel(m); if (st) t += '\n- ' + TKA.MAPEL[m].nama + ': ' + st.p.nilai + ' (rata-rata nasional ' + Math.round(st.rata) + ')'; });
@@ -711,7 +711,7 @@
   }
   function kuatTes(t) { return TKA.URUT_MATERI.filter(function (m) { var pm = t.perMateri[m]; return pm && pm.n && pm.b / pm.n >= 0.75; }).map(function (m) { return TKA.MATERI[m].nama; }); }
   function pesanAdmin(t) {
-    var kuat = kuatTes(t), lemah = lemahTes(t), P = S.profil || {}, x = "Halo Kak Zahra, ini hasil tes awal " + (P.nama || "anak saya") + (P.kota ? " dari " + P.kota : "") + " (SMP).";
+    var kuat = kuatTes(t), lemah = lemahTes(t), P = S.profil || {}, x = "Halo Kak Zahra, ini hasil tes awal " + (P.tanpaNama || !P.nama ? "anak saya" : P.nama) + (P.kota ? " dari " + P.kota : "") + " (SMP).";
     if (kuat.length) x += "\nSudah bagus: " + kuat.join("; ");
     if (lemah.length) x += "\nPerlu dilatih: " + lemah.join("; ");
     return x + "\nKode hasil: " + t.kodeHasil + "\n\nRef: DTK-SMP-C";
