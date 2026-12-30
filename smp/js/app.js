@@ -91,6 +91,7 @@
   }
   // Akses: diagnosa gratis untuk semua, program 100 hari untuk yang punya kode.
   var PRATINJAU = /pembeli/.test(location.search);
+  var LANGSUNG = /langsung/.test(location.search);
   try { if (PRATINJAU) sessionStorage.setItem('tka-pembeli', '1'); else PRATINJAU = sessionStorage.getItem('tka-pembeli') === '1'; } catch (e) {}
   // Uji try out di pratinjau (bukan di situs live): tambahkan ?ujitryout di alamat, maka try out terbuka kapan saja dan bisa diulang.
   try { if (!/imamupayanto\.web\.id$/.test(location.hostname)) { if (/ujitryout/.test(location.search)) sessionStorage.setItem('tka-ujitryout', '1'); TKA.UJI_TRYOUT = sessionStorage.getItem('tka-ujitryout') === '1'; } } catch (e) {}
@@ -103,6 +104,11 @@
     if (timer) { clearInterval(timer); timer = null; }
     var contohGratis = nama === 'pelajaran' && arg === PELAJARAN_GRATIS;
     if (!terbuka() && !LAYAR_GRATIS[nama] && !contohGratis) { if (S.profil) toast('🔒 Menu ini terbuka setelah program dibeli.'); nama = 'beli'; arg = { terkunci: 1 }; }
+    // Dari landing iklan (?langsung): calon pembeli langsung masuk tes gratis, tanpa isi nama, kota dan No. WA.
+    if (!S.profil && LANGSUNG && !terbuka() && nama !== 'tentang' && nama !== 'kunci' && nama !== 'beli') {
+      S.profil = { nama: 'Siswa', kota: '', wa: '', sekolah: '', tanpaNama: 1 }; E.simpan();
+      if (!S.berjalan && !E.diagSelesai()) { layar = 'tes'; return mulaiTes(E.buatDiag('kilat')); }
+    }
     if (!S.profil && nama !== 'tentang' && nama !== 'kunci' && nama !== 'beli' && !contohGratis) nama = 'profil';
     if (nama !== 'ortu') ortuBuka = false;
     layar = nama;
@@ -680,7 +686,7 @@
     var wa = (TKA.hasilTes && TKA.hasilTes.waRef()) || P.wa || '';
     return { kode: t.kodeHasil, jenjang: 'smp', nilaiMat: p.mat ? p.mat.nilai : null, nilaiBi: p.bi ? p.bi.nilai : null,
       benarMat: t.skor.mat.b, soalMat: t.skor.mat.n, benarBi: t.skor.bi.b, soalBi: t.skor.bi.n, lemah: lemahTes(t),
-      nama: P.nama || '', kota: P.kota || '', wa: wa };
+      nama: P.tanpaNama ? '' : (P.nama || ''), kota: P.kota || '', wa: wa };
   }
   function infoSertifikat(t, idx) {
     var p = t.pred || {}, P = S.profil || {};
