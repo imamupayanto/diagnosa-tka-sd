@@ -73,6 +73,16 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
       <div class="kecil">Tombol tes membuka tes gratis 12 soal di aplikasi SMP. Tulis **kata** untuk huruf tebal.</div>
     </div>
     <div class="kartu">
+      <h2>Isi aplikasinya (di bawah tombol tes)</h2>
+      <label class="f" for="s-isi-judul">Judul</label><input id="s-isi-judul" type="text">
+      <label class="f" for="s-isi-intro">Kalimat pembuka</label><textarea id="s-isi-intro"></textarea>
+      <label class="f" for="s-isi-poin1">Poin 1</label><input id="s-isi-poin1" type="text">
+      <label class="f" for="s-isi-poin2">Poin 2</label><input id="s-isi-poin2" type="text">
+      <label class="f" for="s-isi-poin3">Poin 3</label><input id="s-isi-poin3" type="text">
+      <label class="f" for="s-isi-poin4">Poin 4 (kosongkan untuk menyembunyikan)</label><input id="s-isi-poin4" type="text">
+      <div class="kecil">Gambar layar aplikasi di bagian ini tetap dari kode.</div>
+    </div>
+    <div class="kartu">
       <h2>Tawaran</h2>
       <label class="f" for="s-judul-tawaran">Judul bagian tawaran</label><input id="s-judul-tawaran" type="text">
       <label class="f" for="s-poin1">Poin 1</label><input id="s-poin1" type="text">
@@ -125,8 +135,8 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
 
 <div class="bawah" id="bawah" hidden><div class="isi-bawah"><div id="status" class="kecil"></div><button id="simpan">Simpan</button></div></div>
 
-<script src="../js/setelan.js?v=66"></script>
-<script src="../landing/isi-bawaan.js?v=66"></script>
+<script src="../js/setelan.js?v=67"></script>
+<script src="../landing/isi-bawaan.js?v=67"></script>
 <script>
 (function () {
   var pin = '', token = null, tokenSampai = 0, berubah = false;
@@ -264,6 +274,7 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
   var MEDAN = [['p-harga', 'promo', 'harga', 'n'], ['p-normal', 'promo', 'normal', 'n'], ['p-kuota', 'promo', 'kuota', 'n'], ['p-terjual', 'promo', 'terjual', 'n'],
     ['p-pita', 'promo', 'pita'], ['w-nomor', 'wa', 'nomor'],
     ['s-kait', 'smp', 'kait'], ['s-judul', 'smp', 'judul'], ['s-sub', 'smp', 'sub'], ['s-tombol-tes', 'smp', 'tombol_tes'], ['s-catatan-tes', 'smp', 'catatan_tes'],
+    ['s-isi-judul', 'smp', 'isi_judul'], ['s-isi-intro', 'smp', 'isi_intro'], ['s-isi-poin1', 'smp', 'isi_poin1'], ['s-isi-poin2', 'smp', 'isi_poin2'], ['s-isi-poin3', 'smp', 'isi_poin3'], ['s-isi-poin4', 'smp', 'isi_poin4'],
     ['s-judul-tawaran', 'smp', 'judul_tawaran'], ['s-poin1', 'smp', 'poin1'], ['s-poin2', 'smp', 'poin2'], ['s-poin3', 'smp', 'poin3'],
     ['s-label-umum', 'smp', 'label_umum'], ['s-melayang', 'smp', 'label_melayang'], ['s-pesan-umum', 'smp', 'pesan_umum'],
     ['s-label-promo', 'smp', 'label_promo_hasil'], ['s-pesan-promo', 'smp', 'pesan_promo_hasil'], ['s-label-tanya', 'smp', 'label_tanya_hasil'], ['s-pesan-tanya', 'smp', 'pesan_tanya_hasil'],

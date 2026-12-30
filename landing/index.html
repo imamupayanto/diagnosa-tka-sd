@@ -279,6 +279,10 @@ footer { padding: 24px 0 110px; text-align: center; }
 .tautan-kecil { display: block; text-align: center; font-size: .9rem; color: inherit; opacity: .9; margin-top: 6px; }
 .lengkap > summary { cursor: pointer; font-weight: 800; text-align: center; color: var(--tua); padding: 12px; list-style: none; }
 .lengkap > summary::-webkit-details-marker { display: none; }
+.layar-app { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; }
+.layar-app figure { flex: 0 0 62%; max-width: 260px; margin: 0; scroll-snap-align: start; text-align: center; }
+.layar-app img { width: 100%; height: auto; border-radius: 16px; border: 1px solid #e2d5c8; box-shadow: var(--bayang); }
+.layar-app figcaption { font-weight: 800; font-size: .9rem; margin-top: 6px; }
 .catatan-tka { font-size: .85rem; color: var(--pudar); }
 </style>
 </head>
@@ -297,6 +301,18 @@ footer { padding: 24px 0 110px; text-align: center; }
 
 <main class="wadah">
 
+<section id="isi-app">
+  <h2 id="s-isi-judul">Isi aplikasinya</h2>
+  <p id="s-isi-intro">Tes gratis ini baru langkah awal, cuma 12 soal untuk melihat mapel mana yang perlu dikejar. Program utamanya ada di aplikasi:</p>
+  <ul class="cek-poin"><li id="s-isi-poin1">Latihan 15 menit sehari sesuai kelemahan anak</li><li id="s-isi-poin2">Soal yang salah diulang sampai paham</li><li id="s-isi-poin3">Tes perkembangan tiap 2 minggu dan laporan untuk orang tua</li><li id="s-isi-poin4">Simulasi TKA lengkap dan tryout akhir pekan</li></ul>
+  <div class="layar-app">
+    <figure><img src="img/smp-latihan.webp" width="600" height="690" alt="Layar beranda aplikasi: latihan harian dan menu try out" loading="lazy"><figcaption>Latihan harian</figcaption></figure>
+    <figure><img src="img/smp-peta.webp" width="600" height="715" alt="Layar peta materi TKA SMP" loading="lazy"><figcaption>Peta materi</figcaption></figure>
+    <figure><img src="img/smp-belajar.webp" width="600" height="745" alt="Layar ruang belajar dengan pelajaran singkat" loading="lazy"><figcaption>Ruang belajar</figcaption></figure>
+  </div>
+  <p class="kecil tengah">Geser untuk melihat layar lainnya →</p>
+</section>
+
 <section>
   <h2>Begini hasil tesnya</h2>
   <div class="hp">
@@ -312,7 +328,6 @@ footer { padding: 24px 0 110px; text-align: center; }
     <div class="r-saran"><b>💊 Saran:</b> latihan 15 menit sehari, mulai dari materi tadi.</div>
   </div>
   <p class="kecil tengah">Ini contoh. Hasil asli anak Anda keluar setelah tes.</p>
-  <a class="cta-tes isi j-tes" href="../smp/?pembeli&amp;langsung">Mulai Tes Gratis</a>
 </section>
 
 <section id="harga">
@@ -345,9 +360,10 @@ footer { padding: 24px 0 110px; text-align: center; }
   <div id="testi-isi"></div>
 </section>
 
-<section id="faq">
-  <h2>Pertanyaan yang sering muncul</h2>
-</section>
+<details class="lengkap" id="faq-wadah">
+  <summary>Pertanyaan umum ▾</summary>
+  <section id="faq"></section>
+</details>
 
 <details class="lengkap" id="lengkap">
   <summary>Penjelasan lengkap ▾</summary>
@@ -356,17 +372,6 @@ footer { padding: 24px 0 110px; text-align: center; }
     <div class="langkah"><div class="no">1</div><div><b>Periksa, gratis</b>12 soal, ±15 menit.</div></div>
     <div class="langkah"><div class="no">2</div><div><b>Diagnosa</b>Anda tahu perkiraan nilai anak dan materi yang kurang.</div></div>
     <div class="langkah"><div class="no">3</div><div><b>Latihan harian</b>15 menit sehari, fokus ke materi yang kurang.</div></div>
-  </section>
-  <section>
-    <h2>Yang anak Anda dapatkan</h2>
-    <div class="nilai-grid">
-      <div><span>🎯</span><b>Latihan personal 15 menit sehari</b><small>Disusun dari kelemahan anak</small></div>
-      <div><span>🔁</span><b>Soal salah diulang</b><small>Sampai anak benar-benar bisa</small></div>
-      <div><span>📋</span><b>Tes kemajuan tiap 2 minggu</b><small>Plus laporan untuk orang tua</small></div>
-      <div><span>⏱️</span><b>Simulasi TKA lengkap</b><small>Seperti hari H</small></div>
-      <div><span>🖨️</span><b>Try out siap cetak</b><small>Soal model TKA SMP</small></div>
-      <div><span>📝</span><b>Try out akhir pekan</b><small>Tiap Sabtu dan Minggu</small></div>
-    </div>
   </section>
   <section>
     <h2>Disusun oleh Imam Upayanto dan tim</h2>
@@ -386,8 +391,8 @@ footer { padding: 24px 0 110px; text-align: center; }
 <footer class="wadah kecil">Nilai TKA dipakai untuk jalur prestasi; aturan pastinya ditetapkan pemerintah daerah masing-masing. Perkiraan nilai adalah gambaran dari hasil latihan, bukan jaminan nilai TKA. Bukan produk resmi Kemendikdasmen.</footer>
 
 <a class="wa-melayang" id="wa-tanya" href="#" target="_blank" rel="noopener" aria-label="Tanya di WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.5.8 4.9 2.1 6.9L3.6 28.4a.6.6 0 0 0 .8.7l6.1-1.9a13.4 13.4 0 0 0 5.5 1.2c7.2 0 13-5.6 13-12.6S23.2 3 16 3z"/><path fill="#25d366" d="M11.6 9.4c.3 0 .6 0 .8.5l1.2 2.8c.1.3.1.6-.1.8l-1 1.2c-.2.2-.2.5 0 .8a10 10 0 0 0 4.4 3.8c.3.1.6.1.8-.1l1.2-1.4c.2-.3.5-.3.8-.2l2.8 1.3c.3.2.5.4.4.8-.2 1.6-1.7 2.8-3.4 2.7-4.7-.4-9.5-4.8-9.9-9.6-.2-1.7 1-3.3 2-3.4z"/></svg><span>Tanya di WA</span></a>
-<script src="../js/setelan.js?v=66"></script>
-<script src="isi-bawaan.js?v=66"></script>
+<script src="../js/setelan.js?v=67"></script>
+<script src="isi-bawaan.js?v=67"></script>
 <script>
 // Landing khusus SMP. Semua teks, promo, WA, FAQ dan testimoni bisa diubah dari /admin/landing.html.
 // Isi diambil dari Supabase; gagal atau lebih dari 1,5 detik: memakai isi bawaan (isi-bawaan.js).
@@ -454,6 +459,9 @@ footer { padding: 24px 0 110px; text-align: center; }
     if (ada(s.catatan_tes)) isiTeks($('s-catatan-tes'), s.catatan_tes);
     if (ada(s.tombol_tes)) semua('.j-tes', function (a) { a.textContent = s.tombol_tes; });
     if (ada(s.judul_tawaran)) isiTeks($('s-judul-tawaran'), s.judul_tawaran);
+    if (ada(s.isi_judul)) isiTeks($('s-isi-judul'), s.isi_judul);
+    if (ada(s.isi_intro)) isiTeks($('s-isi-intro'), s.isi_intro);
+    ['isi_poin1', 'isi_poin2', 'isi_poin3', 'isi_poin4'].forEach(function (k) { var li = $('s-' + k.replace('_', '-')); if (!li || !(k in s)) return; if (ada(s[k])) isiTeks(li, s[k]); else li.remove(); });
     ['poin1', 'poin2', 'poin3'].forEach(function (k) { var li = $('s-' + k); if (ada(s[k])) isiTeks(li, s[k]); else li.remove(); });
     if (ada(s.label_umum)) semua('.j-wa', function (a) { a.textContent = s.label_umum; });
     if (ada(s.label_melayang)) { var wt = $('wa-tanya'), sp = wt.querySelector('span'); sp.textContent = s.label_melayang; wt.setAttribute('aria-label', s.label_melayang + ' lewat WhatsApp'); }
@@ -464,7 +472,7 @@ footer { padding: 24px 0 110px; text-align: center; }
       var d = document.createElement('details'), sm = document.createElement('summary'), pp = document.createElement('p');
       sm.textContent = f.tanya; isiTeks(pp, f.jawab); d.appendChild(sm); d.appendChild(pp); faq.appendChild(d);
     });
-    if (tp.faq === false || !faq.querySelector('details')) faq.style.display = 'none';
+    if (tp.faq === false || !faq.querySelector('details')) $('faq-wadah').style.display = 'none';
     var ts = $('testi'), wadah = $('testi-isi');
     if (tp.testimoni !== false) {
       o.testimoni.forEach(function (t) {
