@@ -105,7 +105,7 @@
     var contohGratis = nama === 'pelajaran' && arg === PELAJARAN_GRATIS;
     if (!terbuka() && !LAYAR_GRATIS[nama] && !contohGratis) { if (S.profil) toast('🔒 Menu ini terbuka setelah program dibeli.'); nama = 'beli'; arg = { terkunci: 1 }; }
     // Dari landing iklan (?langsung): calon pembeli langsung masuk tes gratis, tanpa isi nama, kota dan No. WA.
-    if (!S.profil && LANGSUNG && !terbuka() && nama !== 'tentang' && nama !== 'kunci' && nama !== 'beli') {
+    if (!S.profil && LANGSUNG && nama !== 'tentang' && nama !== 'kunci' && nama !== 'beli') {
       S.profil = { nama: 'Siswa', kota: '', wa: '', sekolah: '', tanpaNama: 1 }; E.simpan();
       if (!S.berjalan && !E.diagSelesai()) { layar = 'tes'; return mulaiTes(E.buatDiag('kilat')); }
     }
