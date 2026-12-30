@@ -75,7 +75,7 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
     <div class="kartu">
       <h2>Gambar atas (di bawah judul)</h2>
       <div id="slot-hero"></div>
-      <div class="kecil">Kosongkan bila tidak mau ada gambar. Pakai gambar ilustrasi, jangan foto anak asli tanpa izin.</div>
+      <div class="kecil">Tanpa unggahan, landing memakai gambar bawaan. Pakai gambar ilustrasi, jangan foto anak asli tanpa izin.</div>
     </div>
     <div class="kartu">
       <h2>Isi aplikasinya (di bawah tombol tes)</h2>
@@ -288,7 +288,7 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
     isi = lengkapi(x);
     MEDAN.forEach(function (m) { var e = $(m[0]), v = isi[m[1]][m[2]]; if (m[3] === 'c') e.checked = v !== false; else e.value = v == null ? '' : v; });
     $('p-sampai').value = keInput(isi.promo.sampai);
-    var sh = $('slot-hero'); sh.textContent = ''; sh.appendChild(pilihGambar(isi.gambar.hero_smp || '', '', 1200, function (u) { isi.gambar.hero_smp = u; }));
+    var sh = $('slot-hero'); sh.textContent = ''; sh.appendChild(pilihGambar(isi.gambar.hero_smp || '', '../landing/img/hero-smp.webp', 1200, function (u) { isi.gambar.hero_smp = u; }));
     daftarTesti(); daftarFaq();
   }
   function bacaForm() {

@@ -337,7 +337,8 @@ details { border: 1px solid #e6edf7; box-shadow: none; }
   <p class="kait" id="s-kait">🎓 Untuk orang tua siswa kelas 9 SMP</p>
   <h1 id="s-judul">Nilai TKA nentuin peluang masuk SMA negeri. Cek kesiapan anak kelas 9, gratis.</h1>
   <p class="sub" id="s-sub">12 soal Matematika dan Bahasa Indonesia, sekitar 15 menit. Hasilnya langsung keluar: mapel yang <b>sudah kuat</b> dan yang <b>perlu dikejar</b>.</p>
-  <img class="hero-gambar" id="s-hero-img" alt="Siswa SMP belajar dengan senang" hidden>
+  <!-- Gambar ilustrasi, bukan foto anak asli. Bisa diganti dari admin landing (Gambar atas). -->
+  <img class="hero-gambar" id="s-hero-img" src="img/hero-smp.webp" width="1000" height="750" alt="Ilustrasi siswa SMP berseragam putih-biru belajar dengan HP di meja, didampingi ibunya yang tersenyum">
   <a class="cta-tes isi j-tes" href="../smp/?pembeli&amp;langsung" id="s-tombol-tes">Mulai Tes Gratis</a>
   <p class="kecil" id="s-catatan-tes">Gratis. Anak mengerjakan langsung di HP, tanpa install.</p>
   <a class="tautan-kecil" href="#lengkap">Lihat penjelasan lengkap ↓</a>
@@ -499,7 +500,7 @@ details { border: 1px solid #e6edf7; box-shadow: none; }
         });
       }
     }
-    var hg = o.gambar.hero_smp, hi = $('s-hero-img'); if (hi && ada(hg) && hg.indexOf(GAMBAR_OK) === 0) { hi.onerror = function () { hi.hidden = true; }; hi.src = hg; hi.hidden = false; }
+    var hg = o.gambar.hero_smp, hi = $('s-hero-img'); if (hi && ada(hg) && hg.indexOf(GAMBAR_OK) === 0) { var hAsli = hi.getAttribute('src'); hi.onerror = function () { hi.onerror = null; hi.src = hAsli; }; hi.removeAttribute('width'); hi.removeAttribute('height'); hi.src = hg; }
     if (ada(s.kait)) isiTeks($('s-kait'), s.kait); else $('s-kait').style.display = 'none';
     if (ada(s.judul)) isiTeks($('s-judul'), s.judul);
     if (ada(s.sub)) isiTeks($('s-sub'), s.sub);
