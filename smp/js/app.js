@@ -733,7 +733,21 @@
       var h = { apikey: c.KUNCI, 'Content-Type': 'application/json' }; if (/^eyJ/.test(c.KUNCI)) h.Authorization = 'Bearer ' + c.KUNCI;
       fetch(c.URL.replace(/\/+$/, '') + '/rest/v1/rpc/ambil_isi_landing', { method: 'POST', headers: h, body: '{}' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { var x = j && j.isi && j.isi.smp; if (x) for (var k in ISI_SMP) if (typeof x[k] === 'string' && x[k].trim()) ISI_SMP[k] = x[k].trim(); }, function () {});
+        .then(function (j) {
+          var isi = j && j.isi, x = isi && isi.smp; if (x) for (var k in ISI_SMP) if (typeof x[k] === 'string' && x[k].trim()) ISI_SMP[k] = x[k].trim();
+          // Harga, kuota dan batas promo ikut admin landing, sama dengan landing.
+          var pr = isi && isi.promo, J = TKA.JUAL, ok = function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; };
+          if (!pr || !J) return;
+          if (ok(pr.normal) && pr.normal > 0) J.HARGA_NORMAL = pr.normal;
+          if (ok(pr.harga) && pr.harga > 0) J.PROMO.HARGA = pr.harga;
+          if (ok(pr.kuota)) J.PROMO.KUOTA = pr.kuota;
+          if (ok(pr.terjual)) J.PROMO.TERJUAL = pr.terjual;
+          if (typeof pr.sampai === 'string' && !isNaN(Date.parse(pr.sampai))) J.PROMO.SAMPAI = pr.sampai;
+          if (typeof pr.label === 'string' && pr.label.trim()) J.PROMO.LABEL = pr.label.trim();
+          if (isi.tampil && isi.tampil.promo === false) J.PROMO.SAMPAI = '2000-01-01T00:00:00+07:00';
+          var p = TKA.promo(); J.HARGA = p.harga; J.HARGA_CORET = p.aktif ? p.normal : 0;
+          if (layar === 'beli') APP.ke('beli');
+        }, function () {});
     } catch (e) {}
   })();
   function pesanHasil(t, jenis) {

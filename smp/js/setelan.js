@@ -14,7 +14,7 @@
   TKA.JUAL = {
     WA: '6285925777271',          // nomor CS utama
     HARGA_NORMAL: 197000,
-    PROMO: { HARGA: 78000, KUOTA: 100, TERJUAL: 0, SAMPAI: '2026-12-26T23:59:59+07:00', LABEL: 'Sabtu, 26 Desember 2026 pukul 23.59 WIB' },
+    PROMO: { HARGA: 49000, KUOTA: 100, TERJUAL: 57, SAMPAI: '2026-12-31T23:59:59+07:00', LABEL: 'Kamis, 31 Desember 2026 pukul 23.59 WIB' }, // cadangan; aplikasi SMP memakai promo dari admin landing bila tersambung
     GARANSI_HARI: 30              // garansi kemajuan: minimal hari misi sebelum boleh klaim
   };
   // Harga yang berlaku sekarang, dihitung dari kuota dan tanggal promo.
