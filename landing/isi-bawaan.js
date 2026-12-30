@@ -19,6 +19,7 @@ window.ISI_BAWAAN_LANDING = {
   "testimoni": true,
   "faq": true
  },
+ "gambar": { "hero_smp": "" },
  "testimoni": [],
  "smp": {
   "kait": "🎓 Untuk orang tua siswa kelas 9 SMP",

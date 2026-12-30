@@ -302,6 +302,7 @@ h2 { color: var(--tua); font-size: 1.4rem; letter-spacing: -.01em; }
 .merek img { box-shadow: 0 2px 8px rgba(0,0,0,.2); }
 .lencana.smp { background: #fff; color: #0b2e6b; }
 .kait { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.28); box-shadow: none; font-weight: 800; font-size: .92rem; }
+.hero-gambar { display: block; width: 100%; height: auto; border-radius: 20px; margin: 16px 0 4px; box-shadow: 0 14px 34px rgba(5,20,60,.35); }
 .hero .cta-tes.isi, .akhir .cta-tes.isi { background: #fff; color: #0b2e6b; box-shadow: 0 10px 26px rgba(5,20,60,.35); }
 .cta-tes.isi { background: var(--grad); color: #fff; box-shadow: 0 10px 24px rgba(29,78,216,.28); }
 .cek-poin li::before { background: #1d4ed8; }
@@ -336,6 +337,7 @@ details { border: 1px solid #e6edf7; box-shadow: none; }
   <p class="kait" id="s-kait">🎓 Untuk orang tua siswa kelas 9 SMP</p>
   <h1 id="s-judul">Nilai TKA nentuin peluang masuk SMA negeri. Cek kesiapan anak kelas 9, gratis.</h1>
   <p class="sub" id="s-sub">12 soal Matematika dan Bahasa Indonesia, sekitar 15 menit. Hasilnya langsung keluar: mapel yang <b>sudah kuat</b> dan yang <b>perlu dikejar</b>.</p>
+  <img class="hero-gambar" id="s-hero-img" alt="Siswa SMP belajar dengan senang" hidden>
   <a class="cta-tes isi j-tes" href="../smp/?pembeli&amp;langsung" id="s-tombol-tes">Mulai Tes Gratis</a>
   <p class="kecil" id="s-catatan-tes">Gratis. Anak mengerjakan langsung di HP, tanpa install.</p>
   <a class="tautan-kecil" href="#lengkap">Lihat penjelasan lengkap ↓</a>
@@ -435,8 +437,8 @@ details { border: 1px solid #e6edf7; box-shadow: none; }
 <footer class="wadah kecil">Nilai TKA dipakai untuk jalur prestasi; aturan pastinya ditetapkan pemerintah daerah masing-masing. Perkiraan nilai adalah gambaran dari hasil latihan, bukan jaminan nilai TKA. Bukan produk resmi Kemendikdasmen.</footer>
 
 <a class="wa-melayang" id="wa-tanya" href="#" target="_blank" rel="noopener" aria-label="Tanya di WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.5.8 4.9 2.1 6.9L3.6 28.4a.6.6 0 0 0 .8.7l6.1-1.9a13.4 13.4 0 0 0 5.5 1.2c7.2 0 13-5.6 13-12.6S23.2 3 16 3z"/><path fill="#25d366" d="M11.6 9.4c.3 0 .6 0 .8.5l1.2 2.8c.1.3.1.6-.1.8l-1 1.2c-.2.2-.2.5 0 .8a10 10 0 0 0 4.4 3.8c.3.1.6.1.8-.1l1.2-1.4c.2-.3.5-.3.8-.2l2.8 1.3c.3.2.5.4.4.8-.2 1.6-1.7 2.8-3.4 2.7-4.7-.4-9.5-4.8-9.9-9.6-.2-1.7 1-3.3 2-3.4z"/></svg><span>Tanya di WA</span></a>
-<script src="../js/setelan.js?v=67"></script>
-<script src="isi-bawaan.js?v=67"></script>
+<script src="../js/setelan.js?v=70"></script>
+<script src="isi-bawaan.js?v=70"></script>
 <script>
 // Landing khusus SMP. Semua teks, promo, WA, FAQ dan testimoni bisa diubah dari /admin/landing.html.
 // Isi diambil dari Supabase; gagal atau lebih dari 1,5 detik: memakai isi bawaan (isi-bawaan.js).
@@ -449,7 +451,7 @@ details { border: 1px solid #e6edf7; box-shadow: none; }
   function angka(v) { return typeof v === 'number' && isFinite(v) && v >= 0; }
   function gabung(isi) {
     var o = {}, x = isi && typeof isi === 'object' ? isi : {};
-    ['promo', 'wa', 'tampil', 'smp'].forEach(function (k) { o[k] = Object.assign({}, B[k] || {}, x[k] || {}); });
+    ['promo', 'wa', 'tampil', 'smp', 'gambar'].forEach(function (k) { o[k] = Object.assign({}, B[k] || {}, x[k] || {}); });
     o.testimoni = Array.isArray(x.testimoni) ? x.testimoni : (B.testimoni || []);
     o.smp.faq = Array.isArray(x.smp && x.smp.faq) ? x.smp.faq : ((B.smp && B.smp.faq) || []);
     return o;
@@ -497,6 +499,7 @@ details { border: 1px solid #e6edf7; box-shadow: none; }
         });
       }
     }
+    var hg = o.gambar.hero_smp, hi = $('s-hero-img'); if (hi && ada(hg) && hg.indexOf(GAMBAR_OK) === 0) { hi.onerror = function () { hi.hidden = true; }; hi.src = hg; hi.hidden = false; }
     if (ada(s.kait)) isiTeks($('s-kait'), s.kait); else $('s-kait').style.display = 'none';
     if (ada(s.judul)) isiTeks($('s-judul'), s.judul);
     if (ada(s.sub)) isiTeks($('s-sub'), s.sub);

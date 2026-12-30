@@ -73,6 +73,11 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
       <div class="kecil">Tombol tes membuka tes gratis 12 soal di aplikasi SMP. Tulis **kata** untuk huruf tebal.</div>
     </div>
     <div class="kartu">
+      <h2>Gambar atas (di bawah judul)</h2>
+      <div id="slot-hero"></div>
+      <div class="kecil">Kosongkan bila tidak mau ada gambar. Pakai gambar ilustrasi, jangan foto anak asli tanpa izin.</div>
+    </div>
+    <div class="kartu">
       <h2>Isi aplikasinya (di bawah tombol tes)</h2>
       <label class="f" for="s-isi-judul">Judul</label><input id="s-isi-judul" type="text">
       <label class="f" for="s-isi-intro">Kalimat pembuka</label><textarea id="s-isi-intro"></textarea>
@@ -135,8 +140,8 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
 
 <div class="bawah" id="bawah" hidden><div class="isi-bawah"><div id="status" class="kecil"></div><button id="simpan">Simpan</button></div></div>
 
-<script src="../js/setelan.js?v=67"></script>
-<script src="../landing/isi-bawaan.js?v=67"></script>
+<script src="../js/setelan.js?v=70"></script>
+<script src="../landing/isi-bawaan.js?v=70"></script>
 <script>
 (function () {
   var pin = '', token = null, tokenSampai = 0, berubah = false;
@@ -237,7 +242,7 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
   var isi = null;
   function lengkapi(x) {
     var b = salin(window.ISI_BAWAAN_LANDING), o = x && typeof x === 'object' ? salin(x) : {};
-    ['promo', 'wa', 'tampil', 'smp'].forEach(function (k) { o[k] = Object.assign({}, b[k], o[k] || {}); });
+    ['promo', 'wa', 'tampil', 'smp', 'gambar'].forEach(function (k) { o[k] = Object.assign({}, b[k], o[k] || {}); });
     if (!Array.isArray(o.smp.faq)) o.smp.faq = salin(b.smp.faq);
     if (!Array.isArray(o.testimoni)) o.testimoni = b.testimoni;
     return o;
@@ -283,6 +288,7 @@ button.hapus { background: #fff; color: #dc2626; border: 1px solid #fecaca; }
     isi = lengkapi(x);
     MEDAN.forEach(function (m) { var e = $(m[0]), v = isi[m[1]][m[2]]; if (m[3] === 'c') e.checked = v !== false; else e.value = v == null ? '' : v; });
     $('p-sampai').value = keInput(isi.promo.sampai);
+    var sh = $('slot-hero'); sh.textContent = ''; sh.appendChild(pilihGambar(isi.gambar.hero_smp || '', '', 1200, function (u) { isi.gambar.hero_smp = u; }));
     daftarTesti(); daftarFaq();
   }
   function bacaForm() {
