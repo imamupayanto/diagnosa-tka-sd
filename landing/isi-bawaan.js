@@ -6,8 +6,8 @@ window.ISI_BAWAAN_LANDING = {
   "normal": 197000,
   "kuota": 100,
   "terjual": 0,
-  "sampai": "2026-12-31T23:59:59+07:00",
-  "label": "Kamis, 31 Desember 2026 pukul 23.59 WIB",
+  "sampai": "2027-01-03T23:59:59+07:00",
+  "label": "Minggu, 3 Januari 2027 pukul 23.59 WIB",
   "pita": "🔥 Promo {harga} sampai {sampai} · lihat harga"
  },
  "wa": {
