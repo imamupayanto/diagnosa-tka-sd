@@ -270,7 +270,7 @@
       var merah = TKA.URUT_MATERI.filter(function (m) { return E.kesehatan(m).status === 'merah'; }).map(function (m) { return TKA.MATERI[m].nama; });
       if (merah.length) t += '\n- Materi yang perlu dilatih: ' + merah.join(', ');
     }
-    return t + '\n\nSaya ingin membuka program 100 hari (' + rupiah(J.HARGA) + '). Bagaimana cara pembayarannya?\n\nRef: DTK-SMP-C';
+    return t + '\n\nSaya ingin membuka program 100 hari (' + rupiah(J.HARGA) + '). Bagaimana cara pembayarannya?\n\nRef: DTK-SMP-C' + labelIklan();
   }
   // ---------- bukti dari jawaban anak sendiri ----------
   function polos(x) { return String(x || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -384,7 +384,7 @@
       '<div class="harga">' + (J.HARGA_CORET > J.HARGA ? '<s>' + rupiah(J.HARGA_CORET) + '</s> ' : '') + '<b>' + rupiah(J.HARGA) + '</b><span>sekali bayar, sampai hari TKA, untuk 1 anak</span></div>' +
       '<p class="banding-les">' + lesLebihMahal + '</p>' +
       (TKA.promo().aktif ? '<p class="promo-app">🔥 Harga promo berlaku sampai <b>' + TKA.promo().label + '</b>. Setelah itu kembali ' + rupiah(TKA.promo().normal) + '.</p>' : '') +
-      '<a class="utama besar tombol-wa" href="https://wa.me/' + J.WA + '?text=' + encodeURIComponent(pesanWA()) + '" target="_blank" rel="noopener" data-lacak="InitiateCheckout">💬 Buka program lewat WhatsApp</a>' +
+      '<a class="utama besar tombol-wa" href="https://wa.me/' + J.WA + '?text=' + encodeURIComponent(pesanWA()) + '" target="_blank" rel="noopener" data-lacak="InitiateCheckout Contact">💬 Buka program lewat WhatsApp</a>' +
       '<p class="kecil tengah">Pesan berisi hasil pemeriksaan sudah disiapkan. Setelah transfer, Anda menerima kode akses lewat WhatsApp.</p>' +
       '<p class="tengah"><button class="tipis" data-act="bukaPelajaran" data-id="' + PELAJARAN_GRATIS + '">👀 Intip 1 contoh pelajaran gratis</button></p></div>';
     h += '<div class="kartu garansi"><h2>🛡️ Garansi uang kembali</h2><p>Jika ' + nama + ' sudah menjalankan latihan harian minimal ' + J.GARANSI_HARI + ' hari dan nilai perkiraan di tes kemajuan tidak naik, uang Anda kembali penuh. Cukup kirim laporan dari dashboard orang tua.</p></div>';
@@ -760,13 +760,15 @@
     var skor = nilai.length ? 'Skornya ' + nilai.map(function (x) { return x.m + ' ' + x.n; }).join(', ') : 'Sudah ada hasilnya';
     var lemah = nilai.slice().sort(function (a, b) { return a.n - b.n; })[0];
     var x = ISI_SMP[jenis === 'promo' ? 'pesan_promo_hasil' : 'pesan_tanya_hasil'].replace(/\{skor\}/g, skor).replace(/\{mapel\}/g, lemah ? lemah.m : 'Materi yang merah');
-    return x + '\nKode hasil: ' + t.kodeHasil + '\n\nRef: DTK-SMP-C';
+    return x + '\nKode hasil: ' + t.kodeHasil + '\n\nRef: ' + (jenis === 'promo' ? 'DTK-SMP-CP' : 'DTK-SMP-CT') + labelIklan();
   }
+  // Label iklan (dari utm di alamat landing), disimpan landing; hanya huruf dan angka.
+  function labelIklan() { try { var l = (localStorage.getItem('tka_iklan') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 16); return l ? '-' + l : ''; } catch (e) { return ''; } }
   function kartuKirimAdmin(t) {
     if (!t.kodeHasil || !TKA.JUAL) return '';
     if (!terbuka()) return '<div class="kartu"><h2>Mau dibantu kejar nilainya?</h2><p class="kecil">Chat Admin di WhatsApp. Kode hasil: <b>' + t.kodeHasil + '</b></p>' +
-      '<a class="utama besar tombol-wa" href="https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanHasil(t, 'promo')) + '" target="_blank" rel="noopener">' + esc(ISI_SMP.label_promo_hasil) + '</a>' +
-      '<p class="tengah" style="margin-top:8px"><a class="tombol tipis" href="https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanHasil(t, 'tanya')) + '" target="_blank" rel="noopener">' + esc(ISI_SMP.label_tanya_hasil) + '</a></p>' +
+      '<a class="utama besar tombol-wa" href="https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanHasil(t, 'promo')) + '" target="_blank" rel="noopener" data-lacak="InitiateCheckout Contact">' + esc(ISI_SMP.label_promo_hasil) + '</a>' +
+      '<p class="tengah" style="margin-top:8px"><a class="tombol tipis" href="https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent(pesanHasil(t, 'tanya')) + '" target="_blank" rel="noopener" data-lacak="InitiateCheckout Contact">' + esc(ISI_SMP.label_tanya_hasil) + '</a></p>' +
       '<p class="tengah" style="margin-top:8px"><a class="tombol tipis" href="https://wa.me/?text=' + encodeURIComponent(pesanOrtuHasil(t)) + '" target="_blank" rel="noopener">📲 Kirim rapor ini ke WA Ayah/Bunda</a></p>' +
       '</div>';
     return '<div class="kartu"><h2>Kirim hasil ini</h2><p class="kecil">Kirim ke Admin untuk dibantu baca hasilnya, atau teruskan ke WA Ayah/Bunda. Kode hasil: <b>' + t.kodeHasil + '</b></p>' +
@@ -1323,7 +1325,7 @@
       try { history.replaceState(null, '', location.pathname + (PRATINJAU ? '?pembeli' : '')); } catch (e) {}
     }
     document.addEventListener('click', function (e) {
-      var lk = e.target.closest('[data-lacak]'); if (lk) { var kirimLk = function () { TKA.lacakOrtu(lk.dataset.lacak, { value: TKA.JUAL.HARGA, currency: 'IDR' }); }; if (/^https:\/\/wa\.me\//.test(lk.href || '')) TKA.bukaWA(e, lk, kirimLk); else kirimLk(); }
+      var lk = e.target.closest('[data-lacak]'); if (lk) { var kirimLk = function () { lk.dataset.lacak.split(' ').forEach(function (nm) { TKA.lacakOrtu(nm, nm === 'Contact' ? { jalur: 'smp' } : { value: TKA.JUAL.HARGA, currency: 'IDR' }); }); }; if (/^https:\/\/wa\.me\//.test(lk.href || '')) TKA.bukaWA(e, lk, kirimLk); else kirimLk(); }
       var b = e.target.closest('[data-act],[data-go]'); if (!b || b.disabled) return;
       if (b.dataset.go) { if (S.berjalan && layar === 'tes') E.simpan(); APP.ke(b.dataset.go, b.dataset.arg); }
       else if (AKSI_BERBAYAR[b.dataset.act] && !terbuka() && !(b.dataset.act === 'bukaPelajaran' && b.dataset.id === PELAJARAN_GRATIS)) { toast('🔒 Bagian ini terbuka setelah program dibeli.'); APP.ke('beli', { terkunci: 1 }); }
