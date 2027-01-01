@@ -383,7 +383,7 @@
       '<li>Dashboard orang tua dikunci dengan PIN</li></ul></details>' +
       '<div class="harga">' + (J.HARGA_CORET > J.HARGA ? '<s>' + rupiah(J.HARGA_CORET) + '</s> ' : '') + '<b>' + rupiah(J.HARGA) + '</b><span>sekali bayar, sampai hari TKA, untuk 1 anak</span></div>' +
       '<p class="banding-les">' + lesLebihMahal + '</p>' +
-      (TKA.promo().aktif ? '<p class="promo-app">🔥 Harga promo berlaku sampai <b>' + TKA.promo().label + '</b>. Setelah itu kembali ' + rupiah(TKA.promo().normal) + '.</p>' : '') +
+      (TKA.promo().aktif ? '<p class="promo-app">🔥 Promo Tahun Baru berlaku sampai <b>' + TKA.promo().label + '</b>. Setelah itu kembali ' + rupiah(TKA.promo().normal) + '.</p>' : '') +
       '<a class="utama besar tombol-wa" href="https://wa.me/' + J.WA + '?text=' + encodeURIComponent(pesanWA()) + '" target="_blank" rel="noopener" data-lacak="InitiateCheckout Contact">💬 Buka program lewat WhatsApp</a>' +
       '<p class="kecil tengah">Pesan berisi hasil pemeriksaan sudah disiapkan. Setelah transfer, Anda menerima kode akses lewat WhatsApp.</p>' +
       '<p class="tengah"><button class="tipis" data-act="bukaPelajaran" data-id="' + PELAJARAN_GRATIS + '">👀 Intip 1 contoh pelajaran gratis</button></p></div>';

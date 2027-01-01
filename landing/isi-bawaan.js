@@ -8,7 +8,7 @@ window.ISI_BAWAAN_LANDING = {
   "terjual": 0,
   "sampai": "2027-01-03T23:59:59+07:00",
   "label": "Minggu, 3 Januari 2027 pukul 23.59 WIB",
-  "pita": "🔥 Promo {harga} sampai {sampai} · lihat harga"
+  "pita": "🔥 Promo Tahun Baru {harga} sampai {sampai} · lihat harga"
  },
  "wa": {
   "nomor": "6285925777271"
