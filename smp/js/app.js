@@ -270,7 +270,7 @@
       var merah = TKA.URUT_MATERI.filter(function (m) { return E.kesehatan(m).status === 'merah'; }).map(function (m) { return TKA.MATERI[m].nama; });
       if (merah.length) t += '\n- Materi yang perlu dilatih: ' + merah.join(', ');
     }
-    return t + '\n\nSaya ingin membuka program 100 hari (' + rupiah(J.HARGA) + '). Bagaimana cara pembayarannya?\n\nRef: DTK-SMP-C' + labelIklan();
+    return t + '\n\nSaya ingin membuka program 100 hari (' + rupiah(J.HARGA) + '). Bagaimana cara pembayarannya?\n\nRef: ' + (E.diagSelesai() ? 'TES-APP' : 'APP') + labelIklan();
   }
   // ---------- bukti dari jawaban anak sendiri ----------
   function polos(x) { return String(x || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -714,7 +714,7 @@
     var kuat = kuatTes(t), lemah = lemahTes(t), P = S.profil || {}, x = "Halo Kak Zahra, ini hasil tes awal " + (P.tanpaNama || !P.nama ? "anak saya" : P.nama) + (P.kota ? " dari " + P.kota : "") + " (SMP).";
     if (kuat.length) x += "\nSudah bagus: " + kuat.join("; ");
     if (lemah.length) x += "\nPerlu dilatih: " + lemah.join("; ");
-    return x + "\nKode hasil: " + t.kodeHasil + "\n\nRef: DTK-SMP-C";
+    return x + "\nKode hasil: " + t.kodeHasil + "\n\nRef: PEMBELI";
   }
   function pesanOrtuHasil(t) {
     var P = S.profil || {}, nama = P.nama || 'Siswa', x = 'Hasil Cek Kilat TKA SMP — ' + nama + (P.kota ? ' (' + P.kota + ')' : '') + ':\n';
@@ -760,7 +760,7 @@
     var skor = nilai.length ? 'Skornya ' + nilai.map(function (x) { return x.m + ' ' + x.n; }).join(', ') : 'Sudah ada hasilnya';
     var lemah = nilai.slice().sort(function (a, b) { return a.n - b.n; })[0];
     var x = ISI_SMP[jenis === 'promo' ? 'pesan_promo_hasil' : 'pesan_tanya_hasil'].replace(/\{skor\}/g, skor).replace(/\{mapel\}/g, lemah ? lemah.m : 'Materi yang merah');
-    return x + '\nKode hasil: ' + t.kodeHasil + '\n\nRef: ' + (jenis === 'promo' ? 'DTK-SMP-CP' : 'DTK-SMP-CT') + labelIklan();
+    return x + '\nKode hasil: ' + t.kodeHasil + '\n\nRef: ' + (jenis === 'promo' ? 'TES-PROMO' : 'TES-TANYA') + labelIklan();
   }
   // Label iklan (dari utm di alamat landing), disimpan landing; hanya huruf dan angka.
   function labelIklan() { try { var l = (localStorage.getItem('tka_iklan') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 16); return l ? '-' + l : ''; } catch (e) { return ''; } }
