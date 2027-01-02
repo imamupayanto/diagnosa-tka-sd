@@ -574,7 +574,7 @@ function jalan(o) {
     var tgl = new Date(pb + 7 * 36e5); semua('.j-sampai-teks', function (x) { x.textContent = tgl.getUTCDate() + ' ' + bln[tgl.getUTCMonth()]; }); }
   // Tombol WA sebelum tes: satu pesan umum dari admin, kode Ref selalu ditambahkan.
   if (!(window.TKA && TKA.JUAL)) { var w0 = document.getElementById('wa-tanya'); if (w0) w0.style.display = 'none'; return; }
-  // Kode Ref mudah dibaca: LP-HARGA (tombol di kotak harga), LP-IKON (ikon melayang). Sesudah tes: TES-PROMO, TES-TANYA; layar harga aplikasi: TES-APP / APP; pembeli: PEMBELI.
+  // Kode Ref cukup tiga: LP (tombol WA di landing), TES (tombol WA sesudah tes selesai), APP (layar harga aplikasi tanpa tes). Pembeli tanpa kode.
   // Bila alamat dari iklan membawa utm_content atau utm_campaign, labelnya ikut di belakang kode.
   var iklan = '';
   try {
@@ -583,7 +583,7 @@ function jalan(o) {
   } catch (e) {}
   function urlWA(kode) { return 'https://wa.me/' + TKA.JUAL.WA + '?text=' + encodeURIComponent((o.smp.pesan_umum || '').trim() + '\n\nRef: ' + kode + (iklan ? '-' + iklan : '')); }
   semua('.j-wa, #wa-tanya', function (a) {
-    var url = urlWA(a.id === 'wa-tanya' ? 'LP-IKON' : 'LP-HARGA');
+    var url = urlWA('LP');
     a.href = url;
     // Tanda ke Meta: InitiateCheckout (dipakai optimasi dan aturan iklan) dan Contact, sekali per klik, dikirim sebelum WhatsApp dibuka.
     a.addEventListener('click', function (e) { a.href = url; TKA.bukaWA(e, a, function () { TKA.lacak('InitiateCheckout', { value: TKA.JUAL.HARGA, currency: 'IDR' }); TKA.lacak('Contact', { jalur: 'smp' }); }); });
